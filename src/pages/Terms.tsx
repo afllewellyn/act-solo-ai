@@ -1,24 +1,13 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { setCanonical } from "@/lib/seo";
+import Seo from "@/components/site/Seo";
+import { pageSeo } from "@/content/seo";
+import { buildPageGraph } from "@/lib/pageGraphs";
 
 const Terms = () => {
-  useEffect(() => {
-    document.title = "Terms of Service – ActSolo.AI";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Read the Terms of Service for ActSolo.AI — the AI scene partner for actors practicing self-tapes solo.");
-    const restoreCanonical = setCanonical("/terms");
-    return () => {
-      document.title = "ActSolo.AI";
-      const meta = document.querySelector('meta[name="description"]');
-      if (meta) meta.setAttribute("content", "ActSolo.AI is the AI scene partner & teleprompter for actors who need to nail self-tapes solo");
-      restoreCanonical();
-    };
-  }, []);
-
   return (
     <div className="min-h-screen bg-[#FFFDF9]">
+      <Seo {...pageSeo.terms} jsonLd={buildPageGraph("terms")} />
       <header className="border-b border-gray-200 bg-[#FFFDF9]">
         <div className="container mx-auto px-4 py-4">
           <Link to="/" className="flex items-center gap-2">

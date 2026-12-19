@@ -3,9 +3,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import { StaticRouter } from 'react-router-dom/server';
 import { homeFaqs, helpFaqGroups, helpFaqs, coachingFaqs, type Faq } from '@/content/faqs';
-import { buildFaqPageSchema, serializeJsonLd } from '@/lib/faqSchema';
+import { faqPageNode, serializeJsonLd } from '@/lib/schema';
 import { FaqSection } from '@/components/site/FaqSection';
-import { FaqJsonLd } from '@/components/site/FaqJsonLd';
 
 const sets: Array<[string, Faq[]]> = [
   ['home', homeFaqs],
@@ -47,13 +46,13 @@ describe('faq data', () => {
 
 describe('faq schema parity', () => {
   it.each(sets)('%s: JSON-LD equals the visible text word for word', (_n, faqs) => {
-    const schema = buildFaqPageSchema(faqs);
+    const schema = faqPageNode('/help', faqs) as any;
     expect(schema['@type']).toBe('FAQPage');
     expect(schema.mainEntity).toHaveLength(faqs.length);
 
     const html = renderToStaticMarkup(createElement(StaticRouter, { location: '/' }, createElement(FaqSection, { faqs })));
     const visible = text(html);
-    schema.mainEntity.forEach((item, i) => {
+    schema.mainEntity.forEach((item: any, i: number) => {
       expect(item.name).toBe(faqs[i].q);
       expect(item.acceptedAnswer.text).toBe(faqs[i].a);
       expect(visible).toContain(faqs[i].q);
@@ -65,12 +64,5 @@ describe('faq schema parity', () => {
     const out = serializeJsonLd({ a: '</script><b>' });
     expect(out).not.toContain('</script>');
     expect(JSON.parse(out).a).toBe('</script><b>');
-  });
-
-  it('renders a parseable script element', () => {
-    const html = renderToStaticMarkup(createElement(FaqJsonLd, { faqs: coachingFaqs, id: 'x' }));
-    const m = html.match(/<script type="application\/ld\+json" id="x">([\s\S]*)<\/script>/);
-    expect(m).not.toBeNull();
-    expect(JSON.parse(m![1]).mainEntity).toHaveLength(coachingFaqs.length);
   });
 });

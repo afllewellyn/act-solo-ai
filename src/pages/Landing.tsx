@@ -1,34 +1,22 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Check, Clock, Eye, Mic, Target, Users, Zap } from "lucide-react";
-import { setCanonical } from "@/lib/seo";
 import actorHeadshotImg from "@/assets/actor-headshot.jpg";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import VoiceSoundboard from "@/components/site/VoiceSoundboard";
 import FaqSection from "@/components/site/FaqSection";
-import FaqJsonLd from "@/components/site/FaqJsonLd";
 import { homeFaqs } from "@/content/faqs";
+import Seo from "@/components/site/Seo";
+import { pageSeo } from "@/content/seo";
+import { buildPageGraph } from "@/lib/pageGraphs";
 
 const HOME_DESCRIPTION =
   "The free AI scene partner and self-tape reader for actors. Rehearse sides solo and get your reader's lines on cue, right in your browser.";
 
 const Landing = () => {
-  useEffect(() => {
-    document.title = "ActSolo.AI — AI Scene Partner & Self-Tape Reader for Actors";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", HOME_DESCRIPTION);
-    const restoreCanonical = setCanonical("/");
-    return () => {
-      document.title = "ActSolo.AI — AI Scene Partner & Self-Tape Reader for Actors";
-      const meta = document.querySelector('meta[name="description"]');
-      if (meta) meta.setAttribute("content", HOME_DESCRIPTION);
-      restoreCanonical();
-    };
-  }, []);
-
   return <div className="min-h-screen bg-[#FFFDF9] overflow-x-hidden">
+      <Seo {...pageSeo.home} jsonLd={buildPageGraph("home")} />
       <SiteHeader showHome={false} />
 
       <main>
@@ -343,7 +331,6 @@ const Landing = () => {
           <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3 text-center">FAQ</p>
           <h2 className="text-2xl sm:text-3xl font-bold mb-10 text-center text-gray-900">Frequently Asked Questions</h2>
           <FaqSection faqs={homeFaqs} />
-          <FaqJsonLd faqs={homeFaqs} id="faq-jsonld-home" />
         </div>
       </section>
 

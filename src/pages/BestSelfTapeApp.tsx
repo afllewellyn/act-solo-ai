@@ -1,10 +1,11 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Check, Minus, X } from "lucide-react";
-import { setCanonical } from "@/lib/seo";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
+import Seo from "@/components/site/Seo";
+import { pageSeo } from "@/content/seo";
+import { buildPageGraph } from "@/lib/pageGraphs";
 
 const PATH = "/best-ai-self-taping-app-2026";
 const TITLE = "The Best AI Self-Taping App in 2026 – ActSolo.AI";
@@ -30,38 +31,9 @@ const CellIcon = ({ v }: { v: Cell }) =>
   );
 
 const BestSelfTapeApp = () => {
-  useEffect(() => {
-    const prevTitle = document.title;
-    document.title = TITLE;
-    const meta = document.querySelector('meta[name="description"]');
-    const prevDesc = meta?.getAttribute("content") ?? "";
-    meta?.setAttribute("content", DESCRIPTION);
-    const restoreCanonical = setCanonical(PATH);
-    const ld = document.createElement("script");
-    ld.type = "application/ld+json";
-    ld.id = "article-jsonld-guide";
-    ld.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      headline: "The Best AI Self-Taping App in 2026",
-      description: DESCRIPTION,
-      url: `https://actsolo.ai${PATH}`,
-      datePublished: "2026-10-08",
-      dateModified: "2026-12-19",
-      author: { "@type": "Organization", name: "ActSolo.AI" },
-      publisher: { "@id": "https://actsolo.ai/#organization" },
-    });
-    document.head.appendChild(ld);
-    return () => {
-      document.title = prevTitle;
-      meta?.setAttribute("content", prevDesc);
-      document.getElementById("article-jsonld-guide")?.remove();
-      restoreCanonical();
-    };
-  }, []);
-
   return (
     <div className="min-h-screen bg-[#FFFDF9] overflow-x-hidden">
+      <Seo {...pageSeo.guide} jsonLd={buildPageGraph("guide")} />
       <SiteHeader active="guide" />
       <main>
         <article>

@@ -1,10 +1,10 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { setCanonical, setSocialMeta } from "@/lib/seo";
 import FaqSection from "@/components/site/FaqSection";
-import FaqJsonLd from "@/components/site/FaqJsonLd";
 import { helpFaqGroups, helpFaqs } from "@/content/faqs";
+import Seo from "@/components/site/Seo";
+import { pageSeo } from "@/content/seo";
+import { buildPageGraph } from "@/lib/pageGraphs";
 
 const HELP_TITLE = "Help & FAQ – ActSolo.AI";
 const HELP_DESCRIPTION =
@@ -13,27 +13,9 @@ const DEFAULT_DESCRIPTION =
   "The free AI scene partner and self-tape reader for actors. Rehearse sides solo and get your reader's lines on cue, right in your browser.";
 
 const HelpCenter = () => {
-  useEffect(() => {
-    document.title = HELP_TITLE;
-    const restoreSocial = setSocialMeta(HELP_TITLE, HELP_DESCRIPTION);
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) {
-      meta.setAttribute("content", HELP_DESCRIPTION);
-    }
-    const restoreCanonical = setCanonical("/help");
-    return () => {
-      document.title = "ActSolo.AI — AI Scene Partner & Self-Tape Reader for Actors";
-      restoreSocial();
-      const meta = document.querySelector('meta[name="description"]');
-      if (meta) {
-        meta.setAttribute("content", DEFAULT_DESCRIPTION);
-      }
-      restoreCanonical();
-    };
-  }, []);
-
   return (
     <div className="min-h-screen bg-[#FFFDF9]">
+      <Seo {...pageSeo.help} jsonLd={buildPageGraph("help")} />
       <header className="border-b border-gray-200 bg-[#FFFDF9]">
         <div className="container mx-auto px-4 py-4">
           <Link to="/" className="flex items-center gap-2">
@@ -59,7 +41,6 @@ const HelpCenter = () => {
             <FaqSection faqs={group.faqs} />
           </section>
         ))}
-        <FaqJsonLd faqs={helpFaqs} id="faq-jsonld-help" />
 
         <div className="mt-12 p-6 bg-white rounded-lg border border-gray-200 text-center">
           <h3 className="font-semibold text-gray-900 mb-2">Still need help?</h3>

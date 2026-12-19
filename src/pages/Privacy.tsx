@@ -1,24 +1,13 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { setCanonical } from "@/lib/seo";
+import Seo from "@/components/site/Seo";
+import { pageSeo } from "@/content/seo";
+import { buildPageGraph } from "@/lib/pageGraphs";
 
 const Privacy = () => {
-  useEffect(() => {
-    document.title = "Privacy Policy – ActSolo.AI";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Learn how ActSolo.AI collects, uses, and protects your data. Your privacy matters to us.");
-    const restoreCanonical = setCanonical("/privacy");
-    return () => {
-      document.title = "ActSolo.AI";
-      const meta = document.querySelector('meta[name="description"]');
-      if (meta) meta.setAttribute("content", "ActSolo.AI is the AI scene partner & teleprompter for actors who need to nail self-tapes solo");
-      restoreCanonical();
-    };
-  }, []);
-
   return (
     <div className="min-h-screen bg-[#FFFDF9]">
+      <Seo {...pageSeo.privacy} jsonLd={buildPageGraph("privacy")} />
       <header className="border-b border-gray-200 bg-[#FFFDF9]">
         <div className="container mx-auto px-4 py-4">
           <Link to="/" className="flex items-center gap-2">

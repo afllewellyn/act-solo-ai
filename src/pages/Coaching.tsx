@@ -1,16 +1,17 @@
-import { useEffect } from "react";
 import posthog from "posthog-js";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import FaqSection from "@/components/site/FaqSection";
-import FaqJsonLd from "@/components/site/FaqJsonLd";
 import { coachingFaqs } from "@/content/faqs";
+import { COACHING_BOOKING_URL } from "@/content/coaching";
 import { Check, Drama, FileText, Star, Video } from "lucide-react";
-import { setCanonical, setSocialMeta } from "@/lib/seo";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
+import Seo from "@/components/site/Seo";
+import { pageSeo } from "@/content/seo";
+import { buildPageGraph } from "@/lib/pageGraphs";
 
-const BOOKING_URL = "https://www.cameraoncreative.com/shop/p/coaching?utm_source=actsolo";
+const BOOKING_URL = `${COACHING_BOOKING_URL}?utm_source=actsolo`;
 
 const BookButton = ({ label, variant = "dark" }: { label: string; variant?: "dark" | "light" }) => (
   <Button
@@ -38,22 +39,6 @@ const COACHING_DESCRIPTION =
   "Practice with AI, then polish with a human. Book one-on-one online acting coaching for auditions and self-tapes.";
 
 const Coaching = () => {
-  useEffect(() => {
-    const prevTitle = document.title;
-    document.title = COACHING_TITLE;
-    const restoreSocial = setSocialMeta(COACHING_TITLE, COACHING_DESCRIPTION);
-    const meta = document.querySelector('meta[name="description"]');
-    const prevDesc = meta?.getAttribute("content") ?? "";
-    meta?.setAttribute("content", COACHING_DESCRIPTION);
-    const restoreCanonical = setCanonical("/coaching");
-    return () => {
-      document.title = prevTitle;
-      meta?.setAttribute("content", prevDesc);
-      restoreSocial();
-      restoreCanonical();
-    };
-  }, []);
-
   const scrollToHow = (e: React.MouseEvent) => {
     e.preventDefault();
     document.getElementById("how")?.scrollIntoView({ behavior: "smooth" });
@@ -61,6 +46,7 @@ const Coaching = () => {
 
   return (
     <div className="min-h-screen bg-[#FFFDF9] overflow-x-hidden">
+      <Seo {...pageSeo.coaching} jsonLd={buildPageGraph("coaching")} />
       <SiteHeader active="coaching" />
 
       <main>
@@ -217,7 +203,6 @@ const Coaching = () => {
             <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3 text-center">FAQ</p>
             <h2 className="text-2xl sm:text-3xl font-bold mb-10 text-center text-gray-900">Frequently Asked Questions</h2>
             <FaqSection faqs={coachingFaqs} />
-            <FaqJsonLd faqs={coachingFaqs} id="faq-jsonld-coaching" />
           </div>
         </section>
 
