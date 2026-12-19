@@ -34,7 +34,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Is ActSolo a line-learning app?",
-    a: "It can help you rehearse, but it's built for performance, not just memorization. It's aimed at self-tapes, where you need a partner that responds to you.",
+    a: "It helps you rehearse, and it's built for self-tapes, where you need a partner that answers when you finish a line.",
   },
   {
     q: "Does ActSolo replace a human reader?",
@@ -47,7 +47,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "How is ActSolo different from other AI reader apps?",
-    a: "ActSolo is free to use, runs in your browser and is built to be the reader while you record on your own camera. To see how it compares with other kinds of reader tools, read our guide to choosing an AI self-tape reader.",
+    a: "ActSolo is free to use, runs in your browser and is built to be the reader while you record on your own camera. For a wider comparison of reader tools, read our guide to choosing an AI self-tape reader.",
     link: { text: "our guide to choosing an AI self-tape reader", href: "/best-ai-self-taping-app-2026" },
   },
   {
