@@ -42,18 +42,18 @@ export const pageSeo = {
     path: "/contact",
     title: "Contact Us – ActSolo.AI",
     description:
-      "Get in touch with the ActSolo.AI team. Questions, feedback, or support — we're here to help actors nail their self-tapes.",
+      "Send the ActSolo.AI team a question, a piece of feedback or a support request.",
   },
   privacy: {
     path: "/privacy",
     title: "Privacy Policy – ActSolo.AI",
-    description: "Learn how ActSolo.AI collects, uses, and protects your data. Your privacy matters to us.",
+    description: "What ActSolo.AI collects and why, how your scripts are stored, and how to delete your account.",
   },
   terms: {
     path: "/terms",
     title: "Terms of Service – ActSolo.AI",
     description:
-      "Read the Terms of Service for ActSolo.AI — the AI scene partner for actors practicing self-tapes solo.",
+      "The Terms of Service for ActSolo.AI, the AI scene partner for actors rehearsing self-tapes solo.",
   },
   login: {
     path: "/login",

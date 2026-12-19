@@ -25,7 +25,7 @@ const Privacy = () => {
         <h1 className="text-4xl font-bold text-gray-900 mb-8">Privacy Policy</h1>
 
         <div className="max-w-none space-y-6">
-          <p className="text-gray-500">Last updated: December 2025</p>
+          <p className="text-gray-500">Last updated: December 2026</p>
 
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold text-gray-900">1. Information We Collect</h2>
