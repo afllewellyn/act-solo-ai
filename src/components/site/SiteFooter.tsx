@@ -7,6 +7,7 @@ interface SiteFooterProps {
 const links = [
   { to: "/coaching", label: "Coaching" },
   { to: "/best-ai-self-taping-app-2026", label: "Best AI Self-Tape App" },
+  { to: "/compare", label: "Compare Reader Apps" },
   { to: "/terms", label: "Terms" },
   { to: "/privacy", label: "Privacy" },
   { to: "/contact", label: "Contact" },

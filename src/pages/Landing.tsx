@@ -95,12 +95,16 @@ const Landing = () => {
             ))}
           </div>
           <p className="mt-10 text-center">
-            <Link
-              to="/best-ai-self-taping-app-2026"
-              className="font-medium text-gray-900 underline underline-offset-4 hover:text-gray-600"
-            >
-              See how ActSolo compares with line-learning apps and human readers →
+            <Link to="/compare" className="font-medium text-gray-900 underline underline-offset-4 hover:text-gray-600">
+              Compare ActSolo with other AI reader apps →
             </Link>
+          </p>
+          <p className="mt-3 text-center text-gray-600">
+            Not sure which kind of reader you need? Read the{" "}
+            <Link to="/best-ai-self-taping-app-2026" className="underline underline-offset-4 hover:text-gray-900">
+              guide to choosing a self-tape reader
+            </Link>
+            .
           </p>
         </div>
       </section>
