@@ -34,12 +34,16 @@ const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const A_OPEN = '<a\\b(?:[^>"]|"[^"]*")*';
 /** True when the HTML has a link to `href` whose text is exactly `label`. */
 const hasLink = (html: string, href: string, label: string) =>
-  new RegExp(`${A_OPEN}\\bhref="${escapeRe(href)}"(?:[^>"]|"[^"]*")*>\\s*${escapeRe(label)}\\s*</a>`).test(html);
+  new RegExp(`${A_OPEN}\\bhref="${escapeRe(href)}"(?:[^>"]|"[^"]*")*>\\s*${escapeRe(label)}(?:<span class="sr-only">[^<]*</span>)?\\s*</a>`).test(html);
 /** True when the HTML has a card link to `href` whose first line is `label`. */
 const hasCard = (html: string, href: string, label: string) =>
   new RegExp(`${A_OPEN}\\bhref="${escapeRe(href)}"(?:[^>"]|"[^"]*")*><span[^>]*>${escapeRe(label)}</span>`).test(html);
 /** Every link tag that opens a new tab. Each one must carry its own rel, not just the page as a whole. */
 const newTabTags = (html: string) => (html.match(new RegExp(`${A_OPEN}>`, 'g')) ?? []).filter((t) => /target="_blank"/.test(t));
+
+/** Links inside the page content (not the site header or footer) that would open in the same tab. */
+const sameTabLinks = (html: string) =>
+  (main(html).match(new RegExp(`${A_OPEN}>`, 'g')) ?? []).filter((t) => /\bhref="/.test(t) && !/target="_blank"/.test(t));
 
 describe('/compare (hub)', () => {
   const { html, head } = render('/compare');
@@ -89,10 +93,11 @@ describe('/compare (hub)', () => {
     expect(html).toContain('href="/best-ai-self-taping-app-2026"');
   });
 
-  it('opens every outside link in a new tab, each with its own rel', () => {
+  it('opens every link in the page in a new tab, each with its own rel', () => {
     const tags = newTabTags(html);
     expect(tags.length).toBeGreaterThan(0);
     tags.forEach((tag) => expect(tag).toContain('rel="noopener noreferrer"'));
+    expect(sameTabLinks(html)).toEqual([]);
   });
 
   it('tells screen readers which tool each repeated source link belongs to', () => {
@@ -143,10 +148,23 @@ describe.each(allCompared.map((t) => [t.crumb, t] as const))('%s (render)', (_cr
     expect(html).toContain('<caption');
   });
 
-  it('opens every outside link in a new tab, each with its own rel', () => {
+  it('opens every link in the page in a new tab, each with its own rel', () => {
     const tags = newTabTags(html);
     expect(tags.length).toBeGreaterThan(0);
     tags.forEach((tag) => expect(tag).toContain('rel="noopener noreferrer"'));
+    expect(sameTabLinks(html)).toEqual([]);
+  });
+
+  it('shows the lead and the three benefits near the top', () => {
+    expect(text).toContain(tool.lead);
+    const benefits = html.match(/<section[^>]*aria-labelledby="benefits-heading"[\s\S]*?<\/section>/)?.[0] ?? '';
+    expect(benefits).not.toBe('');
+    expect(count(benefits, /<li\b/g)).toBe(3);
+    tool.benefits.forEach((b) => {
+      expect(visible(benefits)).toContain(b.title);
+      expect(visible(benefits)).toContain(b.body);
+    });
+    expect(html.indexOf('benefits-heading')).toBeLessThan(html.indexOf('<caption'));
   });
 
   it('shows the breadcrumb trail ending on this page', () => {

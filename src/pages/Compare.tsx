@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import NewTabLink from "@/components/site/NewTabLink";
 import { Button } from "@/components/ui/button";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
@@ -74,14 +74,14 @@ const Compare = () => (
             <ul className="grid gap-4 sm:grid-cols-2">
               {allCompared.map((tool) => (
                 <li key={tool.slug}>
-                  <Link
+                  <NewTabLink
                     to={tool.path}
                     className="block h-full rounded-2xl border border-gray-200 bg-[#FFFDF9] p-6 transition-colors hover:border-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900"
                     onClick={() => trackCompareCtaClicked("head_to_head", tool.path, compareHub.path)}
                   >
                     <span className="block text-lg font-semibold text-gray-900">{tool.crumb}</span>
                     <span className="mt-1 block text-gray-600">{differenceOf(tool)}</span>
-                  </Link>
+                  </NewTabLink>
                 </li>
               ))}
             </ul>
@@ -94,13 +94,13 @@ const Compare = () => (
             <p>{compareHub.method}</p>
             <p>
               For how the three kinds of reader tool differ, read{" "}
-              <Link
+              <NewTabLink
                 to="/best-ai-self-taping-app-2026"
                 className="underline underline-offset-4 hover:text-gray-900"
                 onClick={() => trackCompareCtaClicked("guide", "/best-ai-self-taping-app-2026", compareHub.path)}
               >
                 the guide to choosing an AI self-tape reader
-              </Link>
+              </NewTabLink>
               .
             </p>
           </div>
@@ -117,14 +117,14 @@ const Compare = () => (
                 size="lg"
                 className="w-full bg-black text-white transition-transform hover:scale-105 hover:bg-gray-800 sm:w-auto"
               >
-                <Link to="/login" onClick={() => trackCompareCtaClicked("run_lines", "/login", compareHub.path)}>
+                <NewTabLink to="/login" onClick={() => trackCompareCtaClicked("run_lines", "/login", compareHub.path)}>
                   Run lines with ActSolo, free
-                </Link>
+                </NewTabLink>
               </Button>
               <Button asChild size="lg" variant="outline" className="w-full transition-transform hover:scale-105 sm:w-auto">
-                <Link to="/coaching" onClick={() => trackCompareCtaClicked("coaching", "/coaching", compareHub.path)}>
+                <NewTabLink to="/coaching" onClick={() => trackCompareCtaClicked("coaching", "/coaching", compareHub.path)}>
                   Want a human coach too?
-                </Link>
+                </NewTabLink>
               </Button>
             </div>
           </div>

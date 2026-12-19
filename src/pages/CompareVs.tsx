@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import NewTabLink from "@/components/site/NewTabLink";
+import { Camera, Clock, Eye, Laptop, Mic, Users, Wallet, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
@@ -14,6 +15,7 @@ import {
   competitorBySlug,
   formatVerifiedDate,
   rowOrder,
+  type BenefitIcon,
   type CompetitorSlug,
 } from "@/content/compare";
 import { buildPageGraph } from "@/lib/pageGraphs";
@@ -25,6 +27,16 @@ const seoKeys: Record<CompetitorSlug, PageKey> = {
   linus: "compareLinus",
   counterpart: "compareCounterpart",
   weaudition: "compareHuman",
+};
+
+const benefitIcons: Record<BenefitIcon, LucideIcon> = {
+  cue: Mic,
+  voice: Users,
+  eye: Eye,
+  free: Wallet,
+  browser: Laptop,
+  camera: Camera,
+  anytime: Clock,
 };
 
 const BulletList = ({ items }: { items: string[] }) => (
@@ -48,20 +60,46 @@ const CompareVs = ({ slug }: { slug: CompetitorSlug }) => {
       <SiteHeader />
       <main>
         <article>
-          <header className="px-4 py-16 sm:px-6 md:py-24">
+          <header className="px-4 pb-10 pt-12 sm:px-6 md:pb-12 md:pt-16">
             <div className="container mx-auto max-w-3xl">
               <Breadcrumbs items={breadcrumbsFor(tool)} />
               <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-stone-950">
                 Comparison, checked {formatVerifiedDate(tool.verifiedOn)}
               </p>
               <h1 className="mb-6 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl md:text-5xl">{tool.h1}</h1>
-              <p className="text-lg text-gray-600 sm:text-xl">{tool.shortAnswer}</p>
-              {tool.note && <p className="mt-4 text-base text-gray-600">{tool.note}</p>}
+              <p className="text-lg text-gray-600 sm:text-xl">{tool.lead}</p>
             </div>
           </header>
 
+          <section className="px-4 pb-16 pt-6 sm:px-6 md:pb-20" aria-labelledby="benefits-heading">
+            <div className="container mx-auto max-w-6xl">
+              <h2 id="benefits-heading" className="mb-10 text-center text-2xl font-bold text-gray-900 sm:text-3xl">
+                {human ? "What ActSolo gives you before the session" : "What you get with ActSolo"}
+              </h2>
+              <ul className="grid gap-6 md:grid-cols-3 md:gap-8">
+                {tool.benefits.map(({ icon, title, body }) => {
+                  const Icon = benefitIcons[icon];
+                  return (
+                    <li key={title} className="rounded-2xl bg-white p-8 shadow-sm">
+                      <div className="mb-4 w-fit rounded-xl bg-primary/10 p-3">
+                        <Icon className="h-6 w-6 text-black" aria-hidden="true" />
+                      </div>
+                      <h3 className="mb-3 text-xl font-semibold text-gray-900">{title}</h3>
+                      <p className="text-gray-600">{body}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </section>
+
           <section className="bg-white px-0 py-16 sm:px-6 md:py-20">
             <div className="container mx-auto max-w-5xl px-0 sm:px-8">
+              <div className="mb-12 space-y-4 px-4 sm:px-0">
+                <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">The short answer</h2>
+                <p className="text-lg text-gray-600">{tool.shortAnswer}</p>
+                {tool.note && <p className="text-base text-gray-600">{tool.note}</p>}
+              </div>
               <h2 className="mb-8 px-4 text-2xl font-bold text-gray-900 sm:px-0 sm:text-3xl">At a glance</h2>
               <CompareTable
                 tools={[tool]}
@@ -131,14 +169,14 @@ const CompareVs = ({ slug }: { slug: CompetitorSlug }) => {
                   size="lg"
                   className="w-full bg-black text-white transition-transform hover:scale-105 hover:bg-gray-800 sm:w-auto"
                 >
-                  <Link to="/login" onClick={() => trackCompareCtaClicked("run_lines", "/login", tool.path)}>
+                  <NewTabLink to="/login" onClick={() => trackCompareCtaClicked("run_lines", "/login", tool.path)}>
                     Run lines with ActSolo, free
-                  </Link>
+                  </NewTabLink>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="w-full transition-transform hover:scale-105 sm:w-auto">
-                  <Link to="/compare" onClick={() => trackCompareCtaClicked("back_to_compare", "/compare", tool.path)}>
+                  <NewTabLink to="/compare" onClick={() => trackCompareCtaClicked("back_to_compare", "/compare", tool.path)}>
                     See all comparisons
-                  </Link>
+                  </NewTabLink>
                 </Button>
               </div>
             </div>
@@ -151,13 +189,13 @@ const CompareVs = ({ slug }: { slug: CompetitorSlug }) => {
                 <ul className="flex flex-wrap gap-x-6 gap-y-2 text-gray-600">
                   {others.map((c) => (
                     <li key={c.slug}>
-                      <Link
+                      <NewTabLink
                         to={c.path}
                         className="inline-block py-1 underline underline-offset-4 hover:text-gray-900"
                         onClick={() => trackCompareCtaClicked("other_comparison", c.path, tool.path)}
                       >
                         {c.crumb}
-                      </Link>
+                      </NewTabLink>
                     </li>
                   ))}
                 </ul>

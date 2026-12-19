@@ -29,6 +29,8 @@ const allText = (tool: Competitor) =>
   JSON.stringify([
     tool.h1,
     tool.shortAnswer,
+    tool.lead,
+    tool.benefits,
     tool.note ?? '',
     tool.strongerAt,
     tool.actSoloStrongerAt,
@@ -180,6 +182,24 @@ describe.each(allCompared.map((t) => [t.name, t] as const))('%s', (_name, tool) 
       expect(f.q.trim().endsWith('?')).toBe(true);
       expect(f.a.trim()).not.toBe('');
     });
+  });
+
+  it('opens with a short lead and three benefits that are about ActSolo alone', () => {
+    const sentences = tool.lead.split(/(?<=[.!?])\s+/);
+    expect(sentences.length).toBeGreaterThanOrEqual(2);
+    expect(sentences.length).toBeLessThanOrEqual(4);
+    expect(tool.benefits).toHaveLength(3);
+    expect(new Set(tool.benefits.map((b) => b.title)).size).toBe(3);
+    tool.benefits.forEach((b) => {
+      const text = `${b.title} ${b.body}`;
+      expect(b.title.trim().endsWith('.')).toBe(true);
+      expect(b.body.trim()).not.toBe('');
+      // Benefits describe ActSolo only. Claims about the other tool belong in the sourced table.
+      expect(text).not.toContain(tool.name);
+      expect(text).not.toMatch(/\b(each|every|per) character/i);
+      expect(text).not.toMatch(/\b(pdf|upload|import)/i);
+    });
+    expect(tool.lead).not.toMatch(/\b(each|every|per) character/i);
   });
 
   it('keeps hype, placeholders and attacks out', () => {

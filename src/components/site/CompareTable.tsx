@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import NewTabLink from "@/components/site/NewTabLink";
 import { NOT_STATED, actsolo, rowLabels, rowOrder, type Cell, type Competitor } from "@/content/compare";
 import { trackCompareCtaClicked } from "@/lib/marketingEvents";
 
@@ -94,13 +94,13 @@ export const CompareTable = ({ tools, caption, page, linkNames = false, cellSour
             {tools.map((tool) => (
               <th key={tool.slug} scope="col" className={`${column} p-4 text-sm font-semibold text-gray-900`}>
                 {linkNames ? (
-                  <Link
+                  <NewTabLink
                     to={tool.path}
                     className="inline-block py-1 underline underline-offset-2 hover:text-gray-600"
                     onClick={() => trackCompareCtaClicked("table_tool_link", tool.path, page)}
                   >
                     {tool.name}
-                  </Link>
+                  </NewTabLink>
                 ) : (
                   tool.name
                 )}
@@ -123,9 +123,9 @@ export const CompareTable = ({ tools, caption, page, linkNames = false, cellSour
                   <p>{own.value}</p>
                   {own.href && own.linkText && (
                     <p className="mt-1 text-xs text-gray-600">
-                      <Link to={own.href} className="underline underline-offset-2 hover:text-gray-900">
+                      <NewTabLink to={own.href} className="underline underline-offset-2 hover:text-gray-900">
                         {own.linkText}
-                      </Link>
+                      </NewTabLink>
                     </p>
                   )}
                 </td>
@@ -143,9 +143,9 @@ export const CompareTable = ({ tools, caption, page, linkNames = false, cellSour
                 Sources
               </th>
               <td className="bg-[#FFFDF9] p-4 text-sm text-gray-700">
-                <Link to="/help" className="underline underline-offset-2 hover:text-gray-900">
+                <NewTabLink to="/help" className="underline underline-offset-2 hover:text-gray-900">
                   Help center
-                </Link>
+                </NewTabLink>
               </td>
               {tools.map((tool) => (
                 <td key={tool.slug} className="p-4 text-sm text-gray-700">
@@ -158,13 +158,13 @@ export const CompareTable = ({ tools, caption, page, linkNames = false, cellSour
                       </li>
                     ))}
                     <li>
-                      <Link
+                      <NewTabLink
                         to={tool.path}
                         className="underline underline-offset-2 hover:text-gray-900"
                         onClick={() => trackCompareCtaClicked("table_sources_link", tool.path, page)}
                       >
                         Every source<span className="sr-only">{` for ${tool.name}`}</span>
-                      </Link>
+                      </NewTabLink>
                     </li>
                   </ul>
                 </td>

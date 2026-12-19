@@ -54,6 +54,11 @@ export type ActSoloCell = { value: string; href?: string; linkText?: string };
 
 export type CompetitorSlug = "scenepartner" | "coldread" | "linus" | "counterpart" | "weaudition";
 
+/** Which icon the page shows beside a benefit. */
+export type BenefitIcon = "cue" | "voice" | "eye" | "free" | "browser" | "camera" | "anytime";
+
+export type Benefit = { icon: BenefitIcon; title: string; body: string };
+
 export type Competitor = {
   slug: CompetitorSlug;
   /** "app" pages are ActSolo vs one app; "human" is the AI reader vs live human reader page. */
@@ -76,6 +81,10 @@ export type Competitor = {
   shortAnswer: string;
   /** Optional line under the short answer, for example to tell two apps apart. */
   note?: string;
+  /** Two to four sentences under the short answer: the actor's situation, then how ActSolo fits it. */
+  lead: string;
+  /** Three things an actor gets from ActSolo, about ActSolo only. No claims about the other tool. */
+  benefits: Benefit[];
   rows: Record<RowKey, Cell>;
   /** 2 to 3 specific, fair points. */
   strongerAt: string[];
@@ -138,6 +147,28 @@ const scenepartner: Competitor = {
   h1: "ActSolo vs ScenePartner: a free reader or a reader that also records",
   shortAnswer:
     "ActSolo is a free AI reader that runs in your browser, and ScenePartner is an AI reader for the web and iOS whose iOS app also records. ActSolo suits actors who film on their own camera, and ScenePartner suits actors who want to import a PDF and record in the same app. The main difference is that ScenePartner imports, records and edits, with a free plan of 3 auditions, while ActSolo only reads and is free to use.",
+  lead:
+    "You have the sides, the deadline and a camera you already know how to use. What's missing is a reader who answers when you finish your line. ActSolo is that reader. It's free, it runs in your browser, and there is nothing to install before you start.",
+  benefits: [
+    {
+      icon: "free",
+      title: "Run Your Lines Without Paying First.",
+      body:
+        "ActSolo is free to use. Open it, paste your sides and rehearse tonight's scene without picking a plan.",
+    },
+    {
+      icon: "cue",
+      title: "A Reader That Answers When You Finish.",
+      body:
+        "ActSolo listens while you speak and replies as soon as you finish your line, so you rehearse the scene and not the controls.",
+    },
+    {
+      icon: "camera",
+      title: "Film on the Camera You Already Use.",
+      body:
+        "ActSolo reads the other parts while you film on your own phone or camera, so the tape looks the way you set it up.",
+    },
+  ],
   rows: {
     whatItIs: {
       value:
@@ -235,6 +266,28 @@ const coldread: Competitor = {
   shortAnswer:
     "ActSolo is a free AI reader that runs in your browser, and Cold Read: Actor Rehearsal is an AI reader app for iPhone and iPad. ActSolo suits actors on a laptop who film on their own camera, and Cold Read suits actors who want to rehearse and record in one app. The main difference is that, per its listing, Cold Read records in the app and works offline, while ActSolo needs a connection and is free to use.",
   note: "This page covers Cold Read: Actor Rehearsal from Meta Innovation Limited. A separate, older app named coldRead is published by a different developer, so check the developer name before you download.",
+  lead:
+    "If you rehearse at a desk, a browser is the simplest place to do it. ActSolo opens on your laptop or desktop with no download, reads the other parts and keeps your line near the lens. Cold Read is an Apple app, so the comparison below comes down to where and how you like to work.",
+  benefits: [
+    {
+      icon: "browser",
+      title: "Open It on the Laptop in Front of You.",
+      body:
+        "ActSolo runs in your browser and works best on desktop. There is nothing to download before you start.",
+    },
+    {
+      icon: "eye",
+      title: "Stay in the Scene Without Breaking Eye Contact.",
+      body:
+        "A teleprompter built for actors keeps your line near the lens, so you stay present instead of looking down at sides.",
+    },
+    {
+      icon: "free",
+      title: "Rehearse Without a Subscription.",
+      body:
+        "ActSolo is free to use, so tonight's sides cost you nothing to run.",
+    },
+  ],
   rows: {
     whatItIs: {
       value:
@@ -332,6 +385,28 @@ const linus: Competitor = {
   h1: "ActSolo vs Linus: free to use, or pay by the pass or plan",
   shortAnswer:
     "ActSolo is a free AI reader that runs in your browser, and Linus is a line-learning, rehearsal and self-tape app for iPhone, iPad, Android and the web. ActSolo suits actors who want a free reader and will film on their own camera, and Linus suits actors who want to upload a PDF, give each character a voice and record in the same app. The main difference is that Linus offers all three and, beyond a small free tier, charges by the pass or subscription, while ActSolo only reads and is free to use.",
+  lead:
+    "Some self-tapes need a reader tonight and nothing else. With ActSolo you paste the sides, preview the AI voices, choose the one that fits the scene and start. It's free to use. Linus does more in one app, so the comparison below shows what you get for its price.",
+  benefits: [
+    {
+      icon: "voice",
+      title: "Pick Your Scene Partner's Voice.",
+      body:
+        "Preview the AI voices, choose the one that fits the scene and set how fast it speaks.",
+    },
+    {
+      icon: "cue",
+      title: "A Reader That Listens, Not Just a Timer That Waits.",
+      body:
+        "ActSolo hears you finish your line and answers right away.",
+    },
+    {
+      icon: "free",
+      title: "No Plan to Choose.",
+      body:
+        "ActSolo is free to use, so there is no pass or subscription between you and the scene.",
+    },
+  ],
   rows: {
     whatItIs: {
       value: "An app for learning lines, rehearsing and recording self-tapes.",
@@ -428,6 +503,28 @@ const counterpart: Competitor = {
   h1: "ActSolo vs Counterpart: a free browser reader or an Apple app with PDF import",
   shortAnswer:
     "ActSolo is a free AI reader that runs in your browser, and Counterpart is an Apple app for line learning and self-tapes. ActSolo suits actors who want a free reader on a laptop, and Counterpart suits actors who want PDF import and their own or a friend's recorded voice as the reader. The main difference is that Counterpart offers both and charges a subscription, while ActSolo reads pasted text in an AI voice and is free to use.",
+  lead:
+    "Not every actor rehearses on an Apple device, and not every scene needs more than a reader. ActSolo runs in your browser on desktop, mobile and tablet, listens for the end of your line and answers in the AI voice you chose. Counterpart is an Apple app that also imports PDFs, and the comparison below sets out the difference.",
+  benefits: [
+    {
+      icon: "browser",
+      title: "Use the Device You Have.",
+      body:
+        "ActSolo runs in your browser on desktop, mobile and tablet, and works best on desktop. No app store is involved.",
+    },
+    {
+      icon: "cue",
+      title: "Your Reader Answers on Cue.",
+      body:
+        "ActSolo listens while you speak and replies when you finish, so the scene keeps moving at your pace.",
+    },
+    {
+      icon: "voice",
+      title: "Paste, Pick a Voice, Start.",
+      body:
+        "Paste or type your sides, pick a voice and press Start Rehearsal when you're ready.",
+    },
+  ],
   rows: {
     whatItIs: {
       value:
@@ -538,6 +635,28 @@ const weaudition: Competitor = {
   h1: "AI reader vs human reader for self-tapes: when to use each",
   shortAnswer:
     "An AI reader like ActSolo is free software that reads the other parts, and a human reader, such as those on WeAudition, is a live person who reads opposite you over video. ActSolo suits solo run-throughs, and a human reader suits the takes where you want a person's choices and notes. The main difference is that you start ActSolo yourself, while a human reader is a person you connect with through a paid membership, as on WeAudition.",
+  lead:
+    "A live reader brings choices you can't script, and ActSolo brings a reader who is there whenever the sides land. Use ActSolo to learn the scene and find your timing, then book a person for the takes where you want their notes. This page sets out what each is good for.",
+  benefits: [
+    {
+      icon: "anytime",
+      title: "A Reader Who Never Cancels.",
+      body:
+        "ActSolo is there when sides arrive late. Open it, press Start Rehearsal and run the scene when you're ready.",
+    },
+    {
+      icon: "free",
+      title: "Run It Before You Book Anyone.",
+      body:
+        "ActSolo is free to use, so you can learn the scene and find your timing first, and spend a paid session on choices and notes.",
+    },
+    {
+      icon: "cue",
+      title: "Rehearse at Your Own Pace.",
+      body:
+        "ActSolo needs no other person, so you can rerun a scene without asking anyone for their time.",
+    },
+  ],
   rows: {
     whatItIs: {
       value: "A membership service that connects you with live human readers over video.",

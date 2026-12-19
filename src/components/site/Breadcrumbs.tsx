@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import NewTabLink from "@/components/site/NewTabLink";
 import { ChevronRight } from "lucide-react";
 
 /** Visible breadcrumb trail. Pages build it from the same list as their BreadcrumbList schema. */
@@ -14,9 +14,9 @@ export const Breadcrumbs = ({ items }: { items: Array<{ name: string; path: stri
                 {item.name}
               </span>
             ) : (
-              <Link to={item.path} className="inline-block py-1 underline-offset-2 hover:text-gray-900 hover:underline">
+              <NewTabLink to={item.path} className="inline-block py-1 underline-offset-2 hover:text-gray-900 hover:underline">
                 {item.name}
-              </Link>
+              </NewTabLink>
             )}
             {!last && <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />}
           </li>

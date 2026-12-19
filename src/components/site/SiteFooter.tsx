@@ -33,7 +33,7 @@ export const SiteFooter = ({ extraDescriptor }: SiteFooterProps) => (
         timing, and deliver more confident performances with responsive AI voices and real-time turn-taking.
         {extraDescriptor ? ` ${extraDescriptor}` : ""}
       </p>
-      <p className="text-sm text-muted-foreground text-center mt-4">© 2025 ActSolo.AI. All rights reserved.</p>
+      <p className="text-sm text-muted-foreground text-center mt-4">© {new Date().getFullYear()} ActSolo.AI. All rights reserved.</p>
     </div>
   </footer>
 );

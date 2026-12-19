@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import NewTabLink from "@/components/site/NewTabLink";
 import { ChevronDown } from "lucide-react";
 import type { Faq } from "@/content/faqs";
 import { trackFaqExpanded, type MarketingPage } from "@/lib/marketingEvents";
@@ -10,9 +10,9 @@ const Answer = ({ faq }: { faq: Faq }) => {
   return (
     <>
       {a.slice(0, at)}
-      <Link to={link.href} className="underline underline-offset-2 hover:text-gray-900">
+      <NewTabLink to={link.href} label={`${link.text} (opens in a new tab)`} className="underline underline-offset-2 hover:text-gray-900">
         {link.text}
-      </Link>
+      </NewTabLink>
       {a.slice(at + link.text.length)}
     </>
   );
