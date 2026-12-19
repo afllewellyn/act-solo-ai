@@ -1,44 +1,9 @@
-import type { ReactNode } from "react";
 import NewTabLink from "@/components/site/NewTabLink";
 import { NOT_STATED, actsolo, rowLabels, rowOrder, type Cell, type Competitor } from "@/content/compare";
 import { trackCompareCtaClicked } from "@/lib/marketingEvents";
 
-/**
- * A link that opens the vendor's page in a new tab. `context` names the tool for screen readers
- * when the same link text repeats down a row, for example five "App Store listing" links.
- */
-const External = ({ href, children, context }: { href: string; children: ReactNode; context?: string }) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="underline underline-offset-2 hover:text-gray-900"
-  >
-    {children}
-    <span className="sr-only">{`${context ? ` for ${context}` : ""} (opens in a new tab)`}</span>
-  </a>
-);
-
-const sourceLabel = (tool: Competitor, url: string) => tool.sources.find((s) => s.url === url)?.label ?? url;
-
-const ToolCell = ({ tool, cell, showSource }: { tool: Competitor; cell: Cell; showSource: boolean }) => {
-  if (cell === NOT_STATED) return <span className="text-gray-600">{NOT_STATED}</span>;
-  if (!showSource) return <p>{cell.value}</p>;
-  return (
-    <>
-      <p>{cell.value}</p>
-      <p className="mt-1 text-xs text-gray-600">
-        Source: <External href={cell.sourceUrl}>{sourceLabel(tool, cell.sourceUrl)}</External>
-        {cell.alsoSourceUrl && (
-          <>
-            {" and "}
-            <External href={cell.alsoSourceUrl}>{sourceLabel(tool, cell.alsoSourceUrl)}</External>
-          </>
-        )}
-      </p>
-    </>
-  );
-};
+const ToolCell = ({ cell }: { cell: Cell }) =>
+  cell === NOT_STATED ? <span className="text-gray-600">{NOT_STATED}</span> : <p>{cell.value}</p>;
 
 type Props = {
   tools: Competitor[];
@@ -48,8 +13,6 @@ type Props = {
   page: string;
   /** Link each tool's name to its own comparison page (the hub does this). */
   linkNames?: boolean;
-  /** Show a "Source:" link under every cell (the default). The hub turns this off. */
-  cellSources?: boolean;
 };
 
 // The first column stays in view while the rest scrolls, so it is narrower on a phone to leave
@@ -66,7 +29,7 @@ const stickyRow =
  * The scroll area is `relative` so the screen-reader-only text inside links scrolls with it
  * instead of widening the whole page.
  */
-export const CompareTable = ({ tools, caption, page, linkNames = false, cellSources = true }: Props) => {
+export const CompareTable = ({ tools, caption, page, linkNames = false }: Props) => {
   const wide = tools.length > 1;
   const column = wide ? "min-w-[10.5rem]" : "min-w-[12rem]";
   return (
@@ -118,17 +81,10 @@ export const CompareTable = ({ tools, caption, page, linkNames = false, cellSour
                 </th>
                 <td className="bg-[#FFFDF9] p-4 text-sm text-gray-800">
                   <p>{own.value}</p>
-                  {own.href && own.linkText && (
-                    <p className="mt-1 text-xs text-gray-600">
-                      <NewTabLink to={own.href} className="underline underline-offset-2 hover:text-gray-900">
-                        {own.linkText}
-                      </NewTabLink>
-                    </p>
-                  )}
                 </td>
                 {tools.map((tool) => (
                   <td key={tool.slug} className="p-4 text-sm text-gray-700">
-                    <ToolCell tool={tool} cell={tool.rows[row]} showSource={cellSources} />
+                    <ToolCell cell={tool.rows[row]} />
                   </td>
                 ))}
               </tr>
@@ -140,5 +96,4 @@ export const CompareTable = ({ tools, caption, page, linkNames = false, cellSour
   );
 };
 
-export { External };
 export default CompareTable;

@@ -7,7 +7,6 @@ import {
   breadcrumbsFor,
   compareHub,
   differenceOf,
-  formatVerifiedDate,
   hubVerifiedOn,
   rowOrder,
   type Competitor,
@@ -45,6 +44,13 @@ const newTabTags = (html: string) => (html.match(new RegExp(`${A_OPEN}>`, 'g')) 
 const sameTabLinks = (html: string) =>
   (main(html).match(new RegExp(`${A_OPEN}>`, 'g')) ?? []).filter((t) => /\bhref="/.test(t) && !/target="_blank"/.test(t));
 
+/** Readers see answers only: no check date, no source line and no link out to a vendor. */
+const expectNoDatesOrSources = (html: string, text: string) => {
+  expect(text).not.toMatch(/Comparison, checked|Compared on|Source:|Sources|Every source/);
+  expect(text).not.toMatch(/(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d/);
+  expect(main(html)).not.toMatch(/href="https?:/);
+};
+
 describe('/compare (hub)', () => {
   const { html, head } = render('/compare');
   const text = visible(html);
@@ -60,26 +66,21 @@ describe('/compare (hub)', () => {
     expect(types).not.toContain('FAQPage');
   });
 
-  it('has one h1, the checked date and breadcrumbs', () => {
+  it('has one h1 and breadcrumbs, with no date or source links', () => {
     expect(count(html, /<h1[\s>]/g)).toBe(1);
     expect(text).toContain(compareHub.h1);
-    expect(text).toContain(`Comparison, checked ${formatVerifiedDate(hubVerifiedOn)}`);
+    expectNoDatesOrSources(html, text);
     expect(html).toContain('aria-label="Breadcrumb"');
     expect(html).toContain('aria-current="page"');
   });
 
-  it('shows one keyboard-reachable table with a row per question and no sources row', () => {
+  it('shows one keyboard-reachable table with a row per question', () => {
     expect(count(html, /<table[\s>]/g)).toBe(1);
     expect(html).toMatch(/role="region"[^>]*tabindex="0"|tabindex="0"[^>]*role="region"/);
     expect(html).toContain('<caption');
     expect(count(tbody(html), /<tr[\s>]/g)).toBe(rowOrder.length);
     expect(count(html, /scope="col"/g)).toBe(allCompared.length + 2);
     allCompared.forEach((t) => expect(text).toContain(t.name));
-  });
-
-  it('keeps cells to plain answers without a sources row', () => {
-    expect(count(text, /Source:/g)).toBe(0);
-    expect(text).not.toContain('Sources');
   });
 
   it('shows a card for every head-to-head page, with its one-line difference', () => {
@@ -121,20 +122,18 @@ describe.each(allCompared.map((t) => [t.crumb, t] as const))('%s (render)', (_cr
     expect(head?.path).toBe(tool.path);
   });
 
-  it('has one h1, a short answer and a dated note', () => {
+  it('has one h1 and a short answer, with no date or source links', () => {
     expect(count(html, /<h1[\s>]/g)).toBe(1);
     expect(text).toContain(tool.h1);
     expect(text).toContain(tool.shortAnswer);
-    expect(text).toContain(`Comparison, checked ${formatVerifiedDate(tool.verifiedOn)}`);
-    expect(text).toContain(`Compared on ${formatVerifiedDate(tool.verifiedOn)}.`);
+    expect(text).toContain(`Prices and features change; check ${tool.name}'s site for current details.`);
+    expectNoDatesOrSources(html, text);
     if (tool.note) expect(text).toContain(tool.note);
   });
 
-  it('shows a table with a row per question and a source under each answer', () => {
+  it('shows a table with a row per question', () => {
     expect(count(html, /<table[\s>]/g)).toBe(1);
     expect(count(tbody(html), /<tr[\s>]/g)).toBe(rowOrder.length);
-    const stated = rowOrder.filter((r) => tool.rows[r] !== NOT_STATED).length;
-    expect(count(text, /Source:/g)).toBe(stated);
     expect(html).toContain('<caption');
   });
 

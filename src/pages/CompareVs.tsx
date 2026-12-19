@@ -6,14 +6,13 @@ import SiteFooter from "@/components/site/SiteFooter";
 import Seo from "@/components/site/Seo";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 import FaqSection from "@/components/site/FaqSection";
-import { CompareTable, External } from "@/components/site/CompareTable";
+import { CompareTable } from "@/components/site/CompareTable";
 import { pageSeo, type PageKey } from "@/content/seo";
 import {
   POSITIONING,
   allCompared,
   breadcrumbsFor,
   competitorBySlug,
-  formatVerifiedDate,
   rowOrder,
   type BenefitIcon,
   type CompetitorSlug,
@@ -63,9 +62,6 @@ const CompareVs = ({ slug }: { slug: CompetitorSlug }) => {
           <header className="px-4 pb-10 pt-12 sm:px-6 md:pb-12 md:pt-16">
             <div className="container mx-auto max-w-3xl">
               <Breadcrumbs items={breadcrumbsFor(tool)} />
-              <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-stone-950">
-                Comparison, checked {formatVerifiedDate(tool.verifiedOn)}
-              </p>
               <h1 className="mb-6 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl md:text-5xl">{tool.h1}</h1>
               <p className="text-lg text-gray-600 sm:text-xl">{tool.lead}</p>
             </div>
@@ -104,7 +100,7 @@ const CompareVs = ({ slug }: { slug: CompetitorSlug }) => {
               <CompareTable
                 tools={[tool]}
                 page={tool.path}
-                caption={`ActSolo compared with ${tool.name} on ${rowOrder.length} questions, with a source for each answer.`}
+                caption={`ActSolo compared with ${tool.name} on ${rowOrder.length} questions.`}
               />
             </div>
           </section>
@@ -200,22 +196,9 @@ const CompareVs = ({ slug }: { slug: CompetitorSlug }) => {
                   ))}
                 </ul>
               </div>
-              <div className="space-y-2 text-sm text-gray-600">
-                <p>
-                  Compared on {formatVerifiedDate(tool.verifiedOn)}. Prices and features change; check {tool.name}&apos;s
-                  site for current details.
-                </p>
-                <p>
-                  Sources:{" "}
-                  {tool.sources.map((s, i) => (
-                    <span key={s.url}>
-                      {i > 0 && ", "}
-                      <External href={s.url}>{s.label}</External>
-                    </span>
-                  ))}
-                  .
-                </p>
-              </div>
+              <p className="text-sm text-gray-600">
+                Prices and features change; check {tool.name}&apos;s site for current details.
+              </p>
             </div>
           </section>
         </article>

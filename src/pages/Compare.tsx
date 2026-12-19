@@ -12,8 +12,6 @@ import {
   breadcrumbsFor,
   compareHub,
   differenceOf,
-  formatVerifiedDate,
-  hubVerifiedOn,
   rowOrder,
 } from "@/content/compare";
 import { buildPageGraph } from "@/lib/pageGraphs";
@@ -29,9 +27,6 @@ const Compare = () => (
         <header className="px-4 py-16 sm:px-6 md:py-24">
           <div className="container mx-auto max-w-3xl">
             <Breadcrumbs items={breadcrumbsFor()} />
-            <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-stone-950">
-              Comparison, checked {formatVerifiedDate(hubVerifiedOn)}
-            </p>
             <h1 className="mb-6 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl md:text-5xl">{compareHub.h1}</h1>
             <p className="text-lg text-gray-600 sm:text-xl">{compareHub.intro}</p>
           </div>
@@ -57,7 +52,6 @@ const Compare = () => (
             <CompareTable
               tools={allCompared}
               linkNames
-              cellSources={false}
               page={compareHub.path}
               caption={`ActSolo and ${allCompared.length} other tools compared on ${rowOrder.length} questions.`}
             />
