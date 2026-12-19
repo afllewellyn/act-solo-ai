@@ -74,6 +74,9 @@ export function prerender(): Plugin {
             const target = path.join(outDir, outputPathFor(route.path));
             fs.mkdirSync(path.dirname(target), { recursive: true });
             fs.writeFileSync(target, page);
+            // Also write /help.html next to /help/index.html: hosts differ on which one they
+            // serve for the extensionless URL /help, and either one is the same page.
+            if (route.path !== "/") fs.writeFileSync(path.join(outDir, `${route.path.replace(/^\/+/, "")}.html`), page);
             written.push(route.path);
           }
           fs.writeFileSync(path.join(outDir, "sitemap.xml"), buildSitemap(siteRoutes));

@@ -1,16 +1,10 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# One group for every crawler (search and AI). A crawler that matches a named group
+# ignores the "*" group, so do not add per-bot groups without repeating the Disallow lines.
 User-agent: *
 Allow: /
+Disallow: /login
+Disallow: /manage-scripts
+Disallow: /practice/
+Disallow: /test-engine
 
 Sitemap: https://actsolo.ai/sitemap.xml
