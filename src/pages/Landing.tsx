@@ -67,7 +67,7 @@ const Landing = () => {
             <div>
               <p className="text-sm font-semibold uppercase tracking-wider mb-4 text-stone-950">THE AI SCENE PARTNER & SELF-TAPE READER</p>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6 text-left text-gray-900">Your On-Demand AI Scene Partner & Self-Tape Reader</h1>
-              <p className="text-lg sm:text-xl text-gray-600 mb-8 text-left">Sides arrive late and you don't have a reader? ActSolo.AI listens for your cue and answers in real time, with a different AI voice for every character and a teleprompter that keeps your eyes near the lens. Rehearse and tape solo without breaking flow.</p>
+              <p className="text-lg sm:text-xl text-gray-600 mb-8 text-left">Sides arrive late and you don't have a reader? ActSolo.AI listens for your cue and answers in real time, with an AI voice you choose and a teleprompter that keeps your eyes near the lens. Rehearse and tape solo without breaking flow.</p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link to="/login">
                   <Button size="lg" className="w-full sm:w-auto group transition-transform hover:scale-105 bg-black text-white hover:bg-gray-800">
@@ -115,8 +115,8 @@ const Landing = () => {
               },
               {
                 icon: Users,
-                title: "Multi-Character Casting in Seconds.",
-                body: "Give every character in your scene their own AI voice, so you always know who you're reacting to.",
+                title: "Pick Your Scene Partner's Voice.",
+                body: "Choose from a selection of AI voices, preview them, and rehearse the scene with the one that fits.",
               },
               {
                 icon: Eye,

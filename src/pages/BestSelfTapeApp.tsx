@@ -14,7 +14,7 @@ const DESCRIPTION =
 type Cell = "yes" | "partial" | "no";
 const rows: { feature: string; line: Cell; human: Cell; actsolo: Cell }[] = [
   { feature: "Answers your cue without pressing a button", line: "partial", human: "yes", actsolo: "yes" },
-  { feature: "A different voice for each character", line: "partial", human: "no", actsolo: "yes" },
+  { feature: "Choose your scene partner's voice", line: "partial", human: "no", actsolo: "yes" },
   { feature: "Built-in teleprompter that protects your eye-line", line: "partial", human: "no", actsolo: "yes" },
   { feature: "Available at 11pm with no booking", line: "yes", human: "partial", actsolo: "yes" },
   { feature: "No pre-recording your partner's lines", line: "no", human: "yes", actsolo: "yes" },
@@ -152,8 +152,8 @@ const BestSelfTapeApp = () => {
                   Because it's software rather than a person, it changes the economics of rehearsal. It's available
                   the moment the sides arrive — 3pm or 3am — and a run-through costs nothing extra, so you can do
                   twenty takes instead of three without watching a meter. The stronger tools in this category add
-                  capabilities that matter specifically for self-taping: a distinct voice for each character in
-                  multi-person scenes, so your reactions are honest rather than habitual, and a built-in teleprompter
+                  capabilities that matter specifically for self-taping: a natural-sounding voice you can choose
+                  and preview, and a built-in teleprompter
                   that keeps your lines near the camera lens, protecting your eye-line on tape. The category is young
                   and quality varies — which is exactly why the criteria in the next section are worth reading.
                 </p>
@@ -175,8 +175,8 @@ const BestSelfTapeApp = () => {
                 <li className="flex items-start gap-3">
                   <Check className="h-5 w-5 text-white mt-1 flex-shrink-0" aria-hidden="true" />
                   <span>
-                    <strong className="text-white">A voice for every character.</strong> In a three-person scene, one
-                    voice reading everyone makes it hard to react truthfully.
+                    <strong className="text-white">A voice you'd believe.</strong> A flat, robotic reader makes it hard to
+                    react truthfully. Being able to preview and pick the voice helps.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
@@ -226,8 +226,8 @@ const BestSelfTapeApp = () => {
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-gray-900">The verdict</h2>
               <p className="text-lg text-gray-600 mb-10">
                 Line-learning apps help you memorize. Human readers are great when you can book one. For a self-tape
-                reader that's ready the moment the sides arrive, a real-time AI scene partner with a voice for every
-                character and a built-in teleprompter is built for that job, and that's what ActSolo.AI is. ActSolo is free to use and runs in your browser.
+                reader that's ready the moment the sides arrive, a real-time AI scene partner with a voice you choose
+                and a built-in teleprompter is built for that job, and that's what ActSolo.AI is. ActSolo is free to use and runs in your browser.
                 It reads the other parts while you record on your own camera; it doesn't record video itself.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

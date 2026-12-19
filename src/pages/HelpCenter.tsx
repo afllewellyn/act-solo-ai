@@ -30,7 +30,7 @@ const HelpCenter = () => {
       { q: "What script format should I use?", a: "No special format is required. Simply use the rich text editor to style your script. Mark scene partner lines in italic — these will be read aloud by the AI voice during rehearsal. Mark your own lines in bold so you know when it's your turn. Everything else (stage directions, notes) can be left as regular text." },
       { q: "How does Rehearsal Mode work?", a: "In Rehearsal Mode, ActSolo acts as your scene partner. It listens while you speak your lines and, when you finish, answers in character with the other parts in the AI voice you chose. Your script stays on screen with the current line held near the top of the screen, so you can keep your eyes up. Allow microphone access when your browser asks, and adjust the AI's speaking speed in the settings." },
       { q: "How do I assign roles for rehearsal?", a: "When you start a rehearsal, you'll be prompted to assign roles. Select which character you want to play, and ActSolo will voice the other characters' lines for you." },
-      { q: "Can I choose different voices for characters?", a: "Yes! During the role assignment step before rehearsal, you can select from a variety of voices for each character. This helps you distinguish between scene partners and makes rehearsal feel more natural." },
+      { q: "Can I choose the AI voice?", a: "Yes. Before you start, open the rehearsal settings, preview the voices and choose your scene partner's voice. Your choice is saved with the script." },
       { q: "How do I manage and edit my scripts?", a: "The Manage Scripts page is your hub for all your scripts. From there you can add new scripts, edit existing ones using the rich text editor, or delete scripts you no longer need. All changes are saved automatically to your account." },
       { q: "Can I practice offline?", a: "No. ActSolo needs an internet connection to generate voices and save your scripts." },
       { q: "Which browsers and devices work best?", a: "ActSolo is a web app. It works best on a desktop or laptop and also runs on phones and tablets. Use a current version of Chrome, Safari, Firefox or Edge, and make sure your device's audio is on." },
@@ -120,9 +120,9 @@ const HelpCenter = () => {
           </AccordionItem>
 
           <AccordionItem value="voices" className="border-gray-200">
-            <AccordionTrigger className="text-gray-900">Can I choose different voices for characters?</AccordionTrigger>
+            <AccordionTrigger className="text-gray-900">Can I choose the AI voice?</AccordionTrigger>
             <AccordionContent className="text-gray-600">
-              Yes! During the role assignment step before rehearsal, you can select from a variety of voices for each character. This helps you distinguish between scene partners and makes rehearsal feel more natural.
+              Yes. Before you start, open the rehearsal settings, preview the voices and choose your scene partner's voice. Your choice is saved with the script.
             </AccordionContent>
           </AccordionItem>
 
