@@ -1,19 +1,18 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Check, Clock, Eye, Mic, Target, Users, Zap } from "lucide-react";
 import { setCanonical } from "@/lib/seo";
 import actorHeadshotImg from "@/assets/actor-headshot.jpg";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import VoiceSoundboard from "@/components/site/VoiceSoundboard";
+import FaqSection from "@/components/site/FaqSection";
+import FaqJsonLd from "@/components/site/FaqJsonLd";
+import { homeFaqs } from "@/content/faqs";
 
 const HOME_DESCRIPTION =
   "The free AI scene partner and self-tape reader for actors. Rehearse sides solo and get your reader's lines on cue, right in your browser.";
-
-const REPLACE_READER_ANSWER =
-  "You don't have to depend on one. When a reader isn't available, or isn't a good fit, ActSolo gives you a consistent partner so the scene keeps its rhythm. For notes on your choices, book a session with a coach.";
 
 const Landing = () => {
   useEffect(() => {
@@ -21,36 +20,10 @@ const Landing = () => {
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute("content", HOME_DESCRIPTION);
     const restoreCanonical = setCanonical("/");
-    const faq = document.createElement("script");
-    faq.type = "application/ld+json";
-    faq.id = "faq-jsonld-landing";
-    faq.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Is ActSolo a line-learning app?",
-          acceptedAnswer: { "@type": "Answer", text: "It can help you rehearse, but it's built for performance, not just memorization—specifically for self-tapes when you need a responsive partner." }
-        },
-        {
-          "@type": "Question",
-          name: "Does ActSolo replace a human reader?",
-          acceptedAnswer: { "@type": "Answer", text: REPLACE_READER_ANSWER }
-        },
-        {
-          "@type": "Question",
-          name: "Is it a teleprompter?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes—ActSolo includes teleprompter support designed for actors, so you can stay present without breaking eye line." }
-        }
-      ]
-    });
-    document.head.appendChild(faq);
     return () => {
       document.title = "ActSolo.AI — AI Scene Partner & Self-Tape Reader for Actors";
       const meta = document.querySelector('meta[name="description"]');
       if (meta) meta.setAttribute("content", HOME_DESCRIPTION);
-      document.getElementById("faq-jsonld-landing")?.remove();
       restoreCanonical();
     };
   }, []);
@@ -369,36 +342,8 @@ const Landing = () => {
         <div className="container mx-auto max-w-3xl">
           <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3 text-center">FAQ</p>
           <h2 className="text-2xl sm:text-3xl font-bold mb-10 text-center text-gray-900">Frequently Asked Questions</h2>
-          <Accordion type="single" collapsible className="w-full">
-            <AccordionItem value="item-1">
-              <AccordionTrigger className="text-left text-lg font-medium text-gray-900">
-                Is ActSolo a line-learning app?
-              </AccordionTrigger>
-              <AccordionContent className="text-gray-600">
-                It can help you rehearse, but it's built for performance, not just memorization—specifically for
-                self-tapes when you need a responsive partner.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="item-2">
-              <AccordionTrigger className="text-left text-lg font-medium text-gray-900">
-                Does ActSolo replace a human reader?
-              </AccordionTrigger>
-              <AccordionContent className="text-gray-600">
-                You don't have to depend on one. When a reader isn't available, or isn't a good fit, ActSolo gives you
-                a consistent partner so the scene keeps its rhythm. For notes on your choices,{" "}
-                <Link to="/coaching" className="underline">book a session with a coach</Link>.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="item-3">
-              <AccordionTrigger className="text-left text-lg font-medium text-gray-900">
-                Is it a teleprompter?
-              </AccordionTrigger>
-              <AccordionContent className="text-gray-600">
-                Yes—ActSolo includes teleprompter support designed for actors, so you can stay present without breaking
-                eye line.
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
+          <FaqSection faqs={homeFaqs} />
+          <FaqJsonLd faqs={homeFaqs} id="faq-jsonld-home" />
         </div>
       </section>
 
