@@ -9,14 +9,17 @@ import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import VoiceSoundboard from "@/components/site/VoiceSoundboard";
 
-const SELF_TAPE_FAQ_ANSWER =
-  "Yes. ActSolo acts as an on-demand self-tape reader. It listens for your lines and delivers your partner's cues with natural pacing so your scene rhythm stays intact.";
+const HOME_DESCRIPTION =
+  "The free AI scene partner and self-tape reader for actors. Rehearse sides solo and get your reader's lines on cue, right in your browser.";
+
+const REPLACE_READER_ANSWER =
+  "It removes the dependency on one. When a reader isn't available, or isn't a good fit, ActSolo gives you a consistent partner so the scene keeps its rhythm. For notes on your choices, book a session with a coach.";
 
 const Landing = () => {
   useEffect(() => {
     document.title = "ActSolo.AI — AI Scene Partner & Self-Tape Reader for Actors";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "The AI scene partner and responsive self-tape reader for actors. Rehearse sides solo, get instant cue pickups, and record auditions without needing a human reader.");
+    if (meta) meta.setAttribute("content", HOME_DESCRIPTION);
     const restoreCanonical = setCanonical("/");
     const faq = document.createElement("script");
     faq.type = "application/ld+json";
@@ -32,18 +35,13 @@ const Landing = () => {
         },
         {
           "@type": "Question",
-          name: "Does it replace a human reader?",
-          acceptedAnswer: { "@type": "Answer", text: "It removes the dependency. When a reader isn't available—or isn't good—ActSolo gives you a consistent, responsive partner so the scene keeps its rhythm." }
+          name: "Does ActSolo replace a human reader?",
+          acceptedAnswer: { "@type": "Answer", text: REPLACE_READER_ANSWER }
         },
         {
           "@type": "Question",
           name: "Is it a teleprompter?",
           acceptedAnswer: { "@type": "Answer", text: "Yes—ActSolo includes teleprompter support designed for actors, so you can stay present without breaking eye line." }
-        },
-        {
-          "@type": "Question",
-          name: "Can ActSolo replace a human self-tape reader?",
-          acceptedAnswer: { "@type": "Answer", text: SELF_TAPE_FAQ_ANSWER }
         }
       ]
     });
@@ -51,7 +49,7 @@ const Landing = () => {
     return () => {
       document.title = "ActSolo.AI — AI Scene Partner & Self-Tape Reader for Actors";
       const meta = document.querySelector('meta[name="description"]');
-      if (meta) meta.setAttribute("content", "The AI scene partner and responsive self-tape reader for actors. Rehearse sides solo, get instant cue pickups, and record auditions without needing a human reader.");
+      if (meta) meta.setAttribute("content", HOME_DESCRIPTION);
       document.getElementById("faq-jsonld-landing")?.remove();
       restoreCanonical();
     };
@@ -82,6 +80,7 @@ const Landing = () => {
                   </Button>
                 </Link>
               </div>
+              <p className="mt-4 text-sm text-gray-500">Free · Runs in your browser · Best on desktop</p>
               <VoiceSoundboard />
             </div>
             {/* Image Right */}
@@ -227,6 +226,19 @@ const Landing = () => {
         </div>
       </section>
 
+      {/* How recording works */}
+      <section className="py-20 md:py-28 px-4 sm:px-6 bg-white">
+        <div className="container mx-auto max-w-3xl">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-8 text-center text-gray-900">How recording works</h2>
+          <ol className="space-y-4 text-lg text-gray-600 list-decimal pl-6">
+            <li>Paste your sides and pick a voice for each character.</li>
+            <li>Set up your phone or camera the way you normally tape. ActSolo runs on a laptop, tablet or second phone.</li>
+            <li>Press play. ActSolo reads the other parts while your camera records your performance.</li>
+          </ol>
+          <p className="mt-6 text-lg text-gray-900 font-semibold">ActSolo does not record video, so use any camera you like.</p>
+        </div>
+      </section>
+
       {/* Feature 2: Stay Present in the Scene - Image Left, Text Right */}
       <section className="py-20 md:py-32 px-4 sm:px-6">
         <div className="container mx-auto max-w-6xl">
@@ -259,7 +271,7 @@ const Landing = () => {
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="h-5 w-5 text-black mt-0.5 flex-shrink-0" />
-                    <span>Adjustable pacing and timing to match the scene</span>
+                    <span>Adjustable AI speaking speed to match the scene</span>
                   </li>
                 </ul>
               </div>
@@ -333,8 +345,8 @@ const Landing = () => {
                 <h3 className="text-xl font-semibold text-gray-900">Self-Tape Pros</h3>
               </div>
               <p className="text-gray-600">
-                You don't need another tool. You need control, consistency, and a process that keeps performances sharp
-                under pressure. ActSolo is built to reduce friction and protect the work.
+                Bring your own camera, lighting and setup. ActSolo reads the other parts while your phone or camera
+                records, so your tape looks the way you want.
               </p>
             </div>
           </div>
@@ -369,11 +381,12 @@ const Landing = () => {
             </AccordionItem>
             <AccordionItem value="item-2">
               <AccordionTrigger className="text-left text-lg font-medium text-gray-900">
-                Does it replace a human reader?
+                Does ActSolo replace a human reader?
               </AccordionTrigger>
               <AccordionContent className="text-gray-600">
-                It removes the dependency. When a reader isn't available—or isn't good—ActSolo gives you a consistent,
-                responsive partner so the scene keeps its rhythm.
+                It removes the dependency on one. When a reader isn't available, or isn't a good fit, ActSolo gives you
+                a consistent partner so the scene keeps its rhythm. For notes on your choices,{" "}
+                <Link to="/coaching" className="underline">book a session with a coach</Link>.
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="item-3">
@@ -383,14 +396,6 @@ const Landing = () => {
               <AccordionContent className="text-gray-600">
                 Yes—ActSolo includes teleprompter support designed for actors, so you can stay present without breaking
                 eye line.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="item-4">
-              <AccordionTrigger className="text-left text-lg font-medium text-gray-900">
-                Can ActSolo replace a human self-tape reader?
-              </AccordionTrigger>
-              <AccordionContent className="text-gray-600">
-                {SELF_TAPE_FAQ_ANSWER}
               </AccordionContent>
             </AccordionItem>
           </Accordion>
