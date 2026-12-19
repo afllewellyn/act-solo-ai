@@ -1,0 +1,63 @@
+import { coachingFaqs, helpFaqs, homeFaqs } from "@/content/faqs";
+import { pageSeo, type PageKey } from "@/content/seo";
+import {
+  articleNode,
+  breadcrumbNode,
+  faqPageNode,
+  graph,
+  ids,
+  organizationNode,
+  serviceNode,
+  softwareApplicationNode,
+  webPageNode,
+  websiteNode,
+} from "@/lib/schema";
+
+const ARTICLE = {
+  headline: "The Best AI Self-Taping App in 2026",
+  datePublished: "2026-10-08",
+  dateModified: "2026-12-19",
+};
+
+const crumbs = (key: PageKey, name: string) => [
+  { name: "Home", path: "/" },
+  { name, path: pageSeo[key].path },
+];
+
+/** One JSON-LD @graph per public page, or null when the page carries no schema. */
+export function buildPageGraph(key: PageKey) {
+  const page = pageSeo[key];
+  const base = [organizationNode(), websiteNode()];
+  const web = (type?: string, about?: string) =>
+    webPageNode({ path: page.path, name: page.title, description: page.description, type, about });
+
+  switch (key) {
+    case "home":
+      return graph(...base, softwareApplicationNode(), web("WebPage", ids.software), faqPageNode(page.path, homeFaqs));
+    case "help":
+      return graph(...base, web(), breadcrumbNode(page.path, crumbs(key, "Help & FAQ")), faqPageNode(page.path, helpFaqs));
+    case "coaching":
+      return graph(
+        ...base,
+        web(),
+        breadcrumbNode(page.path, crumbs(key, "Acting Coaching")),
+        serviceNode(page.path),
+        faqPageNode(page.path, coachingFaqs),
+      );
+    case "guide":
+      return graph(
+        ...base,
+        web(),
+        breadcrumbNode(page.path, crumbs(key, ARTICLE.headline)),
+        articleNode({ path: page.path, description: page.description, ...ARTICLE }),
+      );
+    case "contact":
+      return graph(...base, web("ContactPage"), breadcrumbNode(page.path, crumbs(key, "Contact")));
+    case "privacy":
+      return graph(...base, web(), breadcrumbNode(page.path, crumbs(key, "Privacy Policy")));
+    case "terms":
+      return graph(...base, web(), breadcrumbNode(page.path, crumbs(key, "Terms of Service")));
+    default:
+      return null;
+  }
+}
