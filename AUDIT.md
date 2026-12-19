@@ -77,3 +77,31 @@ Every route returns the same 3,343-byte shell. No page body, no FAQ text, and no
 Other resolutions: hosting is Lovable with the domain at GoDaddy (row 11 and Stack section, "Cannot tell" superseded). Account deletion goes through the help contact form (row 8 resolved). PDF upload is not offered (row 2 stands).
 
 Product note for the owner: the per-character voice pickers in `RehearsalSettingsDrawer.tsx` and the older role dialogs do not change what the engine speaks. Either wire them into the engine or remove them so the product matches the copy. Phase 4 compare rows use "Choice of AI voices".
+
+## Phase 4 (2026-12-19): /compare hub and head-to-head pages
+
+**What shipped.** `/compare` plus five pages: ActSolo vs ScenePartner, Cold Read, Linus, Counterpart, and AI reader vs human reader (WeAudition). All copy and facts live in `src/content/compare.ts`; the pages, sitemap and schema read it. Per the owner ("we don't need to compare every bit; focus on the core parts and messaging"), the table has 7 rows: What it is, Platform, Price and free option, Responds to your cues, Choice of AI voices, Records video in the app, Script upload. Each page has at most 3 points a side and 4 to 5 FAQs.
+
+**Where the facts come from.** Only each vendor's own pages, read on 2026-12-19 (`verifiedOn`): the App Store listing, the website and pricing page, the help center, and the Google Play listing where it says something the site does not. No review sites or user reviews. Every cell links the page it came from, or reads "Not stated". Five research agents read the vendor pages and I re-read the riskiest claims myself (ScenePartner's monthly/yearly price toggle in Chromium, its privacy policy and Play listing; WeAudition's free-trial, pricing, privacy, recording, coaching, upload, accent and equipment articles; Counterpart's and WeAudition's App Store text).
+
+**ActSolo's own cells** come from this audit and the owner: realtime listening (row 1), paste or type with no upload (row 2), one AI voice per script (row 12), free to use and the two positioning lines (owner), "reader, not recorder" (owner), platform from `/help`.
+
+**The spec's competitor table was out of date.** It was built from search snippets. On the vendors' own pages, all four apps now record in the app (Counterpart: its site says you record your self-tape while it plays the other roles, and it does not say the video is captured in the app) and three import PDFs. ActSolo's honest edges are that it is free to use, runs in a browser, and has human coaching on the same site. The pages say where ActSolo is weaker.
+
+**Where a vendor's own pages disagree, the cell leaves the detail out** (nothing is guessed):
+
+| Tool | Disagreement | What the page does |
+|---|---|---|
+| Linus | Voice count: 100+ (stores) vs 65+ (site). Upload formats: "a PDF or another common format" (listing) vs PDF only (help center). Monthly upload caps differ between pricing page and help center. | No voice count. Upload cell cites the help center (PDF only). No monthly caps. |
+| ScenePartner | Voice count: 20+ (FAQ), 14+, 8 on Plus (pricing). Site FAQ says Android is "coming soon" while a Play listing exists. Free allowance reads "3 auditions", "3 scripts", "3 scenes" on different pages. | Voice cell quotes the pricing page only. Platform cell says the Play listing shows an Android app. Free plan uses the pricing page wording. |
+| Counterpart | App Store text says "all your data stays with you"; its privacy policy lists AI providers. Import limit 10 pages (listing) vs 20 (partner page). Teleprompter appears only in a release note. | Privacy and teleprompter rows dropped. Import cell cites the listing (10 pages). |
+| Cold Read | Listing says processing is on-device and no internet is needed; its linked terms say content may be stored on its servers. | Privacy row dropped. Offline appears only as "its listing says" in prose. |
+| WeAudition | Help center says no AI sharing and removal after the session; the 2018 privacy policy and terms never mention AI. Android is "from late 2026". | Privacy appears only on the human-reader page, attributed to the help center. Android is "mentioned", no date. |
+
+**Rows dropped from the spec's 11** (teleprompter, script privacy statement, human coaching, works offline, free option as its own row): mostly "Not stated" or contradicted by the vendor's own pages. Coaching and privacy stay in prose where they matter (ActSolo's `/coaching` link; the human-reader privacy FAQ).
+
+**Re-check dates.** Linus's Terms and Privacy change on 2026-12-29 (providers stop being named; "not stored" becomes "we then delete the original file"). Re-read Linus then. After that, re-read every tool each quarter. To update: edit the cell in `src/content/compare.ts`, set `verifiedOn`, run `npm test`. The sitemap `lastmod` and the schema `dateModified` follow `verifiedOn`.
+
+**Facts to avoid repeating** (vendor marketing the research could not verify): "#1", "best app on the market", "indistinguishable from a live human reader", "always readers available", "10,000+" and "13,000+ actors", testimonials that name rivals. A test blocks superlatives and attack words in the compare copy.
+
+**Changed outside the compare files:** footer link, homepage link and home FAQ 8, two links in the best-ai guide, a CollectionPage type for the hub in `schema.test.ts`, a hub OG image (`public/og-compare.jpg`, text only, no rival logos), compare checks in `scripts/smoke-test.mjs`.
