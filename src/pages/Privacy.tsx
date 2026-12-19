@@ -51,7 +51,7 @@ const Privacy = () => {
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold text-gray-900">4. Third-Party Services</h2>
             <p className="text-gray-600">
-              We use third-party services for authentication, text-to-speech, and hosting. These services have their own privacy policies governing their use of your data. Your scripts are saved to your account, and other users can't see them. To generate your partner's voice, your script text is sent to our voice provider, which reads it to create the speech.
+              We use third-party services for authentication, text-to-speech, and hosting. These services have their own privacy policies governing their use of your data. Your scripts are saved to your account. We don't read them, and other users can't see them. Your script text goes to our voice provider only while you rehearse, so your scene partner can respond in real time.
             </p>
           </section>
 
