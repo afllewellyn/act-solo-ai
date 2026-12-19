@@ -44,7 +44,7 @@ describe('page graphs', () => {
   it.each(indexable)('%s: carries Organization, WebSite and a WebPage with the right url', (k) => {
     expect(find(k, 'Organization')).toBeTruthy();
     expect(find(k, 'WebSite')).toBeTruthy();
-    const types = ['WebPage', 'ContactPage'];
+    const types = ['WebPage', 'ContactPage', 'CollectionPage'];
     const page = nodes(k).find((n) => types.includes(n['@type']))!;
     expect(page.url).toBe(`https://actsolo.ai${pageSeo[k].path === '/' ? '/' : pageSeo[k].path}`);
     expect(page.name).toBe(pageSeo[k].title);
@@ -65,7 +65,7 @@ describe('page graphs', () => {
         expect(q.acceptedAnswer.text).toBe(faqs[i].a);
       });
     });
-    (['guide', 'contact', 'privacy', 'terms'] as PageKey[]).forEach((k) => expect(find(k, 'FAQPage')).toBeUndefined());
+    (['guide', 'compare', 'contact', 'privacy', 'terms'] as PageKey[]).forEach((k) => expect(find(k, 'FAQPage')).toBeUndefined());
   });
 
   it('home describes a free web app', () => {
@@ -93,7 +93,7 @@ describe('page graphs', () => {
   });
 
   it('inner pages have a breadcrumb that starts at Home', () => {
-    (['help', 'coaching', 'guide', 'contact', 'privacy', 'terms'] as PageKey[]).forEach((k) => {
+    (['help', 'coaching', 'guide', 'compare', 'contact', 'privacy', 'terms'] as PageKey[]).forEach((k) => {
       const b = find(k, 'BreadcrumbList')!;
       expect(b.itemListElement[0].name).toBe('Home');
       expect(b.itemListElement[0].item).toBe('https://actsolo.ai/');

@@ -33,7 +33,7 @@ const CellIcon = ({ v }: { v: Cell }) =>
 
 const BestSelfTapeApp = () => {
   return (
-    <div className="min-h-screen bg-[#FFFDF9] overflow-x-hidden">
+    <div className="min-h-screen bg-[#FFFDF9] overflow-x-clip">
       <Seo {...pageSeo.guide} jsonLd={buildPageGraph("guide")} />
       <SiteHeader active="guide" />
       <main>
@@ -82,8 +82,12 @@ const BestSelfTapeApp = () => {
                 <p className="text-lg text-gray-600">
                   Where they fall short is the scene itself. Many of them don't react to you: you
                   tap a button (or wait out a fixed timer) to trigger the next line, and your partner's lines are
-                  either read by one flat synthetic voice or recorded by you in advance. (Some newer apps do respond
-                  to your voice, so check each one.) With a timer or a button, the rhythm you rehearse is a rhythm you
+                  either read by one flat synthetic voice or recorded by you in advance. (Several newer apps do respond
+                  to your voice. The{" "}
+                  <Link to="/compare" className="underline underline-offset-2 hover:text-gray-900">
+                    comparison page
+                  </Link>{" "}
+                  shows what each one's own pages say.) With a timer or a button, the rhythm you rehearse is a rhythm you
                   set yourself, not the give and take of a living scene partner. It can feel like practicing
                   <em> recall</em> rather than practicing <em>listening</em>. If your only goal this week is to get
                   lines into your head, these apps are a reasonable fit. If your goal is to feel the scene, they're
@@ -189,7 +193,11 @@ const BestSelfTapeApp = () => {
                 </table>
               </div>
               <p className="text-sm text-gray-500 mt-4">
-                Comparison reflects typical features of each category, reviewed December 2026. Individual apps and services vary, so check each one's own site for current details.
+                Comparison reflects typical features of each category, reviewed December 2026. Individual apps and services vary, so check each one's own site for current details. For named apps, see the{" "}
+                <Link to="/compare" className="underline underline-offset-2 hover:text-gray-700">
+                  head-to-head comparisons
+                </Link>
+                .
               </p>
             </div>
           </section>

@@ -107,6 +107,10 @@ All colors MUST be HSL.
   * {
     @apply border-border;
   }
+  /* A heading that receives focus from a page change is not a control, so it gets no outline. */
+  h1[tabindex="-1"]:focus {
+    outline: none;
+  }
 
   body {
     @apply bg-background text-foreground;

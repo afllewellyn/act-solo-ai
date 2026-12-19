@@ -9,6 +9,7 @@ import ManageScripts from "./pages/ManageScripts";
 import Practice from "./pages/Practice";
 import NotFound from "./pages/NotFound";
 import { marketingRoutes } from "./routes/marketingRoutes";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { ConversationEngineTest } from "./components/ConversationEngineTest";
 
 const queryClient = new QueryClient();
@@ -20,6 +21,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <ScrollToTop />
           <Routes>
             {marketingRoutes.map((r) => (
               <Route key={r.path} path={r.path} element={r.element} />

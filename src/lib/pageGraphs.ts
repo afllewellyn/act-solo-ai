@@ -1,3 +1,4 @@
+import { breadcrumbsFor, competitorBySlug, hubVerifiedOn, type CompetitorSlug } from "@/content/compare";
 import { coachingFaqs, helpFaqs, homeFaqs } from "@/content/faqs";
 import { pageSeo, type PageKey } from "@/content/seo";
 import {
@@ -19,6 +20,15 @@ const ARTICLE = {
   dateModified: "2026-12-19",
 };
 
+/** Which page key shows which tool. */
+const compareSlugs: Partial<Record<PageKey, CompetitorSlug>> = {
+  compareScenePartner: "scenepartner",
+  compareColdRead: "coldread",
+  compareLinus: "linus",
+  compareCounterpart: "counterpart",
+  compareHuman: "weaudition",
+};
+
 const crumbs = (key: PageKey, name: string) => [
   { name: "Home", path: "/" },
   { name, path: pageSeo[key].path },
@@ -31,7 +41,30 @@ export function buildPageGraph(key: PageKey) {
   const web = (type?: string, about?: string) =>
     webPageNode({ path: page.path, name: page.title, description: page.description, type, about });
 
+  const slug = compareSlugs[key];
+  if (slug) {
+    const tool = competitorBySlug[slug];
+    return graph(
+      ...base,
+      webPageNode({ path: page.path, name: page.title, description: page.description, dateModified: tool.verifiedOn }),
+      breadcrumbNode(page.path, breadcrumbsFor(tool)),
+      faqPageNode(page.path, tool.faqs),
+    );
+  }
+
   switch (key) {
+    case "compare":
+      return graph(
+        ...base,
+        webPageNode({
+          path: page.path,
+          name: page.title,
+          description: page.description,
+          type: "CollectionPage",
+          dateModified: hubVerifiedOn,
+        }),
+        breadcrumbNode(page.path, breadcrumbsFor()),
+      );
     case "home":
       return graph(...base, softwareApplicationNode(), web("WebPage", ids.software), faqPageNode(page.path, homeFaqs));
     case "help":

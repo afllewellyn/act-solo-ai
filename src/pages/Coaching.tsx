@@ -45,7 +45,7 @@ const Coaching = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF9] overflow-x-hidden">
+    <div className="min-h-screen bg-[#FFFDF9] overflow-x-clip">
       <Seo {...pageSeo.coaching} jsonLd={buildPageGraph("coaching")} />
       <SiteHeader active="coaching" />
 
@@ -96,18 +96,18 @@ const Coaching = () => {
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
               Rehearse with ActSolo. Refine with a coach.
             </h2>
-            <p className="text-lg mt-6 max-w-2xl mx-auto text-white/70">
+            <p className="text-lg sm:text-xl mt-6 max-w-2xl mx-auto text-white/90">
               Use ActSolo to run lines and get the take on its feet. Then bring it to a session for feedback on the
               choices only a person can see.
             </p>
             <div className="grid md:grid-cols-2 gap-6 mt-12 text-left">
               <div className="border border-white/20 rounded-2xl p-8">
                 <h3 className="text-xl font-semibold text-white mb-3">Step 1 – Rehearse in ActSolo</h3>
-                <p className="text-white/70">Paste your sides, assign AI voices, and run the scene until it moves.</p>
+                <p className="text-lg text-white/90">Paste your sides, assign AI voices, and run the scene until it moves.</p>
               </div>
               <div className="border border-white/20 rounded-2xl p-8">
                 <h3 className="text-xl font-semibold text-white mb-3">Step 2 – Get a coach's eye</h3>
-                <p className="text-white/70">Choices, energy, and self-tape polish from a working actor.</p>
+                <p className="text-lg text-white/90">Choices, energy, and self-tape polish from a working actor.</p>
               </div>
             </div>
           </div>
@@ -167,16 +167,16 @@ const Coaching = () => {
         </section>
 
         {/* Pricing */}
-        <section className="py-20 md:py-32 px-4 sm:px-6 bg-secondary">
+        <section className="py-20 md:py-32 px-4 sm:px-6 bg-slate-100">
           <div className="container mx-auto max-w-4xl text-center">
-            <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">PRICING</p>
-            <h2 className="text-2xl sm:text-3xl font-bold mb-12 text-primary">One session. One clear price.</h2>
+            <p className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-3">PRICING</p>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-12 text-gray-900">One session. One clear price.</h2>
             <div className="bg-white rounded-3xl shadow-xl p-8 sm:p-10 max-w-lg mx-auto text-left">
               <p className="text-gray-900 mb-6">
                 <span className="text-4xl font-bold">$150</span>
-                <span className="text-gray-600"> / hour-long session</span>
+                <span className="text-gray-700"> / hour-long session</span>
               </p>
-              <ul className="text-gray-600 space-y-3 mb-8">
+              <ul className="text-lg text-gray-700 space-y-3 mb-8">
                 {[
                   "Virtual sessions, wherever you are",
                   "One-on-one with Anna Cameron, working actor and acting coach",
@@ -190,7 +190,7 @@ const Coaching = () => {
               </ul>
               <BookButton label="Book a session →" />
             </div>
-            <p className="text-sm text-muted-foreground mt-6 max-w-lg mx-auto">
+            <p className="text-base text-gray-700 mt-6 max-w-lg mx-auto">
               Reschedule up to 24 hours ahead. Cancellations inside 24 hours may be non-refundable. No booking is
               guaranteed. Coaching is provided by Cameraon Creative.
             </p>
@@ -200,7 +200,7 @@ const Coaching = () => {
         {/* FAQ */}
         <section className="py-20 md:py-32 px-4 sm:px-6 bg-white">
           <div className="container mx-auto max-w-3xl">
-            <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3 text-center">FAQ</p>
+            <p className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-3 text-center">FAQ</p>
             <h2 className="text-2xl sm:text-3xl font-bold mb-10 text-center text-gray-900">Frequently Asked Questions</h2>
             <FaqSection faqs={coachingFaqs} page="coaching" />
             <p className="mt-8 text-center text-gray-600">
@@ -216,7 +216,7 @@ const Coaching = () => {
         {/* Final CTA */}
         <section className="py-20 md:py-32 px-4 sm:px-6">
           <div className="container mx-auto max-w-4xl text-center">
-            <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">GET STARTED</p>
+            <p className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-3">GET STARTED</p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-gray-900">Take your next self-tape further</h2>
             <p className="text-lg text-gray-600 mb-10 max-w-2xl mx-auto">
               Rehearse with ActSolo. Then bring it to someone who can tell you what's working.

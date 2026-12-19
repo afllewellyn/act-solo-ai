@@ -80,7 +80,7 @@ const Privacy = () => {
             <Link to="/contact" className="hover:text-gray-900">Contact</Link>
             <Link to="/help" className="hover:text-gray-900">Help</Link>
           </div>
-          <p className="text-sm text-gray-500">© 2025 ActSolo.AI. All rights reserved.</p>
+          <p className="text-sm text-gray-600">© {new Date().getFullYear()} ActSolo.AI. All rights reserved.</p>
         </div>
       </footer>
     </div>

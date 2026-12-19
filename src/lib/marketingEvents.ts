@@ -16,7 +16,7 @@ export function trackGuideCtaClicked(cta: string, destination: string) {
   posthog.capture("guide_cta_clicked", { cta, destination });
 }
 
-/** Wired up when the /compare pages ship; exported and tested now so the event name is settled. */
+/** Fired by the /compare pages: table links, head-to-head cards and the calls to action. */
 export function trackCompareCtaClicked(cta: string, destination: string, page?: string) {
   posthog.capture("compare_cta_clicked", { cta, destination, ...(page ? { page } : {}) });
 }
