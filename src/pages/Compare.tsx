@@ -59,7 +59,7 @@ const Compare = () => (
               linkNames
               cellSources={false}
               page={compareHub.path}
-              caption={`ActSolo and ${allCompared.length} other tools compared on ${rowOrder.length} questions. The last row links each tool's sources.`}
+              caption={`ActSolo and ${allCompared.length} other tools compared on ${rowOrder.length} questions.`}
             />
             <p className="mt-4 px-4 text-sm text-gray-600 sm:px-0">
               Scroll sideways to see every tool. Each tool name links to its own comparison with ActSolo, where every

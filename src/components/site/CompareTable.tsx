@@ -48,10 +48,7 @@ type Props = {
   page: string;
   /** Link each tool's name to its own comparison page (the hub does this). */
   linkNames?: boolean;
-  /**
-   * Show a "Source:" link under every cell (the default). The hub turns this off and adds one
-   * "Sources" row instead; each head-to-head page keeps the per-cell links.
-   */
+  /** Show a "Source:" link under every cell (the default). The hub turns this off. */
   cellSources?: boolean;
 };
 
@@ -137,40 +134,6 @@ export const CompareTable = ({ tools, caption, page, linkNames = false, cellSour
               </tr>
             );
           })}
-          {!cellSources && (
-            <tr className="border-t border-gray-200 align-top">
-              <th scope="row" className={stickyRow}>
-                Sources
-              </th>
-              <td className="bg-[#FFFDF9] p-4 text-sm text-gray-700">
-                <NewTabLink to="/help" className="underline underline-offset-2 hover:text-gray-900">
-                  Help center
-                </NewTabLink>
-              </td>
-              {tools.map((tool) => (
-                <td key={tool.slug} className="p-4 text-sm text-gray-700">
-                  <ul className="space-y-1">
-                    {tool.sources.slice(0, 2).map((s) => (
-                      <li key={s.url}>
-                        <External href={s.url} context={tool.name}>
-                          {s.label}
-                        </External>
-                      </li>
-                    ))}
-                    <li>
-                      <NewTabLink
-                        to={tool.path}
-                        className="underline underline-offset-2 hover:text-gray-900"
-                        onClick={() => trackCompareCtaClicked("table_sources_link", tool.path, page)}
-                      >
-                        Every source<span className="sr-only">{` for ${tool.name}`}</span>
-                      </NewTabLink>
-                    </li>
-                  </ul>
-                </td>
-              ))}
-            </tr>
-          )}
         </tbody>
       </table>
     </div>

@@ -132,19 +132,6 @@ describe.each(allCompared.map((t) => [t.name, t] as const))('%s', (_name, tool) 
     });
   });
 
-  it('shows the hub two sources that back at least one answer', () => {
-    const used = new Set<string>();
-    cells(tool).forEach((cell) => {
-      if (cell === NOT_STATED) return;
-      used.add(cell.sourceUrl);
-      if (cell.alsoSourceUrl) used.add(cell.alsoSourceUrl);
-    });
-    // The hub shows only the first two sources, so at least one of them must be a page a cell links.
-    const shown = tool.sources.slice(0, 2);
-    shown.forEach((s) => expect(s.url).toMatch(/^https:\/\//));
-    expect(shown.some((s) => used.has(s.url))).toBe(true);
-  });
-
   it('opens with a three-sentence answer', () => {
     expect(sentenceCount(tool.shortAnswer)).toBe(3);
     expect(tool.shortAnswer).toContain('ActSolo');

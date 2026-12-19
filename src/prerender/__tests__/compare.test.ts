@@ -68,21 +68,18 @@ describe('/compare (hub)', () => {
     expect(html).toContain('aria-current="page"');
   });
 
-  it('shows one keyboard-reachable table: a row per question, then a sources row', () => {
+  it('shows one keyboard-reachable table with a row per question and no sources row', () => {
     expect(count(html, /<table[\s>]/g)).toBe(1);
     expect(html).toMatch(/role="region"[^>]*tabindex="0"|tabindex="0"[^>]*role="region"/);
     expect(html).toContain('<caption');
-    expect(count(tbody(html), /<tr[\s>]/g)).toBe(rowOrder.length + 1);
+    expect(count(tbody(html), /<tr[\s>]/g)).toBe(rowOrder.length);
     expect(count(html, /scope="col"/g)).toBe(allCompared.length + 2);
     allCompared.forEach((t) => expect(text).toContain(t.name));
   });
 
-  it('keeps cells to plain answers and puts the sources in one row', () => {
+  it('keeps cells to plain answers without a sources row', () => {
     expect(count(text, /Source:/g)).toBe(0);
-    expect(text).toContain('Sources');
-    allCompared.forEach((t) => {
-      t.sources.slice(0, 2).forEach((s) => expect(html).toContain(`href="${s.url.replace(/&/g, '&amp;')}"`));
-    });
+    expect(text).not.toContain('Sources');
   });
 
   it('shows a card for every head-to-head page, with its one-line difference', () => {
@@ -98,13 +95,6 @@ describe('/compare (hub)', () => {
     expect(tags.length).toBeGreaterThan(0);
     tags.forEach((tag) => expect(tag).toContain('rel="noopener noreferrer"'));
     expect(sameTabLinks(html)).toEqual([]);
-  });
-
-  it('tells screen readers which tool each repeated source link belongs to', () => {
-    allCompared.forEach((t) => {
-      expect(html).toContain(` for ${t.name} (opens in a new tab)`);
-      expect(html).toContain(`Every source<span class="sr-only"> for ${t.name}</span>`);
-    });
   });
 
   it('answers the choosing questions in the page text', () => {
