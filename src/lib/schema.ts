@@ -41,6 +41,8 @@ export const webPageNode = (opts: {
   description: string;
   type?: string;
   about?: string;
+  /** Date the page's facts were last checked (YYYY-MM-DD), when the page shows one. */
+  dateModified?: string;
 }): JsonLdNode => ({
   "@type": opts.type ?? "WebPage",
   "@id": ids.webpage(opts.path),
@@ -50,6 +52,7 @@ export const webPageNode = (opts: {
   inLanguage: "en",
   isPartOf: { "@id": ids.website },
   ...(opts.about ? { about: { "@id": opts.about } } : {}),
+  ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
 });
 
 export const breadcrumbNode = (path: string, crumbs: Array<{ name: string; path: string }>): JsonLdNode => ({

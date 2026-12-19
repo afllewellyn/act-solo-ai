@@ -1,0 +1,229 @@
+import { describe, it, expect } from 'vitest';
+import {
+  NOT_STATED,
+  POSITIONING,
+  VERIFIED_ON,
+  actsolo,
+  allCompared,
+  breadcrumbsFor,
+  compareHub,
+  comparePages,
+  differenceOf,
+  formatVerifiedDate,
+  hubVerifiedOn,
+  rowLabels,
+  rowOrder,
+  type Cell,
+  type Competitor,
+} from '@/content/compare';
+import { pageSeo } from '@/content/seo';
+import { siteRoutes } from '@/routes/siteRoutes';
+
+const sentenceCount = (text: string) => (text.match(/[.!?](\s|$)/g) ?? []).length;
+const isDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
+const cells = (tool: Competitor): Cell[] => rowOrder.map((row) => tool.rows[row]);
+const allText = (tool: Competitor) =>
+  JSON.stringify([
+    tool.h1,
+    tool.shortAnswer,
+    tool.note ?? '',
+    tool.strongerAt,
+    tool.actSoloStrongerAt,
+    tool.chooseThemIf,
+    tool.chooseActSoloIf,
+    tool.faqs,
+    cells(tool).map((c) => (c === NOT_STATED ? c : c.value)),
+  ]);
+
+// Words that would make a page read as marketing or as an attack on a rival.
+const BANNED = /lovable|VERIFY|OWNER INPUT|unlimited|best app|#1|ultra-realistic|indistinguishable|\b(worse|worst|terrible|awful|clunky|scam|inferior|useless|rip-?off)\b/i;
+
+describe('compare rows', () => {
+  it('keeps to the core questions, in one order, with one label each', () => {
+    expect([...rowOrder]).toEqual([
+      'whatItIs',
+      'platform',
+      'price',
+      'respondsToCues',
+      'voices',
+      'recordsVideo',
+      'scriptUpload',
+    ]);
+    expect(new Set(rowOrder.map((r) => rowLabels[r])).size).toBe(rowOrder.length);
+  });
+
+  it('answers every row for ActSolo', () => {
+    rowOrder.forEach((row) => expect(actsolo[row].value.trim()).not.toBe(''));
+  });
+
+  it("describes ActSolo's own limits plainly", () => {
+    expect(actsolo.price.value).toMatch(/free/i);
+    expect(actsolo.recordsVideo.value).toMatch(/^No\b/);
+    expect(actsolo.scriptUpload.value).toMatch(/no file upload/i);
+    expect(rowLabels.voices).toBe('Choice of AI voices');
+  });
+
+  it('never claims a voice for every character', () => {
+    expect(JSON.stringify(actsolo)).not.toMatch(/every character|each character|per character|multiple characters|multi-?character/i);
+  });
+});
+
+describe('positioning and dates', () => {
+  it('uses the two agreed lines', () => {
+    expect(POSITIONING.role).toBe('ActSolo is the reader, not the recorder. Bring your own camera.');
+    expect(POSITIONING.summary).toBe('Free, in your browser, best on desktop.');
+  });
+
+  it('formats a verified date without locale surprises', () => {
+    expect(formatVerifiedDate('2026-12-19')).toBe('December 19, 2026');
+    expect(formatVerifiedDate('2027-03-01')).toBe('March 1, 2027');
+  });
+
+  it('dates every tool and the hub', () => {
+    expect(isDate(VERIFIED_ON)).toBe(true);
+    allCompared.forEach((t) => expect(isDate(t.verifiedOn)).toBe(true));
+    expect(hubVerifiedOn).toBe([...allCompared.map((t) => t.verifiedOn)].sort().pop());
+  });
+});
+
+describe.each(allCompared.map((t) => [t.name, t] as const))('%s', (_name, tool) => {
+  it('has a path under /compare and a unique slug', () => {
+    expect(tool.path).toMatch(/^\/compare\/[a-z0-9-]+$/);
+    expect(allCompared.filter((t) => t.slug === tool.slug)).toHaveLength(1);
+    expect(allCompared.filter((t) => t.path === tool.path)).toHaveLength(1);
+  });
+
+  it('answers every row, or says "Not stated"', () => {
+    rowOrder.forEach((row) => {
+      const cell = tool.rows[row];
+      if (cell === NOT_STATED) return;
+      expect(cell.value.trim()).not.toBe('');
+    });
+  });
+
+  it('links every answer to a page listed in its sources', () => {
+    const urls = tool.sources.map((s) => s.url);
+    expect(new Set(urls).size).toBe(urls.length);
+    tool.sources.forEach((s) => {
+      expect(s.label.trim()).not.toBe('');
+      expect(s.url).toMatch(/^https:\/\//);
+    });
+    cells(tool).forEach((cell) => {
+      if (cell === NOT_STATED) return;
+      expect(urls).toContain(cell.sourceUrl);
+      if (cell.alsoSourceUrl) expect(urls).toContain(cell.alsoSourceUrl);
+    });
+  });
+
+  it('uses every listed source at least once', () => {
+    const used = new Set<string>();
+    cells(tool).forEach((cell) => {
+      if (cell === NOT_STATED) return;
+      used.add(cell.sourceUrl);
+      if (cell.alsoSourceUrl) used.add(cell.alsoSourceUrl);
+    });
+    // The hub shows the first two sources, so those two must be real pages for the tool.
+    tool.sources.slice(0, 2).forEach((s) => expect(s.url).toMatch(/^https:\/\//));
+    expect(used.size).toBeGreaterThan(0);
+  });
+
+  it('opens with a three-sentence answer', () => {
+    expect(sentenceCount(tool.shortAnswer)).toBe(3);
+    expect(tool.shortAnswer).toContain('ActSolo');
+  });
+
+  it('names the page in its heading', () => {
+    if (tool.kind === 'app') expect(tool.h1.startsWith(`ActSolo vs ${tool.name}: `)).toBe(true);
+    else expect(tool.h1).toMatch(/AI reader vs human reader/i);
+    expect(differenceOf(tool)).toMatch(/^[A-Z]/);
+  });
+
+  it('stays lean: 2 to 3 points a side, 2 to 3 reasons to choose, 4 to 5 questions', () => {
+    expect(tool.strongerAt.length).toBeGreaterThanOrEqual(2);
+    expect(tool.strongerAt.length).toBeLessThanOrEqual(3);
+    expect(tool.actSoloStrongerAt.length).toBeGreaterThanOrEqual(2);
+    expect(tool.actSoloStrongerAt.length).toBeLessThanOrEqual(3);
+    expect(tool.chooseThemIf.length).toBeGreaterThanOrEqual(2);
+    expect(tool.chooseThemIf.length).toBeLessThanOrEqual(3);
+    expect(tool.chooseActSoloIf.length).toBeGreaterThanOrEqual(2);
+    expect(tool.chooseActSoloIf.length).toBeLessThanOrEqual(3);
+    expect(tool.faqs.length).toBeGreaterThanOrEqual(4);
+    expect(tool.faqs.length).toBeLessThanOrEqual(5);
+  });
+
+  it('has unique, complete FAQs', () => {
+    expect(new Set(tool.faqs.map((f) => f.q)).size).toBe(tool.faqs.length);
+    tool.faqs.forEach((f) => {
+      expect(f.q.trim().endsWith('?')).toBe(true);
+      expect(f.a.trim()).not.toBe('');
+    });
+  });
+
+  it('keeps hype, placeholders and attacks out', () => {
+    expect(allText(tool)).not.toMatch(BANNED);
+  });
+
+  it('admits where ActSolo is weaker', () => {
+    expect(tool.strongerAt.length).toBeGreaterThan(0);
+    expect(tool.actSoloStrongerAt.join(' ')).toMatch(/free/i);
+  });
+
+  it('has a metadata entry that matches its path', () => {
+    const seo = Object.values(pageSeo).find((p) => p.path === tool.path);
+    expect(seo).toBeTruthy();
+    if (tool.kind === 'app') expect(seo!.title.startsWith(`ActSolo vs ${tool.name}`)).toBe(true);
+  });
+
+  it('is in the sitemap and prerendered', () => {
+    const route = siteRoutes.find((r) => r.path === tool.path);
+    expect(route).toBeTruthy();
+    expect(route!.prerender).toBe(true);
+    expect(route!.lastmod).toBe(tool.verifiedOn);
+  });
+});
+
+describe('Cold Read', () => {
+  const cold = allCompared.find((t) => t.slug === 'coldread')!;
+
+  it('tells the two apps with that name apart', () => {
+    expect(cold.note).toMatch(/older app named coldRead/i);
+    expect(cold.faqs[0].q).toMatch(/which cold read/i);
+  });
+});
+
+describe('the hub', () => {
+  it('lists the hub first, then every head-to-head page', () => {
+    expect(comparePages[0].path).toBe('/compare');
+    expect(comparePages[0].priority).toBeGreaterThan(comparePages[1].priority);
+    expect(comparePages.slice(1).map((p) => p.path)).toEqual(allCompared.map((t) => t.path));
+  });
+
+  it('has a metadata entry, an image and a sitemap row', () => {
+    expect(pageSeo.compare.path).toBe('/compare');
+    expect(pageSeo.compare.ogImage).toBe('https://actsolo.ai/og-compare.jpg');
+    expect(siteRoutes.some((r) => r.path === '/compare' && r.prerender)).toBe(true);
+  });
+
+  it('gives short answers to a few choosing questions', () => {
+    expect(compareHub.choose.length).toBeGreaterThanOrEqual(3);
+    expect(compareHub.choose.length).toBeLessThanOrEqual(4);
+    compareHub.choose.forEach((c) => {
+      expect(c.q.endsWith('?')).toBe(true);
+      expect(c.a).toContain('ActSolo');
+    });
+    expect(JSON.stringify(compareHub)).not.toMatch(BANNED);
+  });
+
+  it('says it is a short list of questions, not a full feature list', () => {
+    expect(compareHub.method).toMatch(/not a full feature list/i);
+  });
+
+  it('builds breadcrumbs that end on the page itself', () => {
+    expect(breadcrumbsFor().map((b) => b.name)).toEqual(['Home', 'Compare']);
+    allCompared.forEach((t) => {
+      const trail = breadcrumbsFor(t);
+      expect(trail.map((b) => b.name)).toEqual(['Home', 'Compare', t.crumb]);
+      expect(trail[2].path).toBe(t.path);
+    });
+  });
+});

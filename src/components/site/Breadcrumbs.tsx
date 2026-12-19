@@ -1,0 +1,29 @@
+import { Link } from "react-router-dom";
+import { ChevronRight } from "lucide-react";
+
+/** Visible breadcrumb trail. Pages build it from the same list as their BreadcrumbList schema. */
+export const Breadcrumbs = ({ items }: { items: Array<{ name: string; path: string }> }) => (
+  <nav aria-label="Breadcrumb" className="mb-6">
+    <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-500">
+      {items.map((item, i) => {
+        const last = i === items.length - 1;
+        return (
+          <li key={item.path} className="flex items-center gap-x-2">
+            {last ? (
+              <span aria-current="page" className="text-gray-700">
+                {item.name}
+              </span>
+            ) : (
+              <Link to={item.path} className="underline-offset-2 hover:text-gray-900 hover:underline">
+                {item.name}
+              </Link>
+            )}
+            {!last && <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />}
+          </li>
+        );
+      })}
+    </ol>
+  </nav>
+);
+
+export default Breadcrumbs;

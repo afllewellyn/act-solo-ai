@@ -5,6 +5,8 @@ export type PageSeo = {
   description: string;
   ogTitle?: string;
   ogDescription?: string;
+  /** Absolute URL of a 1200 by 630 image. Pages without one use DEFAULT_OG_IMAGE. */
+  ogImage?: string;
   noindex?: boolean;
 };
 
@@ -37,6 +39,43 @@ export const pageSeo = {
     title: "The Best AI Self-Taping App in 2026 – ActSolo.AI",
     description:
       "How to choose an AI scene partner and self-tape reader in 2026: line-learning apps vs. human reader services vs. real-time conversational AI.",
+  },
+  compare: {
+    path: "/compare",
+    title: "AI Scene Partner and Self-Tape Reader Apps Compared (2026)",
+    description:
+      "Compare ActSolo, ScenePartner, Cold Read, Linus, Counterpart and WeAudition on price, in-app recording, script upload, voices and privacy.",
+    ogImage: "https://actsolo.ai/og-compare.jpg",
+  },
+  compareScenePartner: {
+    path: "/compare/actsolo-vs-scenepartner",
+    title: "ActSolo vs ScenePartner: Free Reader or Built-In Recording",
+    description:
+      "ActSolo is free and runs in your browser. ScenePartner imports PDFs and records in the app. See features, prices and limits, checked December 2026.",
+  },
+  compareColdRead: {
+    path: "/compare/actsolo-vs-coldread",
+    title: "ActSolo vs Cold Read: Free Browser Reader or iOS App",
+    description:
+      "ActSolo is free and runs in your browser. Cold Read, per its listing, works offline and records in the app. Compare prices, features and limits.",
+  },
+  compareLinus: {
+    path: "/compare/actsolo-vs-linus",
+    title: "ActSolo vs Linus: Free to Use or Pay by Pass or Plan",
+    description:
+      "ActSolo is free and runs in your browser. Linus adds PDF upload, 100+ voices and in-app recording, sold as passes and subscriptions. Compare the two.",
+  },
+  compareCounterpart: {
+    path: "/compare/actsolo-vs-counterpart",
+    title: "ActSolo vs Counterpart: Free Browser Reader or iOS App",
+    description:
+      "ActSolo is free and runs in your browser. Counterpart is an iOS app that imports PDFs and records in the app. Compare features, prices and limits.",
+  },
+  compareHuman: {
+    path: "/compare/ai-reader-vs-human-reader",
+    title: "AI Reader vs Human Reader for Self-Tapes: When to Use Each",
+    description:
+      "When to use an AI reader like ActSolo and when to book a live human reader such as WeAudition: cost, availability, notes, recording and privacy.",
   },
   contact: {
     path: "/contact",

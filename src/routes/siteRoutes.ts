@@ -1,3 +1,5 @@
+import { comparePages } from "../content/compare";
+
 /**
  * Public pages that search engines should see. Plain data with no React imports,
  * so the build (sitemap, prerender) and the app read the same list.
@@ -19,6 +21,14 @@ export const siteRoutes: SiteRoute[] = [
   { path: "/help", lastmod: "2026-12-19", changefreq: "monthly", priority: 0.7, prerender: true },
   { path: "/coaching", lastmod: "2026-12-19", changefreq: "monthly", priority: 0.8, prerender: true },
   { path: "/best-ai-self-taping-app-2026", lastmod: "2026-12-19", changefreq: "monthly", priority: 0.8, prerender: true },
+  // The compare pages take their lastmod from the date their facts were checked.
+  ...comparePages.map((p) => ({
+    path: p.path,
+    lastmod: p.lastmod,
+    changefreq: "monthly" as const,
+    priority: p.priority,
+    prerender: true,
+  })),
   { path: "/contact", lastmod: "2026-10-10", changefreq: "yearly", priority: 0.5, prerender: true },
   { path: "/privacy", lastmod: "2026-12-19", changefreq: "yearly", priority: 0.3, prerender: true },
   { path: "/terms", lastmod: "2026-10-08", changefreq: "yearly", priority: 0.3, prerender: true },
