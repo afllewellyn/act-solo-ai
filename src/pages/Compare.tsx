@@ -21,7 +21,7 @@ import { trackCompareCtaClicked } from "@/lib/marketingEvents";
 
 /** /compare: one table of ActSolo and five tools, with a page for each head-to-head. */
 const Compare = () => (
-  <div className="min-h-screen overflow-x-hidden bg-[#FFFDF9]">
+  <div className="min-h-screen overflow-x-clip bg-[#FFFDF9]">
     <Seo {...pageSeo.compare} jsonLd={buildPageGraph("compare")} />
     <SiteHeader />
     <main>

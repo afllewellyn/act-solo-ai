@@ -33,7 +33,7 @@ const CellIcon = ({ v }: { v: Cell }) =>
 
 const BestSelfTapeApp = () => {
   return (
-    <div className="min-h-screen bg-[#FFFDF9] overflow-x-hidden">
+    <div className="min-h-screen bg-[#FFFDF9] overflow-x-clip">
       <Seo {...pageSeo.guide} jsonLd={buildPageGraph("guide")} />
       <SiteHeader active="guide" />
       <main>

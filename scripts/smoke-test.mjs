@@ -197,6 +197,23 @@ async function checkCompareInBrowser(browser, base) {
   await page.waitForTimeout(500);
   const scrollY = await page.evaluate(() => window.scrollY);
   if (scrollY > 0) failures.push(`the footer link opened /compare scrolled down ${scrollY}px instead of at the top`);
+  const focused = await page.evaluate(() => document.activeElement?.tagName);
+  if (focused !== 'H1') failures.push(`after the footer link opened /compare, keyboard focus was on ${focused}, not the page heading`);
+
+  // The header stays in view while the page scrolls, and Log In fits the narrowest phone width.
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await page.waitForTimeout(200);
+  const headerTop = await page.evaluate(() => Math.round(document.querySelector('header')?.getBoundingClientRect().top ?? -999));
+  if (headerTop !== 0) failures.push(`the header scrolled away (top is ${headerTop}px) instead of staying pinned`);
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.waitForTimeout(200);
+  const login = await page.evaluate(() => {
+    const el = [...document.querySelectorAll('header a')].find((a) => a.textContent?.trim() === 'Log In');
+    const r = el?.getBoundingClientRect();
+    return r ? { right: Math.round(r.right), width: window.innerWidth, overflow: document.documentElement.scrollWidth - window.innerWidth } : null;
+  });
+  if (!login) failures.push('no Log In link in the header');
+  else if (login.right > login.width || login.overflow > 0) failures.push(`at 320px the Log In link ends at ${login.right}px of ${login.width}px (page overflow ${login.overflow}px)`);
 
   if (errors.length > 0) failures.push(`${errors.length} page error(s) on the comparison pages:\n  - ${errors.join('\n  - ')}`);
   await context.close();

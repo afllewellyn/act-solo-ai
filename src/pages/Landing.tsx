@@ -15,7 +15,7 @@ const HOME_DESCRIPTION =
   "The free AI scene partner and self-tape reader for actors. Rehearse sides solo and get your reader's lines on cue, right in your browser.";
 
 const Landing = () => {
-  return <div className="min-h-screen bg-[#FFFDF9] overflow-x-hidden">
+  return <div className="min-h-screen bg-[#FFFDF9] overflow-x-clip">
       <Seo {...pageSeo.home} jsonLd={buildPageGraph("home")} />
       <SiteHeader showHome={false} />
 

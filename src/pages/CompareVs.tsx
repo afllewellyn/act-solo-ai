@@ -55,7 +55,7 @@ const CompareVs = ({ slug }: { slug: CompetitorSlug }) => {
   const others = allCompared.filter((c) => c.slug !== slug);
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#FFFDF9]">
+    <div className="min-h-screen overflow-x-clip bg-[#FFFDF9]">
       <Seo {...pageSeo[key]} jsonLd={buildPageGraph(key)} />
       <SiteHeader />
       <main>

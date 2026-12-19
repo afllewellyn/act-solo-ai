@@ -45,7 +45,7 @@ const Coaching = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF9] overflow-x-hidden">
+    <div className="min-h-screen bg-[#FFFDF9] overflow-x-clip">
       <Seo {...pageSeo.coaching} jsonLd={buildPageGraph("coaching")} />
       <SiteHeader active="coaching" />
 
