@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { setCanonical } from "@/lib/seo";
+import { setCanonical, setSocialMeta } from "@/lib/seo";
 import {
   Accordion,
   AccordionContent,
@@ -9,25 +9,32 @@ import {
   AccordionTrigger } from
 "@/components/ui/accordion";
 
+const HELP_TITLE = "Help & FAQ – ActSolo.AI";
+const HELP_DESCRIPTION =
+  "Answers about ActSolo.AI: adding scripts, Rehearsal Mode, assigning voices, devices and browsers, and recording your self-tape.";
+const DEFAULT_DESCRIPTION =
+  "The free AI scene partner and self-tape reader for actors. Rehearse sides solo and get your reader's lines on cue, right in your browser.";
+
 const HelpCenter = () => {
   useEffect(() => {
-    document.title = "Help & FAQ – ActSolo.AI";
+    document.title = HELP_TITLE;
+    const restoreSocial = setSocialMeta(HELP_TITLE, HELP_DESCRIPTION);
     const meta = document.querySelector('meta[name="description"]');
     if (meta) {
-      meta.setAttribute("content", "Answers about ActSolo.AI — uploading scripts, Rehearsal Mode, assigning voices, and practicing self-tapes with your AI scene partner.");
+      meta.setAttribute("content", HELP_DESCRIPTION);
     }
     const restoreCanonical = setCanonical("/help");
     const faqs: { q: string; a: string }[] = [
       { q: "How do I get started with ActSolo?", a: "Getting started is simple: create a free account, then head to the Manage Scripts page to add your first script. Paste or type your script content into the rich text editor, format it using bold and italic styles, and you're ready to start rehearsing." },
-      { q: "How do I upload a script?", a: "After signing in, go to the Manage Scripts page and click \"Add Script.\" You can paste your script content directly or type it in using the rich text editor. Use italic formatting for lines you want the AI to read aloud (scene partner lines) and bold formatting for your own lines to practice." },
+      { q: "How do I add a script?", a: "After signing in, go to the Manage Scripts page and click \"Add Script.\" You can paste your script content directly or type it in using the rich text editor. Use italic formatting for lines you want the AI to read aloud (scene partner lines) and bold formatting for your own lines to practice." },
       { q: "What script format should I use?", a: "No special format is required. Simply use the rich text editor to style your script. Mark scene partner lines in italic — these will be read aloud by the AI voice during rehearsal. Mark your own lines in bold so you know when it's your turn. Everything else (stage directions, notes) can be left as regular text." },
-      { q: "How does Rehearsal Mode work?", a: "In Rehearsal Mode, ActSolo acts as your scene partner. The AI reads the other characters' lines aloud using text-to-speech while you follow along in the script display and practice your own lines. Use the play/pause controls to move at your own pace, and on mobile you'll find convenient touch controls as well." },
-      { q: "How do I assign roles for rehearsal?", a: "When you start a rehearsal, you'll be prompted to assign roles. Select which character you want to play, and ActSolo will read the other characters' lines for you using text-to-speech." },
+      { q: "How does Rehearsal Mode work?", a: "In Rehearsal Mode, ActSolo acts as your scene partner. It listens while you speak your lines and, when you finish, answers in character with the other parts in the AI voices you chose. Your script stays on screen with the current line held near the top, so you can keep your eyes up. Allow microphone access when your browser asks, and adjust the AI's speaking speed in the settings." },
+      { q: "How do I assign roles for rehearsal?", a: "When you start a rehearsal, you'll be prompted to assign roles. Select which character you want to play, and ActSolo will voice the other characters' lines for you." },
       { q: "Can I choose different voices for characters?", a: "Yes! During the role assignment step before rehearsal, you can select from a variety of voices for each character. This helps you distinguish between scene partners and makes rehearsal feel more natural." },
       { q: "How do I manage and edit my scripts?", a: "The Manage Scripts page is your hub for all your scripts. From there you can add new scripts, edit existing ones using the rich text editor, or delete scripts you no longer need. All changes are saved automatically to your account." },
-      { q: "Can I practice offline?", a: "Currently, ActSolo requires an internet connection for text-to-speech and script synchronization. We're working on offline support for future releases." },
-      { q: "What audio formats are supported?", a: "ActSolo uses high-quality text-to-speech technology that works in all modern browsers. For best results, use Chrome, Safari, Firefox, or Edge with your device's audio enabled." },
-      { q: "Is ActSolo free?", a: "ActSolo is currently free to use while we're in early access. We'll announce any future pricing changes well in advance so you can plan accordingly." },
+      { q: "Can I practice offline?", a: "No. ActSolo needs an internet connection to generate voices and save your scripts." },
+      { q: "Which browsers and devices work best?", a: "ActSolo is a web app. It works best on a desktop or laptop and also runs on phones and tablets. Use a current version of Chrome, Safari, Firefox or Edge, and make sure your device's audio is on." },
+      { q: "Is ActSolo free?", a: "Yes. ActSolo is free to use." },
       { q: "How do I delete my account?", a: "To delete your account and all associated data, please contact us through our contact page. We'll process your request within 48 hours." }
     ];
     const faqScript = document.createElement("script");
@@ -44,10 +51,11 @@ const HelpCenter = () => {
     });
     document.head.appendChild(faqScript);
     return () => {
-      document.title = "ActSolo.AI";
+      document.title = "ActSolo.AI — AI Scene Partner & Self-Tape Reader for Actors";
+      restoreSocial();
       const meta = document.querySelector('meta[name="description"]');
       if (meta) {
-        meta.setAttribute("content", "ActSolo.AI is the AI scene partner & teleprompter for actors who need to nail self-tapes solo");
+        meta.setAttribute("content", DEFAULT_DESCRIPTION);
       }
       document.getElementById("faq-jsonld-help")?.remove();
       restoreCanonical();
@@ -84,7 +92,7 @@ const HelpCenter = () => {
           </AccordionItem>
 
           <AccordionItem value="upload" className="border-gray-200">
-            <AccordionTrigger className="text-gray-900">How do I upload a script?</AccordionTrigger>
+            <AccordionTrigger className="text-gray-900">How do I add a script?</AccordionTrigger>
             <AccordionContent className="text-gray-600">
               After signing in, go to the Manage Scripts page and click "Add Script." You can paste your script content directly or type it in using the rich text editor. Use <strong>italic</strong> formatting for lines you want the AI to read aloud (scene partner lines) and <strong>bold</strong> formatting for your own lines to practice.
             </AccordionContent>
@@ -100,14 +108,14 @@ const HelpCenter = () => {
           <AccordionItem value="rehearsal" className="border-gray-200">
             <AccordionTrigger className="text-gray-900">How does Rehearsal Mode work?</AccordionTrigger>
             <AccordionContent className="text-gray-600">
-              In Rehearsal Mode, ActSolo acts as your scene partner. The AI reads the other characters' lines aloud using text-to-speech while you follow along in the script display and practice your own lines. Use the play/pause controls to move at your own pace, and on mobile you'll find convenient touch controls as well.
+              In Rehearsal Mode, ActSolo acts as your scene partner. It listens while you speak your lines and, when you finish, answers in character with the other parts in the AI voices you chose. Your script stays on screen with the current line held near the top, so you can keep your eyes up. Allow microphone access when your browser asks, and adjust the AI's speaking speed in the settings.
             </AccordionContent>
           </AccordionItem>
 
           <AccordionItem value="roles" className="border-gray-200">
             <AccordionTrigger className="text-gray-900">How do I assign roles for rehearsal?</AccordionTrigger>
             <AccordionContent className="text-gray-600">
-              When you start a rehearsal, you'll be prompted to assign roles. Select which character you want to play, and ActSolo will read the other characters' lines for you using text-to-speech.
+              When you start a rehearsal, you'll be prompted to assign roles. Select which character you want to play, and ActSolo will voice the other characters' lines for you.
             </AccordionContent>
           </AccordionItem>
 
@@ -128,21 +136,21 @@ const HelpCenter = () => {
           <AccordionItem value="offline" className="border-gray-200">
             <AccordionTrigger className="text-gray-900">Can I practice offline?</AccordionTrigger>
             <AccordionContent className="text-gray-600">
-              Currently, ActSolo requires an internet connection for text-to-speech and script synchronization. We're working on offline support for future releases.
+              No. ActSolo needs an internet connection to generate voices and save your scripts.
             </AccordionContent>
           </AccordionItem>
 
           <AccordionItem value="audio" className="border-gray-200">
-            <AccordionTrigger className="text-gray-900">What audio formats are supported?</AccordionTrigger>
+            <AccordionTrigger className="text-gray-900">Which browsers and devices work best?</AccordionTrigger>
             <AccordionContent className="text-gray-600">
-              ActSolo uses high-quality text-to-speech technology that works in all modern browsers. For best results, use Chrome, Safari, Firefox, or Edge with your device's audio enabled.
+              ActSolo is a web app. It works best on a desktop or laptop and also runs on phones and tablets. Use a current version of Chrome, Safari, Firefox or Edge, and make sure your device's audio is on.
             </AccordionContent>
           </AccordionItem>
 
           <AccordionItem value="free" className="border-gray-200">
             <AccordionTrigger className="text-gray-900">Is ActSolo free?</AccordionTrigger>
             <AccordionContent className="text-gray-600">
-              ActSolo is currently free to use while we're in early access. We'll announce any future pricing changes well in advance so you can plan accordingly.
+              Yes. ActSolo is free to use.
             </AccordionContent>
           </AccordionItem>
 
