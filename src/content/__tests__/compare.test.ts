@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
 import {
   NOT_STATED,
   POSITIONING,
@@ -11,6 +13,7 @@ import {
   differenceOf,
   formatVerifiedDate,
   hubVerifiedOn,
+  latestDate,
   rowLabels,
   rowOrder,
   type Cell,
@@ -79,10 +82,22 @@ describe('positioning and dates', () => {
     expect(formatVerifiedDate('2027-03-01')).toBe('March 1, 2027');
   });
 
+  it('refuses a date that is not YYYY-MM-DD instead of printing nonsense', () => {
+    ['2026-13-01', '2026-12-00', '2026-12-19T10:00:00Z', 'December 19', ''].forEach((bad) =>
+      expect(() => formatVerifiedDate(bad)).toThrow(/YYYY-MM-DD/),
+    );
+  });
+
+  it('takes the latest of several dates', () => {
+    expect(latestDate(['2026-12-01', '2027-01-05', '2026-12-19'])).toBe('2027-01-05');
+    expect(latestDate(['2026-12-19'])).toBe('2026-12-19');
+  });
+
   it('dates every tool and the hub', () => {
     expect(isDate(VERIFIED_ON)).toBe(true);
     allCompared.forEach((t) => expect(isDate(t.verifiedOn)).toBe(true));
-    expect(hubVerifiedOn).toBe([...allCompared.map((t) => t.verifiedOn)].sort().pop());
+    expect(hubVerifiedOn).toBe(latestDate(allCompared.map((t) => t.verifiedOn)));
+    allCompared.forEach((t) => expect(t.verifiedOn <= hubVerifiedOn).toBe(true));
   });
 });
 
@@ -115,16 +130,17 @@ describe.each(allCompared.map((t) => [t.name, t] as const))('%s', (_name, tool) 
     });
   });
 
-  it('uses every listed source at least once', () => {
+  it('shows the hub two sources that back at least one answer', () => {
     const used = new Set<string>();
     cells(tool).forEach((cell) => {
       if (cell === NOT_STATED) return;
       used.add(cell.sourceUrl);
       if (cell.alsoSourceUrl) used.add(cell.alsoSourceUrl);
     });
-    // The hub shows the first two sources, so those two must be real pages for the tool.
-    tool.sources.slice(0, 2).forEach((s) => expect(s.url).toMatch(/^https:\/\//));
-    expect(used.size).toBeGreaterThan(0);
+    // The hub shows only the first two sources, so at least one of them must be a page a cell links.
+    const shown = tool.sources.slice(0, 2);
+    shown.forEach((s) => expect(s.url).toMatch(/^https:\/\//));
+    expect(shown.some((s) => used.has(s.url))).toBe(true);
   });
 
   it('opens with a three-sentence answer', () => {
@@ -135,7 +151,14 @@ describe.each(allCompared.map((t) => [t.name, t] as const))('%s', (_name, tool) 
   it('names the page in its heading', () => {
     if (tool.kind === 'app') expect(tool.h1.startsWith(`ActSolo vs ${tool.name}: `)).toBe(true);
     else expect(tool.h1).toMatch(/AI reader vs human reader/i);
-    expect(differenceOf(tool)).toMatch(/^[A-Z]/);
+  });
+
+  it('turns its heading into a one-line difference for the hub card', () => {
+    const line = differenceOf(tool);
+    expect(line).toMatch(/^[A-Z]/);
+    expect(tool.h1.toLowerCase()).toContain(line.slice(1).toLowerCase());
+    expect(line.length).toBeGreaterThan(10);
+    expect(line).not.toMatch(/^ActSolo vs /);
   });
 
   it('stays lean: 2 to 3 points a side, 2 to 3 reasons to choose, 4 to 5 questions', () => {
@@ -163,9 +186,11 @@ describe.each(allCompared.map((t) => [t.name, t] as const))('%s', (_name, tool) 
     expect(allText(tool)).not.toMatch(BANNED);
   });
 
-  it('admits where ActSolo is weaker', () => {
-    expect(tool.strongerAt.length).toBeGreaterThan(0);
-    expect(tool.actSoloStrongerAt.join(' ')).toMatch(/free/i);
+  it("leads ActSolo's strengths with its price and never gives it a voice per character", () => {
+    expect(tool.actSoloStrongerAt[0]).toMatch(/free/i);
+    expect(JSON.stringify([tool.actSoloStrongerAt, tool.chooseActSoloIf])).not.toMatch(
+      /every character|each character|per character|multiple characters|multi-?character/i,
+    );
   });
 
   it('has a metadata entry that matches its path', () => {
@@ -187,7 +212,7 @@ describe('Cold Read', () => {
 
   it('tells the two apps with that name apart', () => {
     expect(cold.note).toMatch(/older app named coldRead/i);
-    expect(cold.faqs[0].q).toMatch(/which cold read/i);
+    expect(cold.faqs.some((f) => /which cold read/i.test(f.q))).toBe(true);
   });
 });
 
@@ -202,6 +227,14 @@ describe('the hub', () => {
     expect(pageSeo.compare.path).toBe('/compare');
     expect(pageSeo.compare.ogImage).toBe('https://actsolo.ai/og-compare.jpg');
     expect(siteRoutes.some((r) => r.path === '/compare' && r.prerender)).toBe(true);
+  });
+
+  it('ships the share image it points to', () => {
+    const file = path.join(process.cwd(), 'public', 'og-compare.jpg');
+    expect(existsSync(file)).toBe(true);
+    const bytes = readFileSync(file);
+    expect([bytes[0], bytes[1], bytes[2]]).toEqual([0xff, 0xd8, 0xff]);
+    expect(bytes.length).toBeLessThan(300_000);
   });
 
   it('gives short answers to a few choosing questions', () => {

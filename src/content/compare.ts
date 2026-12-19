@@ -13,9 +13,11 @@
  *   leaves that detail out instead of picking one.
  * - Differences are stated as differences. No logos, screenshots or review quotes.
  *
- * Plain data with no React imports, so the build can read it too.
+ * Plain data with no React imports, so the build can read it too. For the same reason it imports
+ * other files by relative path: the build reads this file without the `@/` alias.
  */
 import type { Faq } from "@/content/faqs";
+import { COACHING_PRICE_USD } from "./coaching";
 
 export const NOT_STATED = "Not stated" as const;
 
@@ -94,7 +96,7 @@ export const POSITIONING = {
 };
 
 const COACHING_LINE =
-  "ActSolo's site also offers one-on-one coaching: a one-hour virtual session for $150, booked through Cameraon Creative.";
+  `ActSolo's site also offers one-on-one coaching: a one-hour virtual session for $${COACHING_PRICE_USD}, booked through Cameraon Creative.`;
 
 export const actsolo: Record<RowKey, ActSoloCell> = {
   whatItIs: {
@@ -658,10 +660,13 @@ export const competitorBySlug: Record<CompetitorSlug, Competitor> = {
 };
 
 /** Pages for the sitemap. The date follows the facts: updating verifiedOn updates lastmod. */
+/** The most recent of several YYYY-MM-DD dates. Dates in that form sort correctly as text. */
+export const latestDate = (dates: string[]): string => [...dates].sort().pop() ?? VERIFIED_ON;
+
 export const comparePages: Array<{ path: string; lastmod: string; priority: number }> = [
   {
     path: compareHub.path,
-    lastmod: [...allCompared.map((c) => c.verifiedOn)].sort().pop() ?? VERIFIED_ON,
+    lastmod: latestDate(allCompared.map((c) => c.verifiedOn)),
     priority: 0.9,
   },
   ...allCompared.map((c) => ({ path: c.path, lastmod: c.verifiedOn, priority: 0.7 })),
@@ -684,8 +689,13 @@ const MONTHS = [
 
 /** "2026-12-19" -> "December 19, 2026" (no locale or time zone surprises). */
 export function formatVerifiedDate(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${MONTHS[m - 1]} ${d}, ${y}`;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  const month = match ? Number(match[2]) : 0;
+  const day = match ? Number(match[3]) : 0;
+  if (!match || month < 1 || month > 12 || day < 1 || day > 31) {
+    throw new Error(`formatVerifiedDate expects a YYYY-MM-DD date, got "${iso}"`);
+  }
+  return `${MONTHS[month - 1]} ${day}, ${match[1]}`;
 }
 
 /** Latest verification date across all tools, for the hub. */
@@ -703,6 +713,7 @@ export function breadcrumbsFor(tool?: Competitor): Array<{ name: string; path: s
 /** The text after the colon in a page heading, with a capital letter: the one-line difference. */
 export function differenceOf(tool: Competitor): string {
   const at = tool.h1.indexOf(": ");
-  const text = at < 0 ? tool.h1 : tool.h1.slice(at + 2);
+  const after = at < 0 ? tool.h1 : tool.h1.slice(at + 2);
+  const text = after.trim() === "" ? tool.h1 : after;
   return text.charAt(0).toUpperCase() + text.slice(1);
 }

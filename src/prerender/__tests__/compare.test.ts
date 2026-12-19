@@ -6,6 +6,7 @@ import {
   allCompared,
   breadcrumbsFor,
   compareHub,
+  differenceOf,
   formatVerifiedDate,
   hubVerifiedOn,
   rowOrder,
@@ -27,6 +28,18 @@ const count = (s: string, re: RegExp) => (s.match(re) ?? []).length;
 const tbody = (html: string) => html.match(/<tbody>[\s\S]*?<\/tbody>/)?.[0] ?? '';
 const keyFor = (path: string) => (Object.keys(pageSeo) as PageKey[]).find((k) => pageSeo[k].path === path)!;
 const graphNodes = (head: { jsonLd?: unknown } | null): any[] => (head?.jsonLd as any)?.['@graph'] ?? [];
+const main = (html: string) => html.match(/<main[\s>][\s\S]*<\/main>/)?.[0] ?? '';
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// An opening <a> tag, reading past any quoted attribute value (class names can hold a ">").
+const A_OPEN = '<a\\b(?:[^>"]|"[^"]*")*';
+/** True when the HTML has a link to `href` whose text is exactly `label`. */
+const hasLink = (html: string, href: string, label: string) =>
+  new RegExp(`${A_OPEN}\\bhref="${escapeRe(href)}"(?:[^>"]|"[^"]*")*>\\s*${escapeRe(label)}\\s*</a>`).test(html);
+/** True when the HTML has a card link to `href` whose first line is `label`. */
+const hasCard = (html: string, href: string, label: string) =>
+  new RegExp(`${A_OPEN}\\bhref="${escapeRe(href)}"(?:[^>"]|"[^"]*")*><span[^>]*>${escapeRe(label)}</span>`).test(html);
+/** Every link tag that opens a new tab. Each one must carry its own rel, not just the page as a whole. */
+const newTabTags = (html: string) => (html.match(new RegExp(`${A_OPEN}>`, 'g')) ?? []).filter((t) => /target="_blank"/.test(t));
 
 describe('/compare (hub)', () => {
   const { html, head } = render('/compare');
@@ -68,9 +81,25 @@ describe('/compare (hub)', () => {
     });
   });
 
-  it('links to every head-to-head page', () => {
-    allCompared.forEach((t) => expect(html).toContain(`href="${t.path}"`));
+  it('shows a card for every head-to-head page, with its one-line difference', () => {
+    allCompared.forEach((t) => {
+      expect(hasCard(html, t.path, t.crumb)).toBe(true);
+      expect(text).toContain(differenceOf(t));
+    });
     expect(html).toContain('href="/best-ai-self-taping-app-2026"');
+  });
+
+  it('opens every outside link in a new tab, each with its own rel', () => {
+    const tags = newTabTags(html);
+    expect(tags.length).toBeGreaterThan(0);
+    tags.forEach((tag) => expect(tag).toContain('rel="noopener noreferrer"'));
+  });
+
+  it('tells screen readers which tool each repeated source link belongs to', () => {
+    allCompared.forEach((t) => {
+      expect(html).toContain(` for ${t.name} (opens in a new tab)`);
+      expect(html).toContain(`Every source<span class="sr-only"> for ${t.name}</span>`);
+    });
   });
 
   it('answers the choosing questions in the page text', () => {
@@ -114,10 +143,18 @@ describe.each(allCompared.map((t) => [t.crumb, t] as const))('%s (render)', (_cr
     expect(html).toContain('<caption');
   });
 
-  it('opens every outside link in a new tab safely', () => {
-    const blank = count(html, /target="_blank"/g);
-    expect(blank).toBeGreaterThan(0);
-    expect(count(html, /rel="noopener noreferrer"/g)).toBe(blank);
+  it('opens every outside link in a new tab, each with its own rel', () => {
+    const tags = newTabTags(html);
+    expect(tags.length).toBeGreaterThan(0);
+    tags.forEach((tag) => expect(tag).toContain('rel="noopener noreferrer"'));
+  });
+
+  it('shows the breadcrumb trail ending on this page', () => {
+    const nav = html.match(/<nav aria-label="Breadcrumb"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    expect(nav).not.toBe('');
+    breadcrumbsFor(tool).forEach((crumb) => expect(visible(nav)).toContain(crumb.name));
+    expect(nav).toContain('aria-current="page"');
+    expect(hasLink(nav, '/compare', 'Compare')).toBe(true);
   });
 
   it('lists where each side is stronger and who should choose which', () => {
@@ -156,10 +193,10 @@ describe.each(allCompared.map((t) => [t.crumb, t] as const))('%s (render)', (_cr
     expect(crumbs.itemListElement.map((i: any) => i.name)).toEqual(breadcrumbsFor(tool).map((b) => b.name));
   });
 
-  it('asks for the sign-up and points back to the hub', () => {
-    expect(html).toContain('href="/login"');
-    expect(html).toContain('href="/compare"');
-    expect(text).toContain('Run lines with ActSolo, free');
+  it('asks for the sign-up and points back to the hub, in the page itself', () => {
+    const body = main(html);
+    expect(hasLink(body, '/login', 'Run lines with ActSolo, free')).toBe(true);
+    expect(hasLink(body, '/compare', 'See all comparisons')).toBe(true);
     expect(html).not.toMatch(/lovable/i);
   });
 });
