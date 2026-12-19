@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Check, Drama, FileText, Star, Video } from "lucide-react";
-import { setCanonical } from "@/lib/seo";
+import { setCanonical, setSocialMeta } from "@/lib/seo";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 
@@ -43,16 +43,18 @@ const BookButton = ({ label, variant = "dark" }: { label: string; variant?: "dar
   </Button>
 );
 
+const COACHING_TITLE = "Acting Coaching – ActSolo.AI";
+const COACHING_DESCRIPTION =
+  "Practice with AI, then polish with a human. Book one-on-one online acting coaching for auditions and self-tapes.";
+
 const Coaching = () => {
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = "Acting Coaching – ActSolo.AI";
+    document.title = COACHING_TITLE;
+    const restoreSocial = setSocialMeta(COACHING_TITLE, COACHING_DESCRIPTION);
     const meta = document.querySelector('meta[name="description"]');
     const prevDesc = meta?.getAttribute("content") ?? "";
-    meta?.setAttribute(
-      "content",
-      "Practice with AI, then polish with a human. Book one-on-one online acting coaching for auditions and self-tapes.",
-    );
+    meta?.setAttribute("content", COACHING_DESCRIPTION);
     const restoreCanonical = setCanonical("/coaching");
     const faq = document.createElement("script");
     faq.type = "application/ld+json";
@@ -70,6 +72,7 @@ const Coaching = () => {
     return () => {
       document.title = prevTitle;
       meta?.setAttribute("content", prevDesc);
+      restoreSocial();
       document.getElementById("faq-jsonld-coaching")?.remove();
       restoreCanonical();
     };
