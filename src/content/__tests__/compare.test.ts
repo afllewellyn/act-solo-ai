@@ -11,7 +11,6 @@ import {
   compareHub,
   comparePages,
   differenceOf,
-  formatVerifiedDate,
   hubVerifiedOn,
   latestDate,
   rowLabels,
@@ -79,16 +78,6 @@ describe('positioning and dates', () => {
     expect(POSITIONING.summary).toBe('Free, in your browser, best on desktop.');
   });
 
-  it('formats a verified date without locale surprises', () => {
-    expect(formatVerifiedDate('2026-12-19')).toBe('December 19, 2026');
-    expect(formatVerifiedDate('2027-03-01')).toBe('March 1, 2027');
-  });
-
-  it('refuses a date that is not YYYY-MM-DD instead of printing nonsense', () => {
-    ['2026-13-01', '2026-12-00', '2026-12-19T10:00:00Z', 'December 19', ''].forEach((bad) =>
-      expect(() => formatVerifiedDate(bad)).toThrow(/YYYY-MM-DD/),
-    );
-  });
 
   it('takes the latest of several dates', () => {
     expect(latestDate(['2026-12-01', '2027-01-05', '2026-12-19'])).toBe('2027-01-05');

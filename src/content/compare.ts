@@ -6,7 +6,7 @@
  * Rules for every competitor fact (see AUDIT.md, Phase 4):
  * - It comes from the vendor's own App Store listing, website, pricing page or
  *   help center, opened on `verifiedOn`. Never from a review site or a review.
- * - Every cell links its source, or reads "Not stated". Never a guess.
+ * - Every cell records the vendor page it came from (kept here, not shown on the page), or reads "Not stated". Never a guess.
  * - The table covers the core questions only: what it is, platform, price, cues,
  *   voices, recording and script upload. It is not a full feature list.
  * - Where a vendor's own pages disagree on a detail (a voice count, say), the cell
@@ -746,7 +746,7 @@ export const compareHub = {
   path: "/compare",
   h1: "AI Scene Partner and Self-Tape Reader Apps Compared (2026)",
   intro:
-    "ActSolo and five other reader tools, compared on price, platform, cues, voices, recording and script upload. Every fact comes from the tool's own App Store listing, website or help center, read on the date shown. Where those pages don't say, the cell reads \"Not stated\".",
+    "ActSolo and five other reader tools, compared on price, platform, cues, voices, recording and script upload. Every fact comes from the tool's own App Store listing, website or help center. Where those pages don't say, the cell reads \"Not stated\".",
   /** How to choose, as short questions that point at a row of the table. */
   choose: [
     {
@@ -767,7 +767,7 @@ export const compareHub = {
     },
   ],
   method:
-    "We opened each tool's own App Store listing, website and help pages on the date shown and recorded what they say. We did not use review sites or user reviews. We kept to a short list of questions about rehearsing and taping, so this is not a full feature list. Prices and features change, so check each tool's own pages for current details.",
+    "We read each tool's own App Store listing, website and help pages and recorded what they say. We did not use review sites or user reviews. We kept to a short list of questions about rehearsing and taping, so this is not a full feature list. Prices and features change, so check each tool's own pages for current details.",
 };
 
 export const competitorBySlug: Record<CompetitorSlug, Competitor> = {
@@ -791,31 +791,6 @@ export const comparePages: Array<{ path: string; lastmod: string; priority: numb
   ...allCompared.map((c) => ({ path: c.path, lastmod: c.verifiedOn, priority: 0.7 })),
 ];
 
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
-/** "2026-12-19" -> "December 19, 2026" (no locale or time zone surprises). */
-export function formatVerifiedDate(iso: string): string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  const month = match ? Number(match[2]) : 0;
-  const day = match ? Number(match[3]) : 0;
-  if (!match || month < 1 || month > 12 || day < 1 || day > 31) {
-    throw new Error(`formatVerifiedDate expects a YYYY-MM-DD date, got "${iso}"`);
-  }
-  return `${MONTHS[month - 1]} ${day}, ${match[1]}`;
-}
 
 /** Latest verification date across all tools, for the hub. */
 export const hubVerifiedOn = comparePages[0].lastmod;

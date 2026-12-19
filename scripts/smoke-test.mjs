@@ -101,13 +101,14 @@ async function checkPrerendered(base) {
       if (!/<table[\s>]/.test(plain)) failures.push(`${tag}: no comparison table`);
       const body = (plain.match(/<tbody>[\s\S]*?<\/tbody>/) || [''])[0];
       compareRows.set(p, (body.match(/<tr[\s>]/g) || []).length);
-      if (!/Comparison, checked [A-Z][a-z]+ \d{1,2}, \d{4}/.test(plain)) failures.push(`${tag}: no "Comparison, checked <date>" line`);
+      // Readers see answers only: no check date, no source line, no link out to a vendor in the page body.
+      const main = (plain.match(/<main[\s>][\s\S]*<\/main>/) || [''])[0];
+      if (/Comparison, checked|Compared on|Source:|Every source/.test(main)) failures.push(`${tag}: a check date or source line is showing`);
+      if (/href="https?:/.test(main)) failures.push(`${tag}: a link out to another site is showing in the page body`);
       const blank = (plain.match(/target="_blank"/g) || []).length;
       const safe = (plain.match(/rel="noopener noreferrer"/g) || []).length;
       if (blank !== safe) failures.push(`${tag}: ${blank} new-tab links but ${safe} with rel="noopener noreferrer"`);
       if (!isHub) {
-        if (!/Compared on [A-Z][a-z]+ \d{1,2}, \d{4}\./.test(plain)) failures.push(`${tag}: no "Compared on <date>" note`);
-        if ((plain.match(/Source:/g) || []).length < 3) failures.push(`${tag}: fewer than 3 "Source:" links under the table`);
         if (!/"@type":"FAQPage"/.test(plain)) failures.push(`${tag}: no FAQPage in the JSON-LD`);
       } else if (/"@type":"FAQPage"/.test(plain)) {
         failures.push(`${tag}: the hub has no visible FAQ, so it must not carry FAQPage`);
@@ -121,8 +122,8 @@ async function checkPrerendered(base) {
   if (pairs.length < 5) failures.push(`/sitemap.xml lists ${pairs.length} head-to-head compare pages, expected 5`);
   if (new Set(pairs).size > 1) failures.push(`compare pages show different numbers of table rows: ${pairs.join(', ')}`);
   if (pairs.length && pairs[0] < 5) failures.push(`compare tables have only ${pairs[0]} rows`);
-  if (compareRows.has('/compare') && pairs.length && compareRows.get('/compare') !== pairs[0] + 1) {
-    failures.push(`the /compare table has ${compareRows.get('/compare')} rows, expected ${pairs[0] + 1}`);
+  if (compareRows.has('/compare') && pairs.length && compareRows.get('/compare') !== pairs[0]) {
+    failures.push(`the /compare table has ${compareRows.get('/compare')} rows, expected ${pairs[0]}`);
   }
   return { failures, count: paths.length };
 }
