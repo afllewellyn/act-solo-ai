@@ -46,13 +46,16 @@ describe('faq data', () => {
 
 describe('faq schema parity', () => {
   it.each(sets)('%s: JSON-LD equals the visible text word for word', (_n, faqs) => {
-    const schema = faqPageNode('/help', faqs) as any;
+    const schema = faqPageNode('/help', faqs) as unknown as {
+      '@type': string;
+      mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
+    };
     expect(schema['@type']).toBe('FAQPage');
     expect(schema.mainEntity).toHaveLength(faqs.length);
 
     const html = renderToStaticMarkup(createElement(StaticRouter, { location: '/' }, createElement(FaqSection, { faqs })));
     const visible = text(html);
-    schema.mainEntity.forEach((item: any, i: number) => {
+    schema.mainEntity.forEach((item, i) => {
       expect(item.name).toBe(faqs[i].q);
       expect(item.acceptedAnswer.text).toBe(faqs[i].a);
       expect(visible).toContain(faqs[i].q);

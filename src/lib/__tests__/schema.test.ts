@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- JSON-LD fixtures are inspected loosely on purpose */
 import { describe, it, expect } from 'vitest';
 import { buildPageGraph } from '@/lib/pageGraphs';
 import { serializeJsonLd } from '@/lib/schema';
