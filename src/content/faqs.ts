@@ -30,7 +30,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Are my scripts private?",
-    a: "Your scripts are stored in your account, and we can't see or access them. To generate your partner's voice, your script text is sent to our voice provider, which reads it to create the speech.",
+    a: "Your scripts are saved to your account, and other users can't see them. To generate your partner's voice, your script text is sent to our voice provider, which reads it to create the speech.",
   },
   {
     q: "Is ActSolo a line-learning app?",
@@ -133,7 +133,7 @@ export const helpFaqGroups: FaqGroup[] = [
     faqs: [
       {
         q: "Are my scripts private?",
-        a: "Your scripts are stored in your account, and we can't see or access them. To generate your partner's voice, your script text is sent to our voice provider, which reads it to create the speech.",
+        a: "Your scripts are saved to your account, and other users can't see them. To generate your partner's voice, your script text is sent to our voice provider, which reads it to create the speech.",
       },
       {
         q: "Is ActSolo free?",
