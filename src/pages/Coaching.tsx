@@ -202,7 +202,14 @@ const Coaching = () => {
           <div className="container mx-auto max-w-3xl">
             <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3 text-center">FAQ</p>
             <h2 className="text-2xl sm:text-3xl font-bold mb-10 text-center text-gray-900">Frequently Asked Questions</h2>
-            <FaqSection faqs={coachingFaqs} />
+            <FaqSection faqs={coachingFaqs} page="coaching" />
+            <p className="mt-8 text-center text-gray-600">
+              Questions about using ActSolo itself? The{" "}
+              <Link to="/help" className="underline underline-offset-2 hover:text-gray-900">
+                Help Center
+              </Link>{" "}
+              covers it.
+            </p>
           </div>
         </section>
 

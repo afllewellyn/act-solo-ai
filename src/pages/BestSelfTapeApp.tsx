@@ -6,6 +6,7 @@ import SiteFooter from "@/components/site/SiteFooter";
 import Seo from "@/components/site/Seo";
 import { pageSeo } from "@/content/seo";
 import { buildPageGraph } from "@/lib/pageGraphs";
+import { trackGuideCtaClicked } from "@/lib/marketingEvents";
 
 const PATH = "/best-ai-self-taping-app-2026";
 const TITLE = "The Best AI Self-Taping App in 2026 – ActSolo.AI";
@@ -204,10 +205,10 @@ const BestSelfTapeApp = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button asChild size="lg" className="w-full sm:w-auto transition-transform hover:scale-105 bg-black text-white hover:bg-gray-800">
-                  <Link to="/login">Run lines with AI now →</Link>
+                  <Link to="/login" onClick={() => trackGuideCtaClicked("run_lines", "/login")}>Run lines with AI now →</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="w-full sm:w-auto transition-transform hover:scale-105">
-                  <Link to="/coaching">Want a human coach too?</Link>
+                  <Link to="/coaching" onClick={() => trackGuideCtaClicked("coaching", "/coaching")}>Want a human coach too?</Link>
                 </Button>
               </div>
             </div>

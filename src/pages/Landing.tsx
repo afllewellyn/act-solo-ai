@@ -94,6 +94,14 @@ const Landing = () => {
               </div>
             ))}
           </div>
+          <p className="mt-10 text-center">
+            <Link
+              to="/best-ai-self-taping-app-2026"
+              className="font-medium text-gray-900 underline underline-offset-4 hover:text-gray-600"
+            >
+              See how ActSolo compares with line-learning apps and human readers →
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -330,7 +338,7 @@ const Landing = () => {
         <div className="container mx-auto max-w-3xl">
           <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3 text-center">FAQ</p>
           <h2 className="text-2xl sm:text-3xl font-bold mb-10 text-center text-gray-900">Frequently Asked Questions</h2>
-          <FaqSection faqs={homeFaqs} />
+          <FaqSection faqs={homeFaqs} page="home" />
         </div>
       </section>
 

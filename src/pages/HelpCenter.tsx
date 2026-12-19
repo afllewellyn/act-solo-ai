@@ -38,7 +38,7 @@ const HelpCenter = () => {
         {helpFaqGroups.map((group) => (
           <section key={group.id} className="mb-10" aria-labelledby={`help-${group.id}`}>
             <h2 id={`help-${group.id}`} className="text-2xl font-semibold text-gray-900 mb-2">{group.title}</h2>
-            <FaqSection faqs={group.faqs} />
+            <FaqSection faqs={group.faqs} page="help" />
           </section>
         ))}
 
@@ -50,6 +50,13 @@ const HelpCenter = () => {
               Contact Support
             </button>
           </Link>
+          <p className="mt-6 text-sm text-gray-600">
+            Looking for feedback on your performance instead? See{" "}
+            <Link to="/coaching" className="underline underline-offset-2 hover:text-gray-900">
+              acting coaching
+            </Link>
+            .
+          </p>
         </div>
       </main>
 

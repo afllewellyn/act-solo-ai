@@ -53,7 +53,7 @@ describe('faq schema parity', () => {
     expect(schema['@type']).toBe('FAQPage');
     expect(schema.mainEntity).toHaveLength(faqs.length);
 
-    const html = renderToStaticMarkup(createElement(StaticRouter, { location: '/' }, createElement(FaqSection, { faqs })));
+    const html = renderToStaticMarkup(createElement(StaticRouter, { location: '/' }, createElement(FaqSection, { faqs, page: 'help' })));
     const visible = text(html);
     schema.mainEntity.forEach((item, i) => {
       expect(item.name).toBe(faqs[i].q);
