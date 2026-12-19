@@ -325,7 +325,7 @@ const linus: Competitor = {
   ],
   h1: "ActSolo vs Linus: free to use, or pay by the pass or plan",
   shortAnswer:
-    "ActSolo is a free AI reader that runs in your browser, and Linus is a line-learning, rehearsal and self-tape app for iPhone, iPad, Android and the web. ActSolo suits actors who want a free reader and will film on their own camera, and Linus suits actors who want to upload a PDF, give each character a voice and record in the same app. The main difference is that Linus adds PDF upload, per-character voices and recording and charges by the pass or subscription, while ActSolo only reads and is free to use.",
+    "ActSolo is a free AI reader that runs in your browser, and Linus is a line-learning, rehearsal and self-tape app for iPhone, iPad, Android and the web. ActSolo suits actors who want a free reader and will film on their own camera, and Linus suits actors who want to upload a PDF, give each character a voice and record in the same app. The main difference is that Linus adds PDF upload, per-character voices and recording and, beyond a small free tier, charges by the pass or subscription, while ActSolo only reads and is free to use.",
   rows: {
     whatItIs: {
       value: "An app for learning lines, rehearsing and recording self-tapes.",
@@ -337,7 +337,7 @@ const linus: Competitor = {
     },
     price: {
       value:
-        "Free to try with a 1-page scene and up to 10 lines. Pro is $9.99 a month and Premium is $19.99 a month, or you can buy a pass from $1.99 for 3 days.",
+        "Free to try with a 1-page scene and up to 10 lines. Pro is $9.99 a month or $99.99 a year, Premium is $19.99 a month or $199.99 a year, and passes start at $1.99 for 3 days.",
       sourceUrl: LN_PRICING,
       alsoSourceUrl: LN_SITE,
     },
@@ -355,7 +355,7 @@ const linus: Competitor = {
     },
     scriptUpload: {
       value:
-        "Yes. Its help center says uploads are PDF only. Pro allows up to 10 pages per upload and Premium has no page limit.",
+        "Yes. It accepts PDF uploads, and its help center says Pro allows up to 10 pages per upload and Premium has no page limit.",
       sourceUrl: LN_HELP_TYPES,
       alsoSourceUrl: LN_HELP_LIMITS,
     },
@@ -363,10 +363,10 @@ const linus: Competitor = {
   strongerAt: [
     "You can give each character a different voice, or record their lines in your own voice.",
     "It has an in-app self-tape studio with front and rear cameras, hands-free voice commands, and takes you can review and share.",
-    "It imports PDF scripts, including scanned scripts saved as a PDF.",
+    "It takes PDF uploads, and its help center says scanned scripts can work if they are saved as a PDF.",
   ],
   actSoloStrongerAt: [
-    "ActSolo is free to use. Linus's free version covers a 1-page scene with up to 10 lines, passes start at $1.99 for 3 days, and subscriptions start at $9.99 a month.",
+    "ActSolo is free to use. Linus's free version covers a 1-page scene with up to 10 lines, passes start at $1.99 for 3 days, and subscriptions start at $9.99 a month or $99.99 a year.",
     COACHING_LINE,
   ],
   chooseThemIf: [
@@ -382,7 +382,7 @@ const linus: Competitor = {
   faqs: [
     {
       q: "Is ActSolo or Linus free?",
-      a: "ActSolo is free to use. Linus lets you try it free with a 1-page scene and up to 10 lines. After that it sells passes from $1.99 for 3 days and subscriptions from $9.99 a month.",
+      a: "ActSolo is free to use. Linus lets you try it free with a 1-page scene and up to 10 lines. After that it sells passes from $1.99 for 3 days and subscriptions from $9.99 a month or $99.99 a year.",
     },
     {
       q: "Can I record my self-tape in ActSolo or Linus?",
@@ -390,7 +390,7 @@ const linus: Competitor = {
     },
     {
       q: "Can I upload a PDF script?",
-      a: "Linus accepts PDF uploads, including scanned scripts saved as a PDF. ActSolo takes pasted or typed text and has no file upload.",
+      a: "Linus accepts PDF uploads, and its help center says scanned scripts can work if they are saved as a PDF. ActSolo takes pasted or typed text and has no file upload.",
     },
     {
       q: "Can each character have a different voice?",
@@ -501,6 +501,7 @@ const counterpart: Competitor = {
 // WeAudition (live human readers) --------------------------------------------
 const WA_SITE = "https://www.weaudition.com/";
 const WA_APP = "https://apps.apple.com/us/app/weaudition/id1524960910";
+const WA_PLAY = "https://play.google.com/store/apps/details?id=com.weaudition.mobile";
 const WA_HELP = "https://www.weaudition.com/help_articles.php?id=help-article-";
 const WA_PLATFORMS = `${WA_HELP}about-weaudition-is-weaudition-a-website-or-an-app`;
 const WA_PRICING = `${WA_HELP}getting-started-how-to-join-membership-pricing-and-plans`;
@@ -521,6 +522,7 @@ const weaudition: Competitor = {
   sources: [
     { label: "WeAudition website", url: WA_SITE },
     { label: "App Store listing", url: WA_APP },
+    { label: "Google Play listing", url: WA_PLAY },
     { label: "Help: platforms", url: WA_PLATFORMS },
     { label: "Help: pricing", url: WA_PRICING },
     { label: "Help: free trial", url: WA_TRIAL },
@@ -538,12 +540,13 @@ const weaudition: Competitor = {
       sourceUrl: WA_APP,
     },
     platform: {
-      value: "Website and iOS app. Its help center also mentions an Android app on Google Play.",
-      sourceUrl: WA_PLATFORMS,
+      value: "Website, iOS app and an Android app on Google Play.",
+      sourceUrl: WA_PLAY,
+      alsoSourceUrl: WA_PLATFORMS,
     },
     price: {
       value:
-        "No free trial. Membership is $14.99 a month or $149 a year, and sales tax may apply. Each reader sets a session rate or reads for free.",
+        "No free trial, though its help center says new members can ask for a refund soon after signing up. Membership is $14.99 a month or $149 a year, and sales tax may apply. Each reader sets a session rate or reads for free.",
       sourceUrl: WA_PRICING,
       alsoSourceUrl: WA_TRIAL,
     },
@@ -571,7 +574,7 @@ const weaudition: Competitor = {
   ],
   actSoloStrongerAt: [
     "ActSolo is free to use. WeAudition has no free trial. Membership is $14.99 a month or $149 a year, and each reader sets a session rate or reads for free.",
-    "ActSolo doesn't depend on another person being online. You start a run when you open it, and you can rerun a scene without asking anyone for their time.",
+    "ActSolo needs no other person. You start a run when you open it, and you can rerun a scene without asking anyone for their time.",
   ],
   chooseThemIf: [
     "You want a person's choices and notes, not just the lines read back.",
@@ -580,7 +583,7 @@ const weaudition: Competitor = {
   ],
   chooseActSoloIf: [
     "You want a free reader for solo run-throughs.",
-    "You want to rehearse without waiting for a person to connect.",
+    "You want to rehearse on your own, without connecting to another person.",
     "You'd like to book a coach for notes after you rehearse.",
   ],
   faqs: [
@@ -590,7 +593,7 @@ const weaudition: Competitor = {
     },
     {
       q: "How much does a live reader cost?",
-      a: "On WeAudition, membership is $14.99 a month or $149 a year, sales tax may apply, and there is no free trial. Each reader sets a session rate or reads for free. ActSolo is free to use.",
+      a: "On WeAudition, membership is $14.99 a month or $149 a year, sales tax may apply, and there is no free trial, though its help center says new members can ask for a refund soon after signing up. Each reader sets a session rate or reads for free. ActSolo is free to use.",
     },
     {
       q: "Can I use both?",
@@ -629,7 +632,7 @@ export const compareHub = {
     },
     {
       q: "Do you need to upload a file?",
-      a: "ScenePartner, Linus and Counterpart import PDFs. ActSolo takes pasted or typed text.",
+      a: "ScenePartner, Linus and Counterpart import PDFs, and WeAudition lets you attach a PDF of your sides to a session. Cold Read's listing doesn't say. ActSolo takes pasted or typed text.",
     },
     {
       q: "What can you spend?",
