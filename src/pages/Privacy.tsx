@@ -1,24 +1,13 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { setCanonical } from "@/lib/seo";
+import Seo from "@/components/site/Seo";
+import { pageSeo } from "@/content/seo";
+import { buildPageGraph } from "@/lib/pageGraphs";
 
 const Privacy = () => {
-  useEffect(() => {
-    document.title = "Privacy Policy – ActSolo.AI";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Learn how ActSolo.AI collects, uses, and protects your data. Your privacy matters to us.");
-    const restoreCanonical = setCanonical("/privacy");
-    return () => {
-      document.title = "ActSolo.AI";
-      const meta = document.querySelector('meta[name="description"]');
-      if (meta) meta.setAttribute("content", "ActSolo.AI is the AI scene partner & teleprompter for actors who need to nail self-tapes solo");
-      restoreCanonical();
-    };
-  }, []);
-
   return (
     <div className="min-h-screen bg-[#FFFDF9]">
+      <Seo {...pageSeo.privacy} jsonLd={buildPageGraph("privacy")} />
       <header className="border-b border-gray-200 bg-[#FFFDF9]">
         <div className="container mx-auto px-4 py-4">
           <Link to="/" className="flex items-center gap-2">
@@ -36,7 +25,7 @@ const Privacy = () => {
         <h1 className="text-4xl font-bold text-gray-900 mb-8">Privacy Policy</h1>
 
         <div className="max-w-none space-y-6">
-          <p className="text-gray-500">Last updated: December 2025</p>
+          <p className="text-gray-500">Last updated: December 2026</p>
 
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold text-gray-900">1. Information We Collect</h2>
@@ -62,14 +51,14 @@ const Privacy = () => {
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold text-gray-900">4. Third-Party Services</h2>
             <p className="text-gray-600">
-              We use third-party services for authentication, text-to-speech, and hosting. These services have their own privacy policies governing their use of your data.
+              We use third-party services for authentication, text-to-speech, and hosting. These services have their own privacy policies governing their use of your data. Your scripts are saved to your account. We don't read them, and other users can't see them. Your script text goes to our voice provider only while you rehearse, so your scene partner can respond in real time.
             </p>
           </section>
 
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold text-gray-900">5. Your Rights</h2>
             <p className="text-gray-600">
-              You have the right to access, correct, or delete your personal data. You can delete your account and all associated data at any time through your account settings.
+              You have the right to access, correct, or delete your personal data. To delete your account and all associated data, contact us through the help contact form and we will process your request within 48 hours.
             </p>
           </section>
 

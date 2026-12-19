@@ -31,6 +31,9 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Fail the build if the page prerender breaks, instead of shipping without it.
+          PRERENDER_STRICT: '1'
 
       - name: Unit tests
         run: npx vitest run --no-coverage

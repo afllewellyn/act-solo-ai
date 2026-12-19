@@ -1,26 +1,17 @@
-import { useEffect } from "react";
 import posthog from "posthog-js";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import FaqSection from "@/components/site/FaqSection";
+import { coachingFaqs } from "@/content/faqs";
+import { COACHING_BOOKING_URL } from "@/content/coaching";
 import { Check, Drama, FileText, Star, Video } from "lucide-react";
-import { setCanonical } from "@/lib/seo";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
+import Seo from "@/components/site/Seo";
+import { pageSeo } from "@/content/seo";
+import { buildPageGraph } from "@/lib/pageGraphs";
 
-const BOOKING_URL = "https://www.cameraoncreative.com/shop/p/coaching?utm_source=actsolo";
-
-const faqs = [
-  {
-    q: "Do I need to use ActSolo to book coaching?",
-    a: "No. Coaching is open to any actor, but ActSolo users can arrive with scenes already rehearsed.",
-  },
-  { q: "How are sessions held?", a: "Sessions are held virtually, so you can book from anywhere." },
-  {
-    q: "Who is coaching for?",
-    a: "Actors preparing for theatre, TV, film, or commercial auditions. Sessions can also cover singing, modeling, and your brand overview.",
-  },
-];
+const BOOKING_URL = `${COACHING_BOOKING_URL}?utm_source=actsolo`;
 
 const BookButton = ({ label, variant = "dark" }: { label: string; variant?: "dark" | "light" }) => (
   <Button
@@ -43,38 +34,11 @@ const BookButton = ({ label, variant = "dark" }: { label: string; variant?: "dar
   </Button>
 );
 
-const Coaching = () => {
-  useEffect(() => {
-    const prevTitle = document.title;
-    document.title = "Acting Coaching – ActSolo.AI";
-    const meta = document.querySelector('meta[name="description"]');
-    const prevDesc = meta?.getAttribute("content") ?? "";
-    meta?.setAttribute(
-      "content",
-      "Practice with AI, then polish with a human. Book one-on-one online acting coaching for auditions and self-tapes.",
-    );
-    const restoreCanonical = setCanonical("/coaching");
-    const faq = document.createElement("script");
-    faq.type = "application/ld+json";
-    faq.id = "faq-jsonld-coaching";
-    faq.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    });
-    document.head.appendChild(faq);
-    return () => {
-      document.title = prevTitle;
-      meta?.setAttribute("content", prevDesc);
-      document.getElementById("faq-jsonld-coaching")?.remove();
-      restoreCanonical();
-    };
-  }, []);
+const COACHING_TITLE = "Acting Coaching – ActSolo.AI";
+const COACHING_DESCRIPTION =
+  "Practice with AI, then polish with a human. Book one-on-one online acting coaching for auditions and self-tapes.";
 
+const Coaching = () => {
   const scrollToHow = (e: React.MouseEvent) => {
     e.preventDefault();
     document.getElementById("how")?.scrollIntoView({ behavior: "smooth" });
@@ -82,6 +46,7 @@ const Coaching = () => {
 
   return (
     <div className="min-h-screen bg-[#FFFDF9] overflow-x-hidden">
+      <Seo {...pageSeo.coaching} jsonLd={buildPageGraph("coaching")} />
       <SiteHeader active="coaching" />
 
       <main>
@@ -113,7 +78,7 @@ const Coaching = () => {
                 <img
                   alt="Anna Cameron smiling and holding a movie clapper with Cameraon Creative written on it"
                   className="rounded-3xl shadow-2xl w-full object-cover aspect-[3/4]"
-                  src="/lovable-uploads/3ab4d7e5-4b52-482a-befb-3ffd1a49772a.png"
+                  src="/images/3ab4d7e5-4b52-482a-befb-3ffd1a49772a.png"
                   width={900}
                   height={1200}
                   {...({ fetchpriority: "high" } as Record<string, string>)}
@@ -237,14 +202,14 @@ const Coaching = () => {
           <div className="container mx-auto max-w-3xl">
             <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3 text-center">FAQ</p>
             <h2 className="text-2xl sm:text-3xl font-bold mb-10 text-center text-gray-900">Frequently Asked Questions</h2>
-            <Accordion type="single" collapsible className="w-full">
-              {faqs.map((f, i) => (
-                <AccordionItem key={f.q} value={`item-${i + 1}`}>
-                  <AccordionTrigger className="text-left text-lg font-medium text-gray-900">{f.q}</AccordionTrigger>
-                  <AccordionContent className="text-gray-600">{f.a}</AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            <FaqSection faqs={coachingFaqs} page="coaching" />
+            <p className="mt-8 text-center text-gray-600">
+              Questions about using ActSolo itself? The{" "}
+              <Link to="/help" className="underline underline-offset-2 hover:text-gray-900">
+                Help Center
+              </Link>{" "}
+              covers it.
+            </p>
           </div>
         </section>
 

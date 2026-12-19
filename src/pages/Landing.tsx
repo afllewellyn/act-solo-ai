@@ -1,63 +1,22 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Check, Clock, Eye, Mic, Target, Users, Zap } from "lucide-react";
-import { setCanonical } from "@/lib/seo";
 import actorHeadshotImg from "@/assets/actor-headshot.jpg";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import VoiceSoundboard from "@/components/site/VoiceSoundboard";
+import FaqSection from "@/components/site/FaqSection";
+import { homeFaqs } from "@/content/faqs";
+import Seo from "@/components/site/Seo";
+import { pageSeo } from "@/content/seo";
+import { buildPageGraph } from "@/lib/pageGraphs";
 
-const SELF_TAPE_FAQ_ANSWER =
-  "Yes. ActSolo acts as an on-demand self-tape reader. It listens for your lines and delivers your partner's cues with natural pacing so your scene rhythm stays intact.";
+const HOME_DESCRIPTION =
+  "The free AI scene partner and self-tape reader for actors. Rehearse sides solo and get your reader's lines on cue, right in your browser.";
 
 const Landing = () => {
-  useEffect(() => {
-    document.title = "ActSolo.AI — AI Scene Partner & Self-Tape Reader for Actors";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "The AI scene partner and responsive self-tape reader for actors. Rehearse sides solo, get instant cue pickups, and record auditions without needing a human reader.");
-    const restoreCanonical = setCanonical("/");
-    const faq = document.createElement("script");
-    faq.type = "application/ld+json";
-    faq.id = "faq-jsonld-landing";
-    faq.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Is ActSolo a line-learning app?",
-          acceptedAnswer: { "@type": "Answer", text: "It can help you rehearse, but it's built for performance, not just memorization—specifically for self-tapes when you need a responsive partner." }
-        },
-        {
-          "@type": "Question",
-          name: "Does it replace a human reader?",
-          acceptedAnswer: { "@type": "Answer", text: "It removes the dependency. When a reader isn't available—or isn't good—ActSolo gives you a consistent, responsive partner so the scene keeps its rhythm." }
-        },
-        {
-          "@type": "Question",
-          name: "Is it a teleprompter?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes—ActSolo includes teleprompter support designed for actors, so you can stay present without breaking eye line." }
-        },
-        {
-          "@type": "Question",
-          name: "Can ActSolo replace a human self-tape reader?",
-          acceptedAnswer: { "@type": "Answer", text: SELF_TAPE_FAQ_ANSWER }
-        }
-      ]
-    });
-    document.head.appendChild(faq);
-    return () => {
-      document.title = "ActSolo.AI — AI Scene Partner & Self-Tape Reader for Actors";
-      const meta = document.querySelector('meta[name="description"]');
-      if (meta) meta.setAttribute("content", "The AI scene partner and responsive self-tape reader for actors. Rehearse sides solo, get instant cue pickups, and record auditions without needing a human reader.");
-      document.getElementById("faq-jsonld-landing")?.remove();
-      restoreCanonical();
-    };
-  }, []);
-
   return <div className="min-h-screen bg-[#FFFDF9] overflow-x-hidden">
+      <Seo {...pageSeo.home} jsonLd={buildPageGraph("home")} />
       <SiteHeader showHome={false} />
 
       <main>
@@ -69,7 +28,7 @@ const Landing = () => {
             <div>
               <p className="text-sm font-semibold uppercase tracking-wider mb-4 text-stone-950">THE AI SCENE PARTNER & SELF-TAPE READER</p>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6 text-left text-gray-900">Your On-Demand AI Scene Partner & Self-Tape Reader</h1>
-              <p className="text-lg sm:text-xl text-gray-600 mb-8 text-left">Sides arrive late and you don't have a reader? ActSolo.AI listens for your cue and answers in real time, with a different AI voice for every character and a teleprompter that keeps your eyes near the lens. Rehearse and tape solo without breaking flow.</p>
+              <p className="text-lg sm:text-xl text-gray-600 mb-8 text-left">Sides arrive late and you don't have a reader? ActSolo.AI listens for your cue and answers in real time, with an AI voice you choose and a teleprompter that keeps your eyes near the lens. Rehearse and tape solo without breaking flow.</p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link to="/login">
                   <Button size="lg" className="w-full sm:w-auto group transition-transform hover:scale-105 bg-black text-white hover:bg-gray-800">
@@ -82,6 +41,7 @@ const Landing = () => {
                   </Button>
                 </Link>
               </div>
+              <p className="mt-4 text-sm text-gray-500">Free · Runs in your browser · Best on desktop</p>
               <VoiceSoundboard />
             </div>
             {/* Image Right */}
@@ -89,7 +49,7 @@ const Landing = () => {
               <img
                 alt="Anna Cameron smiling and holding a movie clapper with Cameraon Creative written on it"
                 className="rounded-3xl shadow-2xl w-full object-cover aspect-[3/4]"
-                src="/lovable-uploads/3ab4d7e5-4b52-482a-befb-3ffd1a49772a.png"
+                src="/images/3ab4d7e5-4b52-482a-befb-3ffd1a49772a.png"
                 width={900}
                 height={1200}
                 {...({ fetchpriority: "high" } as Record<string, string>)}
@@ -116,8 +76,8 @@ const Landing = () => {
               },
               {
                 icon: Users,
-                title: "Multi-Character Casting in Seconds.",
-                body: "Give every character in your scene their own AI voice, so you always know who you're reacting to.",
+                title: "Pick Your Scene Partner's Voice.",
+                body: "Choose from a selection of AI voices, preview them, and rehearse the scene with the one that fits.",
               },
               {
                 icon: Eye,
@@ -134,6 +94,14 @@ const Landing = () => {
               </div>
             ))}
           </div>
+          <p className="mt-10 text-center">
+            <Link
+              to="/best-ai-self-taping-app-2026"
+              className="font-medium text-gray-900 underline underline-offset-4 hover:text-gray-600"
+            >
+              See how ActSolo compares with line-learning apps and human readers →
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -143,7 +111,7 @@ const Landing = () => {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Image Left */}
             <div className="relative">
-              <img alt="Movie script with highlighter and pen" className="rounded-2xl shadow-xl w-full object-cover object-top aspect-[4/3]" src="/lovable-uploads/94ee3c69-f424-4746-89b0-3003b9147218.png" />
+              <img alt="Movie script with highlighter and pen" className="rounded-2xl shadow-xl w-full object-cover object-top aspect-[4/3]" src="/images/94ee3c69-f424-4746-89b0-3003b9147218.png" />
             </div>
             {/* Text Right */}
             <div>
@@ -221,9 +189,22 @@ const Landing = () => {
             </div>
             {/* Image Right */}
             <div className="relative order-first lg:order-last">
-              <img alt="Home recording setup with microphone" className="rounded-2xl shadow-xl w-full object-cover aspect-[4/3]" src="/lovable-uploads/ae4cedfc-4789-44ae-b2fb-1a93f4cf3b6b.png" />
+              <img alt="Home recording setup with microphone" className="rounded-2xl shadow-xl w-full object-cover aspect-[4/3]" src="/images/ae4cedfc-4789-44ae-b2fb-1a93f4cf3b6b.png" />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* How recording works */}
+      <section className="py-20 md:py-28 px-4 sm:px-6 bg-white">
+        <div className="container mx-auto max-w-3xl">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-8 text-center text-gray-900">How recording works</h2>
+          <ol className="space-y-4 text-lg text-gray-600 list-decimal pl-6">
+            <li>Paste your sides and pick your scene partner's voice.</li>
+            <li>Set up your phone or camera the way you normally tape. ActSolo runs on a laptop, tablet or second phone.</li>
+            <li>Press Start Rehearsal. ActSolo reads the other parts while your camera records your performance.</li>
+          </ol>
+          <p className="mt-6 text-lg text-gray-900 font-semibold">ActSolo does not record video, so use any camera you like.</p>
         </div>
       </section>
 
@@ -259,7 +240,7 @@ const Landing = () => {
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="h-5 w-5 text-black mt-0.5 flex-shrink-0" />
-                    <span>Adjustable pacing and timing to match the scene</span>
+                    <span>Adjustable AI speaking speed to match the scene</span>
                   </li>
                 </ul>
               </div>
@@ -333,8 +314,8 @@ const Landing = () => {
                 <h3 className="text-xl font-semibold text-gray-900">Self-Tape Pros</h3>
               </div>
               <p className="text-gray-600">
-                You don't need another tool. You need control, consistency, and a process that keeps performances sharp
-                under pressure. ActSolo is built to reduce friction and protect the work.
+                Bring your own camera, lighting and setup. ActSolo reads the other parts while your phone or camera
+                records, so your tape looks the way you want.
               </p>
             </div>
           </div>
@@ -357,43 +338,7 @@ const Landing = () => {
         <div className="container mx-auto max-w-3xl">
           <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3 text-center">FAQ</p>
           <h2 className="text-2xl sm:text-3xl font-bold mb-10 text-center text-gray-900">Frequently Asked Questions</h2>
-          <Accordion type="single" collapsible className="w-full">
-            <AccordionItem value="item-1">
-              <AccordionTrigger className="text-left text-lg font-medium text-gray-900">
-                Is ActSolo a line-learning app?
-              </AccordionTrigger>
-              <AccordionContent className="text-gray-600">
-                It can help you rehearse, but it's built for performance, not just memorization—specifically for
-                self-tapes when you need a responsive partner.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="item-2">
-              <AccordionTrigger className="text-left text-lg font-medium text-gray-900">
-                Does it replace a human reader?
-              </AccordionTrigger>
-              <AccordionContent className="text-gray-600">
-                It removes the dependency. When a reader isn't available—or isn't good—ActSolo gives you a consistent,
-                responsive partner so the scene keeps its rhythm.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="item-3">
-              <AccordionTrigger className="text-left text-lg font-medium text-gray-900">
-                Is it a teleprompter?
-              </AccordionTrigger>
-              <AccordionContent className="text-gray-600">
-                Yes—ActSolo includes teleprompter support designed for actors, so you can stay present without breaking
-                eye line.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="item-4">
-              <AccordionTrigger className="text-left text-lg font-medium text-gray-900">
-                Can ActSolo replace a human self-tape reader?
-              </AccordionTrigger>
-              <AccordionContent className="text-gray-600">
-                {SELF_TAPE_FAQ_ANSWER}
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
+          <FaqSection faqs={homeFaqs} page="home" />
         </div>
       </section>
 

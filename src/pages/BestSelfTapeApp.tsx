@@ -1,10 +1,12 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Check, Minus, X } from "lucide-react";
-import { setCanonical } from "@/lib/seo";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
+import Seo from "@/components/site/Seo";
+import { pageSeo } from "@/content/seo";
+import { buildPageGraph } from "@/lib/pageGraphs";
+import { trackGuideCtaClicked } from "@/lib/marketingEvents";
 
 const PATH = "/best-ai-self-taping-app-2026";
 const TITLE = "The Best AI Self-Taping App in 2026 – ActSolo.AI";
@@ -13,9 +15,9 @@ const DESCRIPTION =
 
 type Cell = "yes" | "partial" | "no";
 const rows: { feature: string; line: Cell; human: Cell; actsolo: Cell }[] = [
-  { feature: "Answers your cue without pressing a button", line: "no", human: "yes", actsolo: "yes" },
-  { feature: "A different voice for each character", line: "partial", human: "no", actsolo: "yes" },
-  { feature: "Built-in teleprompter that protects your eye-line", line: "no", human: "no", actsolo: "yes" },
+  { feature: "Answers your cue without pressing a button", line: "partial", human: "yes", actsolo: "yes" },
+  { feature: "Choose your scene partner's voice", line: "partial", human: "no", actsolo: "yes" },
+  { feature: "Built-in teleprompter that protects your eye-line", line: "partial", human: "no", actsolo: "yes" },
   { feature: "Available at 11pm with no booking", line: "yes", human: "partial", actsolo: "yes" },
   { feature: "No pre-recording your partner's lines", line: "no", human: "yes", actsolo: "yes" },
 ];
@@ -30,37 +32,9 @@ const CellIcon = ({ v }: { v: Cell }) =>
   );
 
 const BestSelfTapeApp = () => {
-  useEffect(() => {
-    const prevTitle = document.title;
-    document.title = TITLE;
-    const meta = document.querySelector('meta[name="description"]');
-    const prevDesc = meta?.getAttribute("content") ?? "";
-    meta?.setAttribute("content", DESCRIPTION);
-    const restoreCanonical = setCanonical(PATH);
-    const ld = document.createElement("script");
-    ld.type = "application/ld+json";
-    ld.id = "article-jsonld-guide";
-    ld.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      headline: "The Best AI Self-Taping App in 2026",
-      description: DESCRIPTION,
-      url: `https://actsolo.ai${PATH}`,
-      datePublished: "2026-10-08",
-      author: { "@type": "Organization", name: "ActSolo.AI" },
-      publisher: { "@id": "https://actsolo.ai/#organization" },
-    });
-    document.head.appendChild(ld);
-    return () => {
-      document.title = prevTitle;
-      meta?.setAttribute("content", prevDesc);
-      document.getElementById("article-jsonld-guide")?.remove();
-      restoreCanonical();
-    };
-  }, []);
-
   return (
     <div className="min-h-screen bg-[#FFFDF9] overflow-x-hidden">
+      <Seo {...pageSeo.guide} jsonLd={buildPageGraph("guide")} />
       <SiteHeader active="guide" />
       <main>
         <article>
@@ -106,12 +80,12 @@ const BestSelfTapeApp = () => {
                   for years, and there's real value in being off-book early.
                 </p>
                 <p className="text-lg text-gray-600">
-                  Where they fall short is the scene itself. Because the app can't listen, it can't react: you
-                  typically tap a button (or wait out a fixed timer) to trigger the next line, and your partner's
-                  lines are either read by one flat synthetic voice or recorded by you in advance. Either way, the
-                  rhythm you rehearse is a rhythm you created, not one you'd get from a living scene partner. Actors
-                  often describe the experience as practicing <em>recall</em> rather than practicing <em>listening</em>
-                  {" "}— and on a self-tape, casting can tell the difference. If your only goal this week is to get
+                  Where they fall short is the scene itself. Many of them don't react to you: you
+                  tap a button (or wait out a fixed timer) to trigger the next line, and your partner's lines are
+                  either read by one flat synthetic voice or recorded by you in advance. (Some newer apps do respond
+                  to your voice, so check each one.) With a timer or a button, the rhythm you rehearse is a rhythm you
+                  set yourself, not the give and take of a living scene partner. It can feel like practicing
+                  <em> recall</em> rather than practicing <em>listening</em>. If your only goal this week is to get
                   lines into your head, these apps are a reasonable fit. If your goal is to feel the scene, they're
                   only half the rehearsal.
                 </p>
@@ -151,8 +125,8 @@ const BestSelfTapeApp = () => {
                   Because it's software rather than a person, it changes the economics of rehearsal. It's available
                   the moment the sides arrive — 3pm or 3am — and a run-through costs nothing extra, so you can do
                   twenty takes instead of three without watching a meter. The stronger tools in this category add
-                  capabilities that matter specifically for self-taping: a distinct voice for each character in
-                  multi-person scenes, so your reactions are honest rather than habitual, and a built-in teleprompter
+                  capabilities that matter specifically for self-taping: a natural-sounding voice you can choose
+                  and preview, and a built-in teleprompter
                   that keeps your lines near the camera lens, protecting your eye-line on tape. The category is young
                   and quality varies — which is exactly why the criteria in the next section are worth reading.
                 </p>
@@ -174,15 +148,15 @@ const BestSelfTapeApp = () => {
                 <li className="flex items-start gap-3">
                   <Check className="h-5 w-5 text-white mt-1 flex-shrink-0" aria-hidden="true" />
                   <span>
-                    <strong className="text-white">A voice for every character.</strong> In a three-person scene, one
-                    voice reading everyone makes it hard to react truthfully.
+                    <strong className="text-white">A voice you'd believe.</strong> A flat, robotic reader makes it hard to
+                    react truthfully. Being able to preview and pick the voice helps.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Check className="h-5 w-5 text-white mt-1 flex-shrink-0" aria-hidden="true" />
                   <span>
-                    <strong className="text-white">Eye-line.</strong> Casting notices when you look down at paper. A
-                    teleprompter that keeps your line near the lens keeps you in the scene.
+                    <strong className="text-white">Eye-line.</strong> Looking down at paper pulls you out of the
+                    scene. A teleprompter that keeps your line near the lens helps you stay in it.
                   </span>
                 </li>
               </ul>
@@ -215,7 +189,7 @@ const BestSelfTapeApp = () => {
                 </table>
               </div>
               <p className="text-sm text-gray-500 mt-4">
-                Comparison reflects typical features of each category. Individual apps and services vary.
+                Comparison reflects typical features of each category, reviewed December 2026. Individual apps and services vary, so check each one's own site for current details.
               </p>
             </div>
           </section>
@@ -225,16 +199,16 @@ const BestSelfTapeApp = () => {
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-gray-900">The verdict</h2>
               <p className="text-lg text-gray-600 mb-10">
                 Line-learning apps help you memorize. Human readers are great when you can book one. For a self-tape
-                reader that's ready the moment the sides arrive, a real-time AI scene partner with a voice for every
-                character and a built-in teleprompter is the strongest choice in 2026. That's what ActSolo.AI is built
-                to be.
+                reader that's ready the moment the sides arrive, a real-time AI scene partner with a voice you choose
+                and a built-in teleprompter is built for that job, and that's what ActSolo.AI is. ActSolo is free to use and runs in your browser.
+                It reads the other parts while you record on your own camera; it doesn't record video itself.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button asChild size="lg" className="w-full sm:w-auto transition-transform hover:scale-105 bg-black text-white hover:bg-gray-800">
-                  <Link to="/login">Run lines with AI now →</Link>
+                  <Link to="/login" onClick={() => trackGuideCtaClicked("run_lines", "/login")}>Run lines with AI now →</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="w-full sm:w-auto transition-transform hover:scale-105">
-                  <Link to="/coaching">Want a human coach too?</Link>
+                  <Link to="/coaching" onClick={() => trackGuideCtaClicked("coaching", "/coaching")}>Want a human coach too?</Link>
                 </Button>
               </div>
             </div>

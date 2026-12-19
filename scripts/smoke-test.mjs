@@ -17,6 +17,62 @@ const PORT = 4173;
 const URL = `http://${HOST}:${PORT}/`;
 const BOOT_TIMEOUT_MS = 8000;
 
+
+// Crawlers mostly do not run JavaScript, so the built HTML must already hold each
+// page's real content. Fetch every page in the sitemap without a browser and check it.
+const MIN_FAQ_ITEMS = { '/': 9, '/help': 15, '/coaching': 5 };
+
+async function checkPrerendered(base) {
+  const failures = [];
+  const get = async (p) => {
+    const res = await fetch(base.replace(/\/$/, '') + p);
+    return { status: res.status, text: await res.text() };
+  };
+
+  const sitemap = await get('/sitemap.xml');
+  if (sitemap.status !== 200) failures.push(`/sitemap.xml returned ${sitemap.status}`);
+  const paths = [...sitemap.text.matchAll(/<loc>https:\/\/actsolo\.ai([^<]*)<\/loc>/g)].map((m) => m[1] || '/');
+  if (paths.length === 0) failures.push('/sitemap.xml lists no pages');
+  if (/\/login/.test(sitemap.text)) failures.push('/sitemap.xml lists /login');
+
+  const robots = await get('/robots.txt');
+  if (robots.status !== 200) failures.push(`/robots.txt returned ${robots.status}`);
+  if (!/Disallow:\s*\/login/.test(robots.text)) failures.push('/robots.txt does not disallow /login');
+  if (!/Sitemap:\s*https:\/\/actsolo\.ai\/sitemap\.xml/.test(robots.text)) failures.push('/robots.txt does not list the sitemap');
+
+  const titles = new Map();
+  for (const p of paths) {
+    const { status, text } = await get(p);
+    const tag = `${p} (no JavaScript)`;
+    if (status !== 200) { failures.push(`${tag}: HTTP ${status}`); continue; }
+    const h1s = (text.match(/<h1[\s>]/g) || []).length;
+    if (h1s !== 1) failures.push(`${tag}: ${h1s} <h1> tags, expected 1`);
+    const title = (text.match(/<title>([^<]*)<\/title>/) || [])[1];
+    if (!title) failures.push(`${tag}: no <title>`);
+    else if (titles.has(title)) failures.push(`${tag}: same <title> as ${titles.get(title)}`);
+    else titles.set(title, p);
+    const canonical = (text.match(/<link rel="canonical" href="([^"]*)"/) || [])[1];
+    const want = `https://actsolo.ai${p === '/' ? '/' : p}`;
+    if (canonical !== want) failures.push(`${tag}: canonical is ${canonical}, expected ${want}`);
+    if (!/<meta name="description" content="[^"]{50,}"/.test(text)) failures.push(`${tag}: missing or short meta description`);
+    if (/twitter:site/.test(text)) failures.push(`${tag}: has twitter:site`);
+    if (/lovable/i.test(text)) failures.push(`${tag}: mentions lovable`);
+    const blocks = [...text.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+    if (blocks.length !== 1) failures.push(`${tag}: ${blocks.length} JSON-LD blocks, expected 1`);
+    for (const b of blocks) {
+      try {
+        const data = JSON.parse(b[1]);
+        if (!Array.isArray(data['@graph']) || data['@graph'].length < 3) failures.push(`${tag}: JSON-LD has no @graph`);
+      } catch (e) {
+        failures.push(`${tag}: JSON-LD does not parse (${e.message})`);
+      }
+    }
+    const faqItems = (text.match(/<details[\s>]/g) || []).length;
+    if (MIN_FAQ_ITEMS[p] && faqItems < MIN_FAQ_ITEMS[p]) failures.push(`${tag}: ${faqItems} FAQ items in the HTML, expected at least ${MIN_FAQ_ITEMS[p]}`);
+  }
+  return { failures, count: paths.length };
+}
+
 function waitForServer(proc, url, timeoutMs) {
   return new Promise((resolve, reject) => {
     let settled = false;
@@ -104,6 +160,9 @@ async function main() {
       failures.push(`#root has trivial/empty content (${rootHTML.trim().length} chars): ${JSON.stringify(rootHTML.slice(0, 200))}`);
     }
 
+    const pre = await checkPrerendered(URL);
+    failures.push(...pre.failures);
+
     if (failures.length > 0) {
       console.error('[smoke-test] FAIL');
       for (const f of failures) console.error(`  - ${f}`);
@@ -113,7 +172,7 @@ async function main() {
       }
       exitCode = 1;
     } else {
-      console.log(`[smoke-test] PASS — #root populated with ${rootHTML.length} chars, no page errors.`);
+      console.log(`[smoke-test] PASS — #root populated with ${rootHTML.length} chars, no page errors; ${pre.count} pages checked without JavaScript.`);
       exitCode = 0;
     }
   } catch (err) {

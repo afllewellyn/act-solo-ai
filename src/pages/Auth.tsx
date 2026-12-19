@@ -8,6 +8,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Separator } from '@/components/ui/separator';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
+import Seo from '@/components/site/Seo';
+import { pageSeo } from '@/content/seo';
 const Auth = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -105,6 +107,7 @@ const Auth = () => {
     }
   };
   return <main className="min-h-screen flex items-center justify-center bg-background p-4">
+      <Seo {...pageSeo.login} jsonLd={null} />
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-bold">ActSolo.AI</CardTitle>
