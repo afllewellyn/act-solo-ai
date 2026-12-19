@@ -169,23 +169,23 @@ const Landing = () => {
             <div>
               
               <div className="flex items-center gap-3 mb-4">
-                <Clock className="h-8 w-8 text-foreground" />
-                <h2 className="text-2xl sm:text-3xl font-bold text-foreground">Perform Under Deadline Pressure</h2>
+                <Clock className="h-8 w-8 text-white" />
+                <h2 className="text-2xl sm:text-3xl font-bold text-white">Perform Under Deadline Pressure</h2>
               </div>
-              <h3 className="text-xl font-semibold text-foreground/80 mb-6">Get from script to scene fast</h3>
-              <p className="text-lg text-muted-foreground mb-6">ActSolo is built for speed when the clock is real.</p>
+              <h3 className="text-xl font-semibold text-white/80 mb-6">Get from script to scene fast</h3>
+              <p className="text-lg text-white/70 mb-6">ActSolo is built for speed when the clock is real.</p>
               <div className="space-y-3">
-                <ul className="text-muted-foreground space-y-3">
+                <ul className="text-white/70 space-y-3">
                   <li className="flex items-start gap-3">
-                    <Check className="h-5 w-5 mt-0.5 flex-shrink-0 text-foreground" />
+                    <Check className="h-5 w-5 mt-0.5 flex-shrink-0 text-white" />
                     <span>Paste your script, format it, and start immediately</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Check className="h-5 w-5 text-foreground mt-0.5 flex-shrink-0" />
+                    <Check className="h-5 w-5 text-white mt-0.5 flex-shrink-0" />
                     <span>Real-time cue detection to keep the scene moving</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Check className="h-5 w-5 text-foreground mt-0.5 flex-shrink-0" />
+                    <Check className="h-5 w-5 text-white mt-0.5 flex-shrink-0" />
                     <span>No scheduling, no favors, no waiting on a reader</span>
                   </li>
                 </ul>
