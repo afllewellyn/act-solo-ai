@@ -28,8 +28,8 @@ export const SiteFooter = ({ extraDescriptor }: SiteFooterProps) => (
         ))}
       </nav>
       <p className="text-sm text-muted-foreground text-center max-w-2xl mx-auto">
-        ActSolo.AI is an AI teleprompter and AI scene partner for actors who want to rehearse and record self-tape
-        auditions without needing a reader. Designed for urgent auditions, ActSolo helps actors run lines, maintain
+        ActSolo.AI is an AI teleprompter and AI scene partner for actors who want to rehearse and film self-tape
+        auditions without needing a human reader. Designed for urgent auditions, ActSolo helps actors run lines, maintain
         timing, and deliver more confident performances with responsive AI voices and real-time turn-taking.
         {extraDescriptor ? ` ${extraDescriptor}` : ""}
       </p>
