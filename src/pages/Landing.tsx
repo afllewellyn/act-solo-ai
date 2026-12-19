@@ -13,7 +13,7 @@ const HOME_DESCRIPTION =
   "The free AI scene partner and self-tape reader for actors. Rehearse sides solo and get your reader's lines on cue, right in your browser.";
 
 const REPLACE_READER_ANSWER =
-  "It removes the dependency on one. When a reader isn't available, or isn't a good fit, ActSolo gives you a consistent partner so the scene keeps its rhythm. For notes on your choices, book a session with a coach.";
+  "You don't have to depend on one. When a reader isn't available, or isn't a good fit, ActSolo gives you a consistent partner so the scene keeps its rhythm. For notes on your choices, book a session with a coach.";
 
 const Landing = () => {
   useEffect(() => {
@@ -231,9 +231,9 @@ const Landing = () => {
         <div className="container mx-auto max-w-3xl">
           <h2 className="text-2xl sm:text-3xl font-bold mb-8 text-center text-gray-900">How recording works</h2>
           <ol className="space-y-4 text-lg text-gray-600 list-decimal pl-6">
-            <li>Paste your sides and pick a voice for each character.</li>
+            <li>Paste your sides and pick your scene partner's voice.</li>
             <li>Set up your phone or camera the way you normally tape. ActSolo runs on a laptop, tablet or second phone.</li>
-            <li>Press play. ActSolo reads the other parts while your camera records your performance.</li>
+            <li>Press Start Rehearsal. ActSolo reads the other parts while your camera records your performance.</li>
           </ol>
           <p className="mt-6 text-lg text-gray-900 font-semibold">ActSolo does not record video, so use any camera you like.</p>
         </div>
@@ -384,7 +384,7 @@ const Landing = () => {
                 Does ActSolo replace a human reader?
               </AccordionTrigger>
               <AccordionContent className="text-gray-600">
-                It removes the dependency on one. When a reader isn't available, or isn't a good fit, ActSolo gives you
+                You don't have to depend on one. When a reader isn't available, or isn't a good fit, ActSolo gives you
                 a consistent partner so the scene keeps its rhythm. For notes on your choices,{" "}
                 <Link to="/coaching" className="underline">book a session with a coach</Link>.
               </AccordionContent>
