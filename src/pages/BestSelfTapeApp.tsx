@@ -87,7 +87,7 @@ const BestSelfTapeApp = () => {
                   <Link to="/compare" className="underline underline-offset-2 hover:text-gray-900">
                     comparison page
                   </Link>{" "}
-                  checks each one against its own listing.) With a timer or a button, the rhythm you rehearse is a rhythm you
+                  shows what each one's own pages say.) With a timer or a button, the rhythm you rehearse is a rhythm you
                   set yourself, not the give and take of a living scene partner. It can feel like practicing
                   <em> recall</em> rather than practicing <em>listening</em>. If your only goal this week is to get
                   lines into your head, these apps are a reasonable fit. If your goal is to feel the scene, they're

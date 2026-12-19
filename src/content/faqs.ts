@@ -47,8 +47,8 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "How is ActSolo different from other AI reader apps?",
-    a: "ActSolo is free to use, runs in your browser and is built to be the reader while you record on your own camera. Some other apps record video in the app, import PDFs or sell subscriptions. See how ActSolo compares with each one.",
-    link: { text: "See how ActSolo compares with each one", href: "/compare" },
+    a: "ActSolo is free to use, runs in your browser and is built to be the reader while you record on your own camera. Some other apps record video in the app, import PDFs or sell subscriptions. See how ActSolo compares with ScenePartner, Cold Read, Linus and Counterpart.",
+    link: { text: "See how ActSolo compares with ScenePartner, Cold Read, Linus and Counterpart", href: "/compare" },
   },
   {
     q: "What do I need to get started?",

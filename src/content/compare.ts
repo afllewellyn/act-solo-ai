@@ -65,8 +65,8 @@ export type Competitor = {
   /** Date the facts were read from the vendor's own pages (YYYY-MM-DD). */
   verifiedOn: string;
   /**
-   * Every page a cell links to. Put the vendor's website and App Store listing first:
-   * the hub shows only the first two.
+   * Every page a cell or a line of copy draws on. Put the vendor's website and App Store
+   * listing first: the hub shows only the first two.
    */
   sources: Source[];
   h1: string;
@@ -108,7 +108,7 @@ export const actsolo: Record<RowKey, ActSoloCell> = {
   },
   price: { value: "Free to use" },
   respondsToCues: { value: "Yes. It listens while you speak and answers when you finish your line." },
-  voices: { value: "Yes. Preview the voices and pick one for each script." },
+  voices: { value: "Yes. Preview the voices, pick one for each script and set the speaking speed." },
   recordsVideo: { value: "No. Record on a second device, such as a phone or camera." },
   scriptUpload: { value: "Paste or type; no file upload" },
 };
@@ -158,31 +158,35 @@ const scenepartner: Competitor = {
       sourceUrl: SP_SITE,
     },
     voices: {
-      value: "Yes. Its pricing page lists 8 voices on Plus and 20+ on Pro.",
-      sourceUrl: SP_PRICING,
+      value: "Yes. Its site says you can choose a reader voice or invite friends to record their lines.",
+      sourceUrl: SP_SITE,
     },
     recordsVideo: {
-      value: "Yes, in the iOS app: multiple takes, a slate and a video editor. Web recording isn't stated.",
-      sourceUrl: SP_APP,
+      value:
+        "Yes. Its site says you can rehearse and shoot your auditions in one app, and its iOS release notes list multiple takes, a slate and a video editor.",
+      sourceUrl: SP_SITE,
+      alsoSourceUrl: SP_APP,
     },
     scriptUpload: {
-      value: "Yes. PDF import. Scripts run up to 10 pages on Free and Plus and up to 150 on Pro.",
+      value:
+        "Yes. Its site says you can upload a PDF, and its pricing page lists scripts up to 10 pages on Free and Plus and up to 150 on Pro.",
       sourceUrl: SP_PRICING,
+      alsoSourceUrl: SP_SITE,
     },
   },
   strongerAt: [
-    "It records in the iOS app, with multiple takes, a slate, and an editor that trims your video and adjusts volume and lighting.",
+    "Its iOS app records, and its release notes list multiple takes, a slate, and an editor that trims your video and adjusts volume and lighting.",
     "It imports your sides from a PDF, so you don't paste them in.",
-    "You can give each character a different voice, or have friends read the other parts in their own voices.",
+    "Its site says friends can record their lines once, so you rehearse with their real voices.",
   ],
   actSoloStrongerAt: [
-    "ActSolo is free to use. ScenePartner's free plan covers 3 auditions, and its paid plans start at $14.99 a month on its website.",
+    "ActSolo is free to use. ScenePartner's free plan covers 3 auditions, and its paid plans start at $12.99 a month on its yearly option, or $14.99 month to month, on its website.",
     COACHING_LINE,
   ],
   chooseThemIf: [
     "You want to record, trim and save the tape in the same app.",
     "Your sides arrive as PDFs and you'd rather import them than paste them.",
-    "You want a different voice for each character, or a friend's real voice.",
+    "You want a friend's real voice reading the other parts.",
   ],
   chooseActSoloIf: [
     "You want a free reader and will film on your own camera.",
@@ -192,22 +196,22 @@ const scenepartner: Competitor = {
   faqs: [
     {
       q: "Is ActSolo or ScenePartner free?",
-      a: "ActSolo is free to use. ScenePartner has a free plan with 3 auditions and scripts up to 10 pages. Its paid plans start at $14.99 a month on its website, or $12.99 a month on its yearly option, and the iOS app lists higher prices.",
+      a: "ActSolo is free to use. ScenePartner has a free plan with 3 auditions and scripts up to 10 pages. Its paid plans start at $12.99 a month on its yearly option or $14.99 month to month on its website, and the iOS app lists higher prices.",
     },
     {
       q: "Can I record my self-tape in ActSolo or ScenePartner?",
-      a: "ScenePartner's iOS app records takes, adds a slate and has a video editor. ActSolo does not record video, so you film on a second device, such as a phone or camera, while ActSolo reads the other parts.",
+      a: "ScenePartner's iOS app records, and its release notes list multiple takes, a slate and a video editor. ActSolo does not record video, so you film on a second device, such as a phone or camera, while ActSolo reads the other parts.",
     },
     {
-      q: "Can I upload a PDF script?",
-      a: "ScenePartner can import sides from a PDF. ActSolo takes pasted or typed text and has no file upload.",
+      q: "Can I upload a PDF script to ActSolo or ScenePartner?",
+      a: "ScenePartner's site says you can upload a PDF. ActSolo takes pasted or typed text and has no file upload.",
     },
     {
-      q: "Do both answer when I finish my line?",
+      q: "Do ActSolo and ScenePartner both answer when I finish my line?",
       a: "Yes. ActSolo listens while you speak and answers when you finish your line. ScenePartner's site says it listens for your cue and answers in real time.",
     },
     {
-      q: "Do both run in a browser?",
+      q: "Do ActSolo and ScenePartner both run in a browser?",
       a: "Both have a web app. ActSolo is browser-only and works best on a desktop or laptop. ScenePartner also has an iOS app and a Google Play listing.",
     },
   ],
@@ -227,7 +231,7 @@ const coldread: Competitor = {
   sources: [{ label: "App Store listing", url: CR_APP }],
   h1: "ActSolo vs Cold Read: a free browser reader or an iOS app with recording",
   shortAnswer:
-    "ActSolo is a free AI reader that runs in your browser, and Cold Read: Actor Rehearsal is an AI reader app for iPhone and iPad. ActSolo suits actors on a laptop who film on their own camera, and Cold Read suits actors who want to rehearse and record in one app. The main difference is that Cold Read records in the app and, per its listing, works offline, while ActSolo needs a connection and is free to use.",
+    "ActSolo is a free AI reader that runs in your browser, and Cold Read: Actor Rehearsal is an AI reader app for iPhone and iPad. ActSolo suits actors on a laptop who film on their own camera, and Cold Read suits actors who want to rehearse and record in one app. The main difference is that, per its listing, Cold Read records in the app and works offline, while ActSolo needs a connection and is free to use.",
   note: "This page covers Cold Read: Actor Rehearsal from Meta Innovation Limited. A separate, older app named coldRead is published by a different developer, so check the developer name before you download.",
   rows: {
     whatItIs: {
@@ -236,11 +240,11 @@ const coldread: Competitor = {
       sourceUrl: CR_APP,
     },
     platform: {
-      value: "iPhone and iPad. The listing also names Macs with Apple silicon.",
+      value: "iPhone, iPad, Mac with Apple silicon and Apple Vision",
       sourceUrl: CR_APP,
     },
     price: {
-      value: "Free to download, with a 7-day free trial. Then $9.99 a month or $79.99 a year.",
+      value: "Free to download. Its listing shows in-app subscriptions at $9.99 a month or $79.99 a year.",
       sourceUrl: CR_APP,
     },
     respondsToCues: {
@@ -248,7 +252,7 @@ const coldread: Competitor = {
       sourceUrl: CR_APP,
     },
     voices: {
-      value: "You can adjust the reader's pitch and speed. The listing does not say how many voices there are.",
+      value: "You can adjust the reader's pitch and speed. The listing does not say whether you can choose a voice.",
       sourceUrl: CR_APP,
     },
     recordsVideo: {
@@ -259,18 +263,18 @@ const coldread: Competitor = {
   },
   strongerAt: [
     "Its listing says it needs no internet connection, so you can rehearse offline.",
-    "It records auditions in the app and has a built-in teleprompter.",
-    "You can adjust the reader's pitch and speed.",
+    "Its listing says it records auditions in the app and has a built-in teleprompter.",
+    "You can adjust the reader's pitch and speed. ActSolo has a speed control but no pitch control.",
   ],
   actSoloStrongerAt: [
-    "ActSolo is free to use. Cold Read's listing shows a subscription at $9.99 a month or $79.99 a year, after a 7-day free trial.",
-    "ActSolo runs in a browser on a laptop or desktop. Cold Read's listing names iPhone, iPad and Macs with Apple silicon.",
+    "ActSolo is free to use. Cold Read is free to download, and its listing shows in-app subscriptions at $9.99 a month or $79.99 a year.",
+    "ActSolo runs in a browser on a laptop or desktop. Cold Read's listing names iPhone, iPad, Macs with Apple silicon and Apple Vision.",
     COACHING_LINE,
   ],
   chooseThemIf: [
     "You rehearse somewhere without a reliable connection.",
     "You want to record the tape in the same app as the reader.",
-    "You want to adjust the reader's pitch and speed.",
+    "You want to adjust the reader's pitch as well as its speed.",
   ],
   chooseActSoloIf: [
     "You want a free reader and will film on your own camera.",
@@ -280,23 +284,23 @@ const coldread: Competitor = {
   faqs: [
     {
       q: "Which Cold Read app does this page cover?",
-      a: "Cold Read: Actor Rehearsal from Meta Innovation Limited. A separate, older app named coldRead is published by a different developer, so check the developer name on the App Store before you download.",
+      a: "This page covers Cold Read: Actor Rehearsal from Meta Innovation Limited. A separate, older app named coldRead is published by a different developer, so check the developer name on the App Store before you download.",
     },
     {
       q: "Is ActSolo or Cold Read free?",
-      a: "ActSolo is free to use. Cold Read is free to download, and its listing shows a subscription at $9.99 a month or $79.99 a year, each with a 7-day free trial.",
+      a: "ActSolo is free to use. Cold Read is free to download, and its listing shows in-app subscriptions at $9.99 a month or $79.99 a year.",
     },
     {
-      q: "Can I use them offline?",
+      q: "Can I use ActSolo or Cold Read offline?",
       a: "Cold Read's listing says no internet is required. ActSolo needs an internet connection to generate voices and save your scripts.",
     },
     {
       q: "Can I record my self-tape in ActSolo or Cold Read?",
-      a: "Cold Read records auditions in the app. ActSolo does not record video, so you film on a second device, such as a phone or camera, while ActSolo reads the other parts.",
+      a: "Cold Read's listing says it records auditions in the app. ActSolo does not record video, so you film on a second device, such as a phone or camera, while ActSolo reads the other parts.",
     },
     {
-      q: "Do both have a teleprompter?",
-      a: "Yes. Cold Read has a built-in teleprompter. ActSolo's teleprompter holds the current line near the top of the screen so you can keep your eyes up.",
+      q: "Do ActSolo and Cold Read both have a teleprompter?",
+      a: "Yes. Cold Read's listing says it has a built-in teleprompter. ActSolo's teleprompter holds the current line near the top of the screen so you can keep your eyes up.",
     },
   ],
 };
@@ -325,7 +329,7 @@ const linus: Competitor = {
   ],
   h1: "ActSolo vs Linus: free to use, or pay by the pass or plan",
   shortAnswer:
-    "ActSolo is a free AI reader that runs in your browser, and Linus is a line-learning, rehearsal and self-tape app for iPhone, iPad, Android and the web. ActSolo suits actors who want a free reader and will film on their own camera, and Linus suits actors who want to upload a PDF, give each character a voice and record in the same app. The main difference is that Linus adds PDF upload, per-character voices and recording and, beyond a small free tier, charges by the pass or subscription, while ActSolo only reads and is free to use.",
+    "ActSolo is a free AI reader that runs in your browser, and Linus is a line-learning, rehearsal and self-tape app for iPhone, iPad, Android and the web. ActSolo suits actors who want a free reader and will film on their own camera, and Linus suits actors who want to upload a PDF, give each character a voice and record in the same app. The main difference is that Linus offers all three and, beyond a small free tier, charges by the pass or subscription, while ActSolo only reads and is free to use.",
   rows: {
     whatItIs: {
       value: "An app for learning lines, rehearsing and recording self-tapes.",
@@ -389,15 +393,15 @@ const linus: Competitor = {
       a: "Linus records self-tapes in the app. ActSolo does not record video, so you film on a second device, such as a phone or camera, while ActSolo reads the other parts.",
     },
     {
-      q: "Can I upload a PDF script?",
+      q: "Can I upload a PDF script to ActSolo or Linus?",
       a: "Linus accepts PDF uploads, and its help center says scanned scripts can work if they are saved as a PDF. ActSolo takes pasted or typed text and has no file upload.",
     },
     {
-      q: "Can each character have a different voice?",
+      q: "Can each character have a different voice in ActSolo or Linus?",
       a: "In Linus, yes: you can assign voices to the other characters or record their lines yourself. ActSolo uses one AI voice per script, which you choose from a selection.",
     },
     {
-      q: "Which devices does each one run on?",
+      q: "Which devices do ActSolo and Linus run on?",
       a: "ActSolo runs in a browser and works best on a desktop or laptop. Linus has apps for iPhone, iPad and Android as well as a web app, and its listing says it works best online.",
     },
   ],
@@ -421,7 +425,7 @@ const counterpart: Competitor = {
   ],
   h1: "ActSolo vs Counterpart: a free browser reader or an Apple app with PDF import",
   shortAnswer:
-    "ActSolo is a free AI reader that runs in your browser, and Counterpart is an Apple app for line learning and self-tapes. ActSolo suits actors who want a free reader on a laptop, and Counterpart suits actors who want PDF import and their own or a friend's recorded voice as the reader. The main difference is that Counterpart imports PDFs, accepts recorded voices and charges a subscription, while ActSolo reads pasted text in an AI voice and is free to use.",
+    "ActSolo is a free AI reader that runs in your browser, and Counterpart is an Apple app for line learning and self-tapes. ActSolo suits actors who want a free reader on a laptop, and Counterpart suits actors who want PDF import and their own or a friend's recorded voice as the reader. The main difference is that Counterpart offers both and charges a subscription, while ActSolo reads pasted text in an AI voice and is free to use.",
   rows: {
     whatItIs: {
       value:
@@ -433,7 +437,7 @@ const counterpart: Competitor = {
       sourceUrl: CP_APP,
     },
     price: {
-      value: "Free to download. Its listing shows subscriptions from $3.99 a month, with a 14-day free trial on some plans.",
+      value: "Free to download. Its listing shows subscriptions from $3.99 a month or $29.99 a year.",
       sourceUrl: CP_APP,
     },
     respondsToCues: {
@@ -455,17 +459,15 @@ const counterpart: Competitor = {
     },
   },
   strongerAt: [
-    "It imports a PDF script, including scanned pages, up to 10 pages at a time.",
+    "Its listing says it imports a PDF script, including scanned pages, up to 10 pages at a time.",
     "You can use your own recorded voice or a friend's as the reader. A friend can record their lines in a browser with no download or account.",
-    "Its site says you can record your self-tape while it plays the other roles, take after take.",
   ],
   actSoloStrongerAt: [
-    "ActSolo is free to use. Counterpart is free to download, and its listing shows subscriptions from $3.99 a month.",
+    "ActSolo is free to use. Counterpart is free to download, and its listing shows subscriptions from $3.99 a month or $29.99 a year.",
     "ActSolo runs in a browser. Counterpart's listing names iPhone, iPad, Mac and Apple Vision.",
     COACHING_LINE,
   ],
   chooseThemIf: [
-    "You want to record your self-tape while the app plays the other roles.",
     "Your sides arrive as PDFs.",
     "You want your own or a friend's recorded voice reading the other parts.",
   ],
@@ -477,23 +479,23 @@ const counterpart: Competitor = {
   faqs: [
     {
       q: "Is ActSolo or Counterpart free?",
-      a: "ActSolo is free to use. Counterpart is free to download, and its listing shows subscriptions from $3.99 a month, with a 14-day free trial on some options.",
+      a: "ActSolo is free to use. Counterpart is free to download, and its listing shows subscriptions from $3.99 a month or $29.99 a year.",
     },
     {
       q: "Can I record my self-tape in ActSolo or Counterpart?",
       a: "Counterpart's site says you record your self-tape while it plays the other roles, and it doesn't spell out whether the video is captured in the app. ActSolo does not record video, so you film on a second device, such as a phone or camera, while ActSolo reads the other parts.",
     },
     {
-      q: "Can I upload a PDF script?",
-      a: "Counterpart imports a PDF script, including scanned pages, up to 10 pages at a time. ActSolo takes pasted or typed text and has no file upload.",
+      q: "Can I upload a PDF script to ActSolo or Counterpart?",
+      a: "Counterpart's listing says it imports a PDF script, including scanned pages, up to 10 pages at a time. ActSolo takes pasted or typed text and has no file upload.",
     },
     {
-      q: "Can I use my own voice or a friend's as the reader?",
+      q: "Can I use my own voice or a friend's as the reader in ActSolo or Counterpart?",
       a: "In Counterpart, yes: you can use your own recorded voice, a friend's voice or AI text-to-speech. ActSolo uses an AI voice, which you choose from a selection and save with the script.",
     },
     {
-      q: "How does each one know when I've finished my line?",
-      a: "Counterpart listens for a cue word, by default the last word of your line, and then plays the next line. You can change the cue word. ActSolo listens while you speak and answers when you finish your line.",
+      q: "How do ActSolo and Counterpart know when I've finished my line?",
+      a: "Counterpart's listing says it listens for a cue word, by default the last word of your line, and then plays the next line. You can change the cue word. ActSolo listens while you speak and answers when you finish your line.",
     },
   ],
 };
@@ -533,7 +535,7 @@ const weaudition: Competitor = {
   ],
   h1: "AI reader vs human reader for self-tapes: when to use each",
   shortAnswer:
-    "An AI reader like ActSolo is software that is free and starts when you do, and a human reader, such as those on WeAudition, is a live person who reads opposite you over video. ActSolo suits solo run-throughs, and a human reader suits the takes where you want a person's choices and feedback. The main difference is that you start ActSolo yourself, while a human reader is a person you connect with through a paid membership, as on WeAudition.",
+    "An AI reader like ActSolo is free software that reads the other parts, and a human reader, such as those on WeAudition, is a live person who reads opposite you over video. ActSolo suits solo run-throughs, and a human reader suits the takes where you want a person's choices and notes. The main difference is that you start ActSolo yourself, while a human reader is a person you connect with through a paid membership, as on WeAudition.",
   rows: {
     whatItIs: {
       value: "A membership service that connects you with live human readers over video.",
@@ -574,10 +576,10 @@ const weaudition: Competitor = {
   ],
   actSoloStrongerAt: [
     "ActSolo is free to use. WeAudition has no free trial. Membership is $14.99 a month or $149 a year, and each reader sets a session rate or reads for free.",
-    "ActSolo needs no other person. You start a run when you open it, and you can rerun a scene without asking anyone for their time.",
+    "ActSolo needs no other person. You press Start Rehearsal when you're ready, and you can rerun a scene without asking anyone for their time.",
   ],
   chooseThemIf: [
-    "You want a person's choices and notes, not just the lines read back.",
+    "You want a person's choices and notes.",
     "You need a particular accent or type of reader.",
     "You want to record your tape in the app with your reader's voice.",
   ],
@@ -589,14 +591,14 @@ const weaudition: Competitor = {
   faqs: [
     {
       q: "When is a human reader the better choice?",
-      a: "When you want a person's choices and notes, or a particular accent. ActSolo gives you a consistent partner for solo run-throughs. For notes on your performance, ActSolo's site also offers coaching sessions.",
+      a: "A human reader is the better choice when you want a person's choices and notes, or a particular accent. ActSolo gives you a consistent partner for solo run-throughs. For notes on your performance, ActSolo's site also offers coaching sessions.",
     },
     {
       q: "How much does a live reader cost?",
-      a: "On WeAudition, membership is $14.99 a month or $149 a year, sales tax may apply, and there is no free trial, though its help center says new members can ask for a refund soon after signing up. Each reader sets a session rate or reads for free. ActSolo is free to use.",
+      a: "On WeAudition, membership is $14.99 a month or $149 a year, and sales tax may apply. There is no free trial, though its help center says new members can ask for a refund soon after signing up. Each reader sets a session rate or reads for free. ActSolo is free to use.",
     },
     {
-      q: "Can I use both?",
+      q: "Can I use ActSolo and a human reader together?",
       a: "Yes. You can rehearse alone with ActSolo, then work with a human reader or a coach for a final run.",
     },
     {
@@ -623,7 +625,7 @@ export const compareHub = {
   path: "/compare",
   h1: "AI Scene Partner and Self-Tape Reader Apps Compared (2026)",
   intro:
-    "ActSolo and five other tools, compared on the questions that decide most self-tape setups. Every fact comes from the tool's own App Store listing, website or help center, read on the date shown. Where those pages don't say, the cell reads \"Not stated\".",
+    "ActSolo and five other reader tools, compared on price, platform, cues, voices, recording and script upload. Every fact comes from the tool's own App Store listing, website or help center, read on the date shown. Where those pages don't say, the cell reads \"Not stated\".",
   /** How to choose, as short questions that point at a row of the table. */
   choose: [
     {
@@ -631,12 +633,12 @@ export const compareHub = {
       a: "ScenePartner, Cold Read, Linus and WeAudition say they record in the app. Counterpart's site says you record your self-tape while it plays the other roles. ActSolo does not record, so you film on a second device.",
     },
     {
-      q: "Do you need to upload a file?",
+      q: "Do your sides arrive as PDFs?",
       a: "ScenePartner, Linus and Counterpart import PDFs, and WeAudition lets you attach a PDF of your sides to a session. Cold Read's listing doesn't say. ActSolo takes pasted or typed text.",
     },
     {
       q: "What can you spend?",
-      a: "ActSolo is free to use. ScenePartner has a free plan, Cold Read, Linus and Counterpart offer a trial or a limited free version, and WeAudition has no free trial. Beyond that, all five charge for plans, passes or subscriptions.",
+      a: "ActSolo is free to use. ScenePartner has a free plan, Linus has a limited free version, and Cold Read and Counterpart are free to download with in-app subscriptions. WeAudition has no free trial. All five charge for plans, passes or subscriptions.",
     },
     {
       q: "Which device will you use?",
@@ -644,7 +646,7 @@ export const compareHub = {
     },
   ],
   method:
-    "How this was compared: we opened each tool's own App Store listing, website and help pages on the date shown and recorded what they say. We did not use review sites or user reviews. We kept to the questions that matter most for rehearsing and taping, so this is not a full feature list. Prices and features change, so check each tool's own pages for current details.",
+    "We opened each tool's own App Store listing, website and help pages on the date shown and recorded what they say. We did not use review sites or user reviews. We kept to a short list of questions about rehearsing and taping, so this is not a full feature list. Prices and features change, so check each tool's own pages for current details.",
 };
 
 export const competitorBySlug: Record<CompetitorSlug, Competitor> = {
