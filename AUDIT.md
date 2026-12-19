@@ -67,3 +67,11 @@ Every route returns the same 3,343-byte shell. No page body, no FAQ text, and no
 5. `twitter:site`: real handle, or remove the tag?
 6. Two coaching answers (what happens in a session; whether to send a tape beforehand).
 7. Are any mobile browsers known to fail (row 4)? Until answered, the devices answer stays general.
+
+## Addendum (2026-12-19, found during Phase 1): multi-voice claim is unverified
+
+| # | Result | Evidence |
+|---|---|---|
+| 12 | **Cannot tell, likely Contradicted.** Copy says every character gets its own AI voice. The live engine is started with a single `voiceId` (`src/contexts/RehearsalContext.tsx:393`, `ElevenAgentsEngine.ts:388-391`, one `tts.voice_id` override). Per-character voice pickers exist in the UI (`RehearsalSettingsDrawer.tsx:46,129`) but nothing in the engine or context reads `character.voice`. The saved voice is per script (`src/lib/scriptVoice.ts`, `__default` entry). | Affected copy, left unchanged pending owner decision: homepage hero (`Landing.tsx:72`), "Multi-Character Casting in Seconds" pillar (`Landing.tsx:119-120`), `/help` "Can I choose different voices for characters?", `BestSelfTapeApp.tsx` table row and verdict. Needs a real rehearsal test with two AI characters, or the owner's word. |
+
+Other resolutions: hosting is Lovable with the domain at GoDaddy (row 11 and Stack section, "Cannot tell" superseded). Account deletion goes through the help contact form (row 8 resolved). PDF upload is not offered (row 2 stands).
