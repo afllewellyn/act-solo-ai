@@ -20,7 +20,16 @@ const BOOT_TIMEOUT_MS = 8000;
 
 // Crawlers mostly do not run JavaScript, so the built HTML must already hold each
 // page's real content. Fetch every page in the sitemap without a browser and check it.
-const MIN_FAQ_ITEMS = { '/': 9, '/help': 15, '/coaching': 5 };
+const MIN_FAQ_ITEMS = {
+  '/': 9,
+  '/help': 15,
+  '/coaching': 5,
+  '/compare/actsolo-vs-scenepartner': 4,
+  '/compare/actsolo-vs-coldread': 4,
+  '/compare/actsolo-vs-linus': 4,
+  '/compare/actsolo-vs-counterpart': 4,
+  '/compare/ai-reader-vs-human-reader': 4,
+};
 
 async function checkPrerendered(base) {
   const failures = [];
@@ -41,6 +50,7 @@ async function checkPrerendered(base) {
   if (!/Sitemap:\s*https:\/\/actsolo\.ai\/sitemap\.xml/.test(robots.text)) failures.push('/robots.txt does not list the sitemap');
 
   const titles = new Map();
+  const compareRows = new Map();
   for (const p of paths) {
     const { status, text } = await get(p);
     const tag = `${p} (no JavaScript)`;
@@ -69,6 +79,37 @@ async function checkPrerendered(base) {
     }
     const faqItems = (text.match(/<details[\s>]/g) || []).length;
     if (MIN_FAQ_ITEMS[p] && faqItems < MIN_FAQ_ITEMS[p]) failures.push(`${tag}: ${faqItems} FAQ items in the HTML, expected at least ${MIN_FAQ_ITEMS[p]}`);
+
+    if (p === '/compare' || p.startsWith('/compare/')) {
+      // React puts <!-- --> between neighbouring text nodes, so read the page without them.
+      const plain = text.replace(/<!--.*?-->/g, '');
+      const isHub = p === '/compare';
+      if (!/aria-label="Breadcrumb"/.test(plain)) failures.push(`${tag}: no breadcrumb navigation`);
+      if (!/<table[\s>]/.test(plain)) failures.push(`${tag}: no comparison table`);
+      const body = (plain.match(/<tbody>[\s\S]*?<\/tbody>/) || [''])[0];
+      compareRows.set(p, (body.match(/<tr[\s>]/g) || []).length);
+      if (!/Comparison, checked [A-Z][a-z]+ \d{1,2}, \d{4}/.test(plain)) failures.push(`${tag}: no "Comparison, checked <date>" line`);
+      const blank = (plain.match(/target="_blank"/g) || []).length;
+      const safe = (plain.match(/rel="noopener noreferrer"/g) || []).length;
+      if (blank !== safe) failures.push(`${tag}: ${blank} new-tab links but ${safe} with rel="noopener noreferrer"`);
+      if (!isHub) {
+        if (!/Compared on [A-Z][a-z]+ \d{1,2}, \d{4}\./.test(plain)) failures.push(`${tag}: no "Compared on <date>" note`);
+        if ((plain.match(/Source:/g) || []).length < 3) failures.push(`${tag}: fewer than 3 "Source:" links under the table`);
+        if (!/"@type":"FAQPage"/.test(plain)) failures.push(`${tag}: no FAQPage in the JSON-LD`);
+      } else if (/"@type":"FAQPage"/.test(plain)) {
+        failures.push(`${tag}: the hub has no visible FAQ, so it must not carry FAQPage`);
+      }
+    }
+  }
+
+  // The hub is the same table as every head-to-head page, plus one row of sources.
+  if (!compareRows.has('/compare')) failures.push('/sitemap.xml does not list /compare');
+  const pairs = [...compareRows].filter(([p]) => p !== '/compare').map(([, n]) => n);
+  if (pairs.length < 5) failures.push(`/sitemap.xml lists ${pairs.length} head-to-head compare pages, expected 5`);
+  if (new Set(pairs).size > 1) failures.push(`compare pages show different numbers of table rows: ${pairs.join(', ')}`);
+  if (pairs.length && pairs[0] < 5) failures.push(`compare tables have only ${pairs[0]} rows`);
+  if (compareRows.has('/compare') && pairs.length && compareRows.get('/compare') !== pairs[0] + 1) {
+    failures.push(`the /compare table has ${compareRows.get('/compare')} rows, expected ${pairs[0] + 1}`);
   }
   return { failures, count: paths.length };
 }
