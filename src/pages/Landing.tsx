@@ -89,7 +89,7 @@ const Landing = () => {
               <img
                 alt="Anna Cameron smiling and holding a movie clapper with Cameraon Creative written on it"
                 className="rounded-3xl shadow-2xl w-full object-cover aspect-[3/4]"
-                src="/lovable-uploads/3ab4d7e5-4b52-482a-befb-3ffd1a49772a.png"
+                src="/images/3ab4d7e5-4b52-482a-befb-3ffd1a49772a.png"
                 width={900}
                 height={1200}
                 {...({ fetchpriority: "high" } as Record<string, string>)}
@@ -143,7 +143,7 @@ const Landing = () => {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Image Left */}
             <div className="relative">
-              <img alt="Movie script with highlighter and pen" className="rounded-2xl shadow-xl w-full object-cover object-top aspect-[4/3]" src="/lovable-uploads/94ee3c69-f424-4746-89b0-3003b9147218.png" />
+              <img alt="Movie script with highlighter and pen" className="rounded-2xl shadow-xl w-full object-cover object-top aspect-[4/3]" src="/images/94ee3c69-f424-4746-89b0-3003b9147218.png" />
             </div>
             {/* Text Right */}
             <div>
@@ -221,7 +221,7 @@ const Landing = () => {
             </div>
             {/* Image Right */}
             <div className="relative order-first lg:order-last">
-              <img alt="Home recording setup with microphone" className="rounded-2xl shadow-xl w-full object-cover aspect-[4/3]" src="/lovable-uploads/ae4cedfc-4789-44ae-b2fb-1a93f4cf3b6b.png" />
+              <img alt="Home recording setup with microphone" className="rounded-2xl shadow-xl w-full object-cover aspect-[4/3]" src="/images/ae4cedfc-4789-44ae-b2fb-1a93f4cf3b6b.png" />
             </div>
           </div>
         </div>
