@@ -61,10 +61,6 @@ const Compare = () => (
               page={compareHub.path}
               caption={`ActSolo and ${allCompared.length} other tools compared on ${rowOrder.length} questions.`}
             />
-            <p className="mt-4 px-4 text-sm text-gray-600 sm:px-0">
-              Scroll sideways to see every tool. Each tool name links to its own comparison with ActSolo, where every
-              answer links to its source.
-            </p>
           </div>
         </section>
 
