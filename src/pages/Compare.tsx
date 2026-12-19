@@ -51,17 +51,17 @@ const Compare = () => (
           </div>
         </section>
 
-        <section className="px-4 py-16 sm:px-6 md:py-20">
-          <div className="container mx-auto max-w-6xl">
-            <h2 className="mb-8 text-2xl font-bold text-gray-900 sm:text-3xl">The tools side by side</h2>
+        <section className="px-0 py-16 sm:px-6 md:py-20">
+          <div className="container mx-auto max-w-7xl px-0 sm:px-8">
+            <h2 className="mb-8 px-4 text-2xl font-bold text-gray-900 sm:px-0 sm:text-3xl">The tools side by side</h2>
             <CompareTable
               tools={allCompared}
               linkNames
               cellSources={false}
               page={compareHub.path}
-              caption={`ActSolo and five other tools compared on ${rowOrder.length} questions. The last row links each tool's sources.`}
+              caption={`ActSolo and ${allCompared.length} other tools compared on ${rowOrder.length} questions. The last row links each tool's sources.`}
             />
-            <p className="mt-4 text-sm text-gray-500">
+            <p className="mt-4 px-4 text-sm text-gray-600 sm:px-0">
               Scroll sideways to see every tool. Each tool name links to its own comparison with ActSolo, where every
               answer links to its source.
             </p>

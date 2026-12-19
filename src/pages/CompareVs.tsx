@@ -56,13 +56,13 @@ const CompareVs = ({ slug }: { slug: CompetitorSlug }) => {
               </p>
               <h1 className="mb-6 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl md:text-5xl">{tool.h1}</h1>
               <p className="text-lg text-gray-600 sm:text-xl">{tool.shortAnswer}</p>
-              {tool.note && <p className="mt-4 text-base text-gray-500">{tool.note}</p>}
+              {tool.note && <p className="mt-4 text-base text-gray-600">{tool.note}</p>}
             </div>
           </header>
 
-          <section className="bg-white px-4 py-16 sm:px-6 md:py-20">
-            <div className="container mx-auto max-w-5xl">
-              <h2 className="mb-8 text-2xl font-bold text-gray-900 sm:text-3xl">At a glance</h2>
+          <section className="bg-white px-0 py-16 sm:px-6 md:py-20">
+            <div className="container mx-auto max-w-5xl px-0 sm:px-8">
+              <h2 className="mb-8 px-4 text-2xl font-bold text-gray-900 sm:px-0 sm:text-3xl">At a glance</h2>
               <CompareTable
                 tools={[tool]}
                 page={tool.path}
@@ -153,7 +153,7 @@ const CompareVs = ({ slug }: { slug: CompetitorSlug }) => {
                     <li key={c.slug}>
                       <Link
                         to={c.path}
-                        className="underline underline-offset-4 hover:text-gray-900"
+                        className="inline-block py-1 underline underline-offset-4 hover:text-gray-900"
                         onClick={() => trackCompareCtaClicked("other_comparison", c.path, tool.path)}
                       >
                         {c.crumb}
@@ -162,7 +162,7 @@ const CompareVs = ({ slug }: { slug: CompetitorSlug }) => {
                   ))}
                 </ul>
               </div>
-              <div className="space-y-2 text-sm text-gray-500">
+              <div className="space-y-2 text-sm text-gray-600">
                 <p>
                   Compared on {formatVerifiedDate(tool.verifiedOn)}. Prices and features change; check {tool.name}&apos;s
                   site for current details.

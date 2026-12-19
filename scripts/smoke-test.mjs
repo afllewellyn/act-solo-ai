@@ -51,6 +51,7 @@ async function checkPrerendered(base) {
 
   const titles = new Map();
   const compareRows = new Map();
+  const shareImages = new Map();
   for (const p of paths) {
     const { status, text } = await get(p);
     const tag = `${p} (no JavaScript)`;
@@ -65,6 +66,18 @@ async function checkPrerendered(base) {
     const want = `https://actsolo.ai${p === '/' ? '/' : p}`;
     if (canonical !== want) failures.push(`${tag}: canonical is ${canonical}, expected ${want}`);
     if (!/<meta name="description" content="[^"]{50,}"/.test(text)) failures.push(`${tag}: missing or short meta description`);
+    // The share image must be a real image file. A missing file would come back as the app shell.
+    const ogImage = (text.match(/<meta property="og:image" content="([^"]*)"/) || [])[1];
+    if (!ogImage) failures.push(`${tag}: no og:image`);
+    else {
+      const imagePath = new globalThis.URL(ogImage).pathname; // URL is this script's own constant, so use the global one explicitly
+      if (!shareImages.has(imagePath)) {
+        const res = await fetch(base.replace(/\/$/, '') + imagePath);
+        shareImages.set(imagePath, `${res.status} ${res.headers.get('content-type') || 'no content type'}`);
+      }
+      const seen = shareImages.get(imagePath);
+      if (!/^200 image\//.test(seen)) failures.push(`${tag}: og:image ${imagePath} is not an image (${seen})`);
+    }
     if (/twitter:site/.test(text)) failures.push(`${tag}: has twitter:site`);
     if (/lovable/i.test(text)) failures.push(`${tag}: mentions lovable`);
     const blocks = [...text.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
@@ -151,12 +164,58 @@ function waitForServer(proc, url, timeoutMs) {
   });
 }
 
+// The comparison pages must also work in a real browser, not just as static HTML: no page
+// errors, no sideways scroll on a phone (a wide table must scroll inside its own box), and a
+// link followed from the bottom of one page must open the next page at its top.
+async function checkCompareInBrowser(browser, base) {
+  const failures = [];
+  const root = base.replace(/\/$/, '');
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(err.message || String(err)));
+
+  for (const path of ['/compare', '/compare/actsolo-vs-linus']) {
+    await page.goto(root + path, { waitUntil: 'load', timeout: BOOT_TIMEOUT_MS });
+    await page.waitForSelector('h1', { timeout: BOOT_TIMEOUT_MS });
+    await page.waitForTimeout(800);
+    const { scrollWidth, innerWidth } = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    if (scrollWidth > innerWidth) {
+      failures.push(`${path}: the page scrolls sideways at 390px wide (content ${scrollWidth}px, window ${innerWidth}px)`);
+    }
+  }
+
+  await page.goto(root + '/', { waitUntil: 'load', timeout: BOOT_TIMEOUT_MS });
+  await page.waitForTimeout(800);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.getByRole('link', { name: 'Compare Reader Apps' }).first().click();
+  await page.waitForURL('**/compare', { timeout: BOOT_TIMEOUT_MS });
+  await page.waitForSelector('h1', { timeout: BOOT_TIMEOUT_MS });
+  await page.waitForTimeout(500);
+  const scrollY = await page.evaluate(() => window.scrollY);
+  if (scrollY > 0) failures.push(`the footer link opened /compare scrolled down ${scrollY}px instead of at the top`);
+
+  if (errors.length > 0) failures.push(`${errors.length} page error(s) on the comparison pages:\n  - ${errors.join('\n  - ')}`);
+  await context.close();
+  return failures;
+}
+
 async function main() {
+  // A preview left running from an earlier run would answer in place of this build and hide a bad one.
+  const alreadyUp = await fetch(URL).then(() => true, () => false);
+  if (alreadyUp) {
+    console.error(`[smoke-test] FAIL\n  - something is already serving ${URL}. Stop it so this build is the one that gets tested.`);
+    process.exit(1);
+  }
+
   console.log('[smoke-test] starting `vite preview`...');
   const preview = spawn(
     'npx',
     ['vite', 'preview', '--host', HOST, '--port', String(PORT), '--strictPort'],
-    { stdio: ['ignore', 'pipe', 'pipe'] }
+    { stdio: ['ignore', 'pipe', 'pipe'], detached: true }
   );
 
   let previewOutput = '';
@@ -189,9 +248,11 @@ async function main() {
       return root ? root.innerHTML : null;
     });
 
+    const compareFailures = await checkCompareInBrowser(browser, URL);
+
     await browser.close();
 
-    const failures = [];
+    const failures = [...compareFailures];
     if (pageErrors.length > 0) {
       failures.push(`${pageErrors.length} uncaught page error(s):\n  - ${pageErrors.join('\n  - ')}`);
     }
@@ -222,7 +283,12 @@ async function main() {
     console.error(previewOutput);
     exitCode = 1;
   } finally {
-    preview.kill();
+    // npx starts the server as a child process. Stop the whole group, or the server outlives this script.
+    try {
+      process.kill(-preview.pid);
+    } catch {
+      preview.kill();
+    }
   }
 
   process.exit(exitCode);
