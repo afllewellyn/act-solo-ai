@@ -6,6 +6,7 @@ import SiteFooter from "@/components/site/SiteFooter";
 import Seo from "@/components/site/Seo";
 import { pageSeo } from "@/content/seo";
 import { buildPageGraph } from "@/lib/pageGraphs";
+import { AUTHOR } from "@/lib/schema";
 import { trackGuideCtaClicked } from "@/lib/marketingEvents";
 
 const PATH = "/best-ai-self-taping-app-2026";
@@ -47,6 +48,13 @@ const BestSelfTapeApp = () => {
               <p className="text-lg sm:text-xl text-gray-600">
                 Most "top AI tools" lists lump actor apps together. Here's how to actually choose an AI scene partner
                 and self-tape reader, and what separates a tool that helps you memorize from one that helps you book.
+              </p>
+              <p className="mt-6 text-sm text-gray-600">
+                By{" "}
+                <a href={AUTHOR.url} rel="author" className="underline underline-offset-2 hover:text-gray-900">
+                  {AUTHOR.name}
+                </a>
+                , maker of ActSolo.AI
               </p>
             </div>
           </header>

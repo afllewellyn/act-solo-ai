@@ -78,7 +78,7 @@ const Coaching = () => {
                 <img
                   alt="Anna Cameron smiling and holding a movie clapper with Cameraon Creative written on it"
                   className="rounded-3xl shadow-2xl w-full object-cover aspect-[3/4]"
-                  src="/images/3ab4d7e5-4b52-482a-befb-3ffd1a49772a.png"
+                  src="/images/3ab4d7e5-4b52-482a-befb-3ffd1a49772a-1280.webp" srcSet="/images/3ab4d7e5-4b52-482a-befb-3ffd1a49772a-768.webp 768w, /images/3ab4d7e5-4b52-482a-befb-3ffd1a49772a-1280.webp 1280w, /images/3ab4d7e5-4b52-482a-befb-3ffd1a49772a-1920.webp 1920w" sizes="(min-width: 1024px) 1300px, 240vw"
                   width={900}
                   height={1200}
                   {...({ fetchpriority: "high" } as Record<string, string>)}

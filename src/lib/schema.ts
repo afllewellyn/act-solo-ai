@@ -101,6 +101,8 @@ export const serviceNode = (path: string): JsonLdNode => ({
   },
 });
 
+export const AUTHOR = { name: "Andrew F. Llewellyn", url: "https://www.andrewfllewellyn.com/" };
+
 export const articleNode = (opts: {
   path: string;
   headline: string;
@@ -117,7 +119,7 @@ export const articleNode = (opts: {
   datePublished: opts.datePublished,
   dateModified: opts.dateModified,
   mainEntityOfPage: { "@id": ids.webpage(opts.path) },
-  author: { "@id": ids.organization },
+  author: { "@type": "Person", "@id": `${AUTHOR.url}#person`, name: AUTHOR.name, url: AUTHOR.url },
   publisher: { "@id": ids.organization },
 });
 

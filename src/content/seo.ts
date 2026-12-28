@@ -51,7 +51,7 @@ export const pageSeo = {
     path: "/compare/actsolo-vs-scenepartner",
     title: "ActSolo vs ScenePartner: Free Reader or Built-In Recording",
     description:
-      "ActSolo is free and runs in your browser. ScenePartner imports PDFs and records in its iOS app. See features, prices and limits, checked December 2026.",
+      "ActSolo is free and runs in your browser. ScenePartner imports PDFs and records in its iOS app. Compare features, prices and limits.",
   },
   compareColdRead: {
     path: "/compare/actsolo-vs-coldread",

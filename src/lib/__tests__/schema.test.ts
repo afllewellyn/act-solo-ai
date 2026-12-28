@@ -88,7 +88,8 @@ describe('page graphs', () => {
   it('guide article has dates in order and an author', () => {
     const a = find('guide', 'Article')!;
     expect(a.datePublished <= a.dateModified).toBe(true);
-    expect(a.author['@id']).toBe('https://actsolo.ai/#organization');
+    expect(a.author['@type']).toBe('Person');
+    expect(a.author.name).toBe('Andrew F. Llewellyn');
     expect(a.headline).toBe('The Best AI Self-Taping App in 2026');
   });
 
