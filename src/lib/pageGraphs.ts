@@ -46,7 +46,7 @@ export function buildPageGraph(key: PageKey) {
     const tool = competitorBySlug[slug];
     return graph(
       ...base,
-      webPageNode({ path: page.path, name: page.title, description: page.description, dateModified: tool.verifiedOn }),
+      webPageNode({ path: page.path, name: page.title, description: page.description, dateModified: tool.verifiedOn, author: true }),
       breadcrumbNode(page.path, breadcrumbsFor(tool)),
       faqPageNode(page.path, tool.faqs),
     );
@@ -62,6 +62,7 @@ export function buildPageGraph(key: PageKey) {
           description: page.description,
           type: "CollectionPage",
           dateModified: hubVerifiedOn,
+          author: true,
         }),
         breadcrumbNode(page.path, breadcrumbsFor()),
       );

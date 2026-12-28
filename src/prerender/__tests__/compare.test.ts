@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- JSON-LD from the head entry is inspected loosely on purpose */
+import { AUTHOR } from '@/lib/schema';
 import { describe, it, expect } from 'vitest';
 import { render } from '@/entry-prerender';
 import {
@@ -48,7 +49,8 @@ const sameTabLinks = (html: string) =>
 const expectNoDatesOrSources = (html: string, text: string) => {
   expect(text).not.toMatch(/Comparison, checked|Compared on|Source:|Sources|Every source/);
   expect(text).not.toMatch(/(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d/);
-  expect(main(html)).not.toMatch(/href="https?:/);
+  // The author's own site is the one outside link these pages may show.
+  expect(main(html).split(`href="${AUTHOR.url}"`).join('')).not.toMatch(/href="https?:/);
 };
 
 describe('/compare (hub)', () => {
@@ -94,7 +96,7 @@ describe('/compare (hub)', () => {
   it('opens every link in the page in a new tab, each with its own rel', () => {
     const tags = newTabTags(html);
     expect(tags.length).toBeGreaterThan(0);
-    tags.forEach((tag) => expect(tag).toContain('rel="noopener noreferrer"'));
+    tags.forEach((tag) => expect(tag).toMatch(/rel="noopener noreferrer(?: author)?"/));
     expect(sameTabLinks(html)).toEqual([]);
   });
 
@@ -140,7 +142,7 @@ describe.each(allCompared.map((t) => [t.crumb, t] as const))('%s (render)', (_cr
   it('opens every link in the page in a new tab, each with its own rel', () => {
     const tags = newTabTags(html);
     expect(tags.length).toBeGreaterThan(0);
-    tags.forEach((tag) => expect(tag).toContain('rel="noopener noreferrer"'));
+    tags.forEach((tag) => expect(tag).toMatch(/rel="noopener noreferrer(?: author)?"/));
     expect(sameTabLinks(html)).toEqual([]);
   });
 

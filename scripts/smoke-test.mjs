@@ -104,9 +104,10 @@ async function checkPrerendered(base) {
       // Readers see answers only: no check date, no source line, no link out to a vendor in the page body.
       const main = (plain.match(/<main[\s>][\s\S]*<\/main>/) || [''])[0];
       if (/Comparison, checked|Compared on|Source:|Every source/.test(main)) failures.push(`${tag}: a check date or source line is showing`);
-      if (/href="https?:/.test(main)) failures.push(`${tag}: a link out to another site is showing in the page body`);
+      // The author's own site is the one outside link these pages may show.
+      if (/href="https?:/.test(main.replaceAll('href="https://www.andrewfllewellyn.com/"', ""))) failures.push(`${tag}: a link out to another site is showing in the page body`);
       const blank = (plain.match(/target="_blank"/g) || []).length;
-      const safe = (plain.match(/rel="noopener noreferrer"/g) || []).length;
+      const safe = (plain.match(/rel="noopener noreferrer(?: author)?"/g) || []).length;
       if (blank !== safe) failures.push(`${tag}: ${blank} new-tab links but ${safe} with rel="noopener noreferrer"`);
       if (!isHub) {
         if (!/"@type":"FAQPage"/.test(plain)) failures.push(`${tag}: no FAQPage in the JSON-LD`);

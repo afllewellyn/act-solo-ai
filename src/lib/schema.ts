@@ -17,6 +17,10 @@ export const ids = {
   service: (path: string) => `${canonicalUrl(path)}#service`,
 };
 
+export const AUTHOR = { name: "Andrew F. Llewellyn", url: "https://www.andrewfllewellyn.com/" };
+
+const authorNode = () => ({ "@type": "Person", "@id": `${AUTHOR.url}#person`, name: AUTHOR.name, url: AUTHOR.url });
+
 export const organizationNode = (): JsonLdNode => ({
   "@type": "Organization",
   "@id": ids.organization,
@@ -43,6 +47,7 @@ export const webPageNode = (opts: {
   about?: string;
   /** Date the page's facts were last checked (YYYY-MM-DD), when the page shows one. */
   dateModified?: string;
+  author?: boolean;
 }): JsonLdNode => ({
   "@type": opts.type ?? "WebPage",
   "@id": ids.webpage(opts.path),
@@ -53,6 +58,7 @@ export const webPageNode = (opts: {
   isPartOf: { "@id": ids.website },
   ...(opts.about ? { about: { "@id": opts.about } } : {}),
   ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
+  ...(opts.author ? { author: authorNode() } : {}),
 });
 
 export const breadcrumbNode = (path: string, crumbs: Array<{ name: string; path: string }>): JsonLdNode => ({
@@ -101,8 +107,6 @@ export const serviceNode = (path: string): JsonLdNode => ({
   },
 });
 
-export const AUTHOR = { name: "Andrew F. Llewellyn", url: "https://www.andrewfllewellyn.com/" };
-
 export const articleNode = (opts: {
   path: string;
   headline: string;
@@ -119,7 +123,7 @@ export const articleNode = (opts: {
   datePublished: opts.datePublished,
   dateModified: opts.dateModified,
   mainEntityOfPage: { "@id": ids.webpage(opts.path) },
-  author: { "@type": "Person", "@id": `${AUTHOR.url}#person`, name: AUTHOR.name, url: AUTHOR.url },
+  author: authorNode(),
   publisher: { "@id": ids.organization },
 });
 

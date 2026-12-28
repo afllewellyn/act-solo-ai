@@ -93,6 +93,15 @@ describe('page graphs', () => {
     expect(a.headline).toBe('The Best AI Self-Taping App in 2026');
   });
 
+  it('every compare page names the author', () => {
+    (['compare', 'compareScenePartner', 'compareColdRead', 'compareLinus', 'compareCounterpart', 'compareHuman'] as PageKey[]).forEach(
+      (k) => {
+        const page = find(k, k === 'compare' ? 'CollectionPage' : 'WebPage')!;
+        expect(page.author.name).toBe('Andrew F. Llewellyn');
+      },
+    );
+  });
+
   it('inner pages have a breadcrumb that starts at Home', () => {
     (['help', 'coaching', 'guide', 'compare', 'contact', 'privacy', 'terms'] as PageKey[]).forEach((k) => {
       const b = find(k, 'BreadcrumbList')!;
