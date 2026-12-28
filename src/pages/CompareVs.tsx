@@ -5,6 +5,7 @@ import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import Seo from "@/components/site/Seo";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
+import AuthorByline from "@/components/site/AuthorByline";
 import FaqSection from "@/components/site/FaqSection";
 import { CompareTable } from "@/components/site/CompareTable";
 import { pageSeo, type PageKey } from "@/content/seo";
@@ -63,6 +64,7 @@ const CompareVs = ({ slug }: { slug: CompetitorSlug }) => {
             <div className="container mx-auto max-w-3xl">
               <Breadcrumbs items={breadcrumbsFor(tool)} />
               <h1 className="mb-6 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl md:text-5xl">{tool.h1}</h1>
+              <AuthorByline />
               <p className="text-lg text-gray-600 sm:text-xl">{tool.lead}</p>
             </div>
           </header>

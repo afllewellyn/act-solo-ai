@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- JSON-LD from the head entry is inspected loosely on purpose */
 import { describe, it, expect } from 'vitest';
 import { render } from '@/entry-prerender';
+import { AUTHOR } from '@/lib/schema';
 import {
   NOT_STATED,
   allCompared,
@@ -48,7 +49,21 @@ const sameTabLinks = (html: string) =>
 const expectNoDatesOrSources = (html: string, text: string) => {
   expect(text).not.toMatch(/Comparison, checked|Compared on|Source:|Sources|Every source/);
   expect(text).not.toMatch(/(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d/);
-  expect(main(html)).not.toMatch(/href="https?:/);
+  // The author's own site is the one outside link these pages may show.
+  expect(main(html).split(`href="${AUTHOR.url}"`).join('')).not.toMatch(/href="https?:/);
+};
+
+/** The author link is the only one that may add "author" to its rel. */
+const expectOwnRel = (tag: string) =>
+  expect(tag).toContain(tag.includes(`href="${AUTHOR.url}"`) ? 'rel="noopener noreferrer author"' : 'rel="noopener noreferrer"');
+
+/** A visible byline sits between the heading and the intro, and links the author's name. */
+const expectByline = (html: string, intro: string) => {
+  const between = html.slice(html.indexOf('</h1>'), html.indexOf('<p class="text-lg'));
+  expect(visible(between)).toContain(`By ${AUTHOR.name}`);
+  expect(visible(between)).toContain(', maker of ActSolo.AI');
+  expect(between).toContain(`href="${AUTHOR.url}"`);
+  expect(visible(html.slice(html.indexOf('<p class="text-lg')))).toContain(intro);
 };
 
 describe('/compare (hub)', () => {
@@ -74,6 +89,10 @@ describe('/compare (hub)', () => {
     expect(html).toContain('aria-current="page"');
   });
 
+  it('names the author under the heading', () => {
+    expectByline(html, compareHub.intro);
+  });
+
   it('shows one keyboard-reachable table with a row per question', () => {
     expect(count(html, /<table[\s>]/g)).toBe(1);
     expect(html).toMatch(/role="region"[^>]*tabindex="0"|tabindex="0"[^>]*role="region"/);
@@ -94,7 +113,7 @@ describe('/compare (hub)', () => {
   it('opens every link in the page in a new tab, each with its own rel', () => {
     const tags = newTabTags(html);
     expect(tags.length).toBeGreaterThan(0);
-    tags.forEach((tag) => expect(tag).toContain('rel="noopener noreferrer"'));
+    tags.forEach(expectOwnRel);
     expect(sameTabLinks(html)).toEqual([]);
   });
 
@@ -131,6 +150,10 @@ describe.each(allCompared.map((t) => [t.crumb, t] as const))('%s (render)', (_cr
     if (tool.note) expect(text).toContain(tool.note);
   });
 
+  it('names the author under the heading', () => {
+    expectByline(html, tool.lead);
+  });
+
   it('shows a table with a row per question', () => {
     expect(count(html, /<table[\s>]/g)).toBe(1);
     expect(count(tbody(html), /<tr[\s>]/g)).toBe(rowOrder.length);
@@ -140,7 +163,7 @@ describe.each(allCompared.map((t) => [t.crumb, t] as const))('%s (render)', (_cr
   it('opens every link in the page in a new tab, each with its own rel', () => {
     const tags = newTabTags(html);
     expect(tags.length).toBeGreaterThan(0);
-    tags.forEach((tag) => expect(tag).toContain('rel="noopener noreferrer"'));
+    tags.forEach(expectOwnRel);
     expect(sameTabLinks(html)).toEqual([]);
   });
 
