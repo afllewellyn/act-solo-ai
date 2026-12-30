@@ -48,3 +48,7 @@ Automated checks cover cue timing, split-turn interruption/recovery, ordinary sc
 - AI audio ends after a 600ms chunk-quiet window plus playback drain; a real `audio_end` is still honoured.
 - Turn flow steps forward 800ms after audio ends if no reply text arrived.
 - `agent_response_correction` is logged (word count only). New `server_event` diagnostic records message type names only.
+
+## Dec 30 2026 — No skipped lines after a discarded early reply
+- Root cause: after an early reply was discarded, the turn flow kept ignoring audio events until the next reply's text arrived. ElevenLabs sends audio first, so the next reply's audio start was missed: the highlight moved on 1.5s after the text, then again 0.8s after the audio ended, skipping an actor line and an AI line.
+- After a discard, audio is now only noted as playing until the next reply's text arrives, so that reply waits for its audio to finish. Late audio from the discarded reply still never moves the highlight.
