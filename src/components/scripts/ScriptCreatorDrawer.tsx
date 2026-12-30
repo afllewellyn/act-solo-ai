@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { trackScriptAdded } from '@/lib/activationEvents';
 import type { Json } from '@/integrations/supabase/types';
 import { useAuth } from '@/hooks/useAuth';
 import { StudioScriptEditor } from '@/components/scripts/StudioScriptEditor';
@@ -81,6 +82,7 @@ const ScriptCreatorDrawer = ({ open, onOpenChange, script, onSaved }: ScriptCrea
         .select('id')
         .single();
       if (error) throw error;
+      trackScriptAdded('editor');
       return data?.id ?? null;
     } catch (error) {
       console.error('Error saving script:', error);

@@ -16,6 +16,14 @@ const pendingLogin = {
   isSet: () => { try { return !!sessionStorage.getItem(PENDING_LOGIN_KEY); } catch { return false; } },
 };
 
+// Google sign-up and sign-in share one redirect, so a new account is recognised by its first
+// sign-in happening right after creation. Both times come from Supabase, not the visitor's clock.
+const NEW_ACCOUNT_WINDOW_MS = 60_000;
+const isNewGoogleAccount = (user: User) =>
+  user.app_metadata?.provider === 'google' &&
+  !!user.last_sign_in_at &&
+  Date.parse(user.last_sign_in_at) - Date.parse(user.created_at) < NEW_ACCOUNT_WINDOW_MS;
+
 interface AuthContextType {
   user: User | null;
   session: Session | null;
@@ -46,6 +54,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           posthog.identify(session.user.id);
           if (event === 'SIGNED_IN' && pendingLogin.isSet()) {
             pendingLogin.clear();
+            if (isNewGoogleAccount(session.user)) posthog.capture('signup_completed', { method: 'google' });
             posthog.capture('login_completed');
           }
         }

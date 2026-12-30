@@ -21,6 +21,7 @@ import {
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { trackScriptAdded } from '@/lib/activationEvents';
 import type { Json } from '@/integrations/supabase/types';
 import ScriptCreatorDrawer, { EditableScript } from '@/components/scripts/ScriptCreatorDrawer';
 import { detectCharacterRoles, getPreviewLines, estimateMinutes } from '@/lib/scriptMeta';
@@ -102,6 +103,7 @@ const ManageScripts = () => {
         characters: script.characters as Json,
       }]);
       if (error) throw error;
+      trackScriptAdded('duplicate');
       toast({ title: 'Duplicated', description: `"${script.title}" was copied.` });
       fetchScripts();
     } catch (error) {
