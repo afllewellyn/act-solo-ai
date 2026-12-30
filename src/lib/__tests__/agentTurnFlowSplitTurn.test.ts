@@ -130,4 +130,44 @@ describe('split bold actor speech', () => {
     expect(state.current).toBe(3);
     expect(cued).toEqual([3]);
   });
+
+  it('does not skip lines when the reply after a discarded one starts its audio before its text', () => {
+    // Timings (ms) from a live rehearsal; the dialogue is made up. ElevenLabs sends audio before text.
+    const lines = getScriptLines(
+      '<p><strong>I need you to hear me out now.</strong></p><p></p><p><strong>This is still my thought.</strong></p><p></p><p><strong>And this is the end.</strong></p>'
+      + '<p><em>I hear you now.</em></p><p><strong>Then say something back.</strong></p><p><em>And I am leaving.</em></p><p><strong>Please do not go.</strong></p>',
+      'italic',
+    );
+    const state = { current: 0 };
+    const cued: number[] = [];
+    const flow = createAgentTurnFlow({
+      getLines: () => lines, getCurrentIndex: () => state.current,
+      advanceFrom: (i) => { if (i + 1 < lines.length) state.current = i + 1; },
+      cueAgent: (i) => cued.push(i), isActive: () => true,
+      setSpeaking: () => {}, setListening: () => {},
+    });
+    expect(lines.filter((l) => l.type !== 'note').map((l) => l.type))
+      .toEqual(['actor', 'actor', 'actor', 'ai', 'actor', 'ai', 'actor']);
+    let now = 0;
+    const at = (ms: number) => { vi.advanceTimersByTime(ms - now); now = ms; };
+
+    at(5102); flow.onUserSpeechStarted();
+    at(9046); flow.onUserSpeechEnded('I need you to hear me out now');
+    at(9055); flow.onAudioStarted();
+    at(9875); expect(flow.onResponseStarted()).toBe(false); // too early: discarded
+    flow.onAudioEnded();
+    flow.onResponseEnded('I hear you now.');
+    at(10681); flow.onUserSpeechStarted();
+    at(14700); // 4 seconds of quiet: the speech counts as finished and the AI is cued
+    expect(state.current).toBe(3);
+    expect(cued).toEqual([3]);
+
+    at(15014); flow.onAudioStarted();
+    at(15866); expect(flow.onResponseStarted()).toBe(true);
+    flow.onResponseEnded('I hear you now.');
+    at(17930); expect(state.current).toBe(3); // still being spoken
+    at(17931); flow.onAudioEnded();
+    expect(state.current).toBe(4);
+    at(22000); expect(state.current).toBe(4); // the actor's line is not skipped
+  });
 });

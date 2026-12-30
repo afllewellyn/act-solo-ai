@@ -236,7 +236,11 @@ export function createAgentTurnFlow(deps: AgentTurnFlowDeps): AgentTurnFlow {
     },
 
     onAudioStarted() {
-      if (discarding) return;
+      if (discarding) {
+        if (inUnfinishedActorTurn()) return;
+        // The actor's speech is over, so this is the next reply (its audio arrives before its text)
+        discarding = false;
+      }
       busy = true;
       audio = 'playing';
       clearCueTimer();
