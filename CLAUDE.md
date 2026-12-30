@@ -71,7 +71,7 @@ Other layout:
 - `src/components/ui/` — shadcn/ui primitives. `src/components/practice/` — feature components.
 - `src/integrations/supabase/` — Supabase client + generated types.
 - `src/lib/featureFlags.ts` — feature-flag system (see below).
-- `supabase/functions/` — Deno edge functions: `eleven-agent-token`, `get-voices`, `text-to-speech`, `send-contact-email`, `env-debug`.
+- `supabase/functions/` — Deno edge functions: `eleven-agent-token`, `get-voices`, `text-to-speech`, `send-contact-email`, `notify-signup` (emails the owner on each new signup; called by a trigger on `auth.users`), `env-debug`.
 - Edge functions run with `verify_jwt = false`, and the `Origin` allow-list only constrains browsers (curl can omit/forge it). Any function that spends third-party credit (`eleven-agent-token`, `text-to-speech`, `get-voices`) must call `getAuthedUser()` from `supabase/functions/_shared/auth.ts` and reject anonymous callers. Removing a function from the repo does not undelete it from Supabase — also run `supabase functions delete <name>`. OpenAI realtime is no longer used.
 - `@` is the path alias for `src/` (configured in `vite.config.ts`, `vitest.config.ts`, and tsconfig).
 
