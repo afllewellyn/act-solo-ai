@@ -87,6 +87,23 @@ describe('useAuth PostHog tracking', () => {
     expect(posthog.capture).toHaveBeenCalledWith('signup_completed', { method: 'email' });
   });
 
+  it('counts a first Google sign-in as a sign-up, but not a returning one', async () => {
+    const google = (last_sign_in_at: string) => ({
+      user: { id: 'g', app_metadata: { provider: 'google' }, created_at: '2026-12-01T10:00:00Z', last_sign_in_at },
+    });
+    const get = await mountAuth();
+    await act(async () => { await get().signInWithGoogle(); });
+    await act(async () => auth.listener!('SIGNED_IN', google('2026-12-01T10:00:01Z')));
+    expect(posthog.capture).toHaveBeenCalledWith('signup_completed', { method: 'google' });
+    expect(posthog.capture).toHaveBeenCalledWith('login_completed');
+
+    vi.mocked(posthog.capture).mockClear();
+    await act(async () => { await get().signInWithGoogle(); });
+    await act(async () => auth.listener!('SIGNED_IN', google('2026-12-05T10:00:00Z')));
+    expect(posthog.capture).toHaveBeenCalledTimes(1);
+    expect(posthog.capture).toHaveBeenCalledWith('login_completed');
+  });
+
   it('resets PostHog when the session ends, not before Supabase confirms', async () => {
     const get = await mountAuth();
     // signOut ends by assigning window.location.href; jsdom logs that navigation as not implemented

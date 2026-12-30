@@ -13,6 +13,7 @@ import { getScriptLines } from '@/components/practice/rehearsal/scriptParser';
 import { buildScriptContext, buildCuesFromLines, getCueContext } from '@/utils/scriptCueBuilder';
 import { createAgentTurnFlow } from '@/lib/agentTurnFlow';
 import { log } from '@/lib/posthogLogs';
+import { trackPracticeStarted } from '@/lib/activationEvents';
 
 interface Voice {
   id: string;
@@ -401,6 +402,7 @@ export const RehearsalProvider: React.FC<RehearsalProviderProps> = ({ children }
       rehearsalLog.log('line_change', { index: 0, type: lines[0]?.type });
       rehearsalStartedAtRef.current = Date.now();
       log.info('Rehearsal started', { line_count: lines.length, speed: playbackSpeed });
+      trackPracticeStarted(lines.length);
     } else if (!rehearsalMode && conversationEngine.isActive) {
       console.log('🛑 [ConversationEngine] Stopping');
       turnFlow.reset();

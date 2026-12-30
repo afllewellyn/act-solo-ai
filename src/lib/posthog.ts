@@ -32,7 +32,8 @@ export function initPostHog() {
     },
     // Console logs can echo script text; keep them out of recordings.
     enable_recording_console_log: false,
-    capture_performance: false,
+    // Page-speed metrics only. Network timing stays off: it adds request URLs to recordings.
+    capture_performance: { web_vitals: true, network_timing: false },
     // Structured logs via src/lib/logger.ts only. Leave captureConsoleLogs off: console output
     // can echo script text.
     logs: { serviceName: 'actsolo-web', environment: import.meta.env.MODE },

@@ -12,3 +12,5 @@
 - Site-wide clicks emit one `ui_click` dataLayer event and PostHog capture (id from `data-track`, else a slug of the accessible name; `data-track-label` overrides the label when the accessible name embeds user content such as a script title) via a single delegated listener, so new buttons are tracked without per-button code; voice previews keep their own event.
 
 - Logs go to PostHog Logs through `src/lib/posthogLogs.ts` (`log.info/warn/error`). Attributes are ids, enums, counts or error names only: never script text, titles or emails. `logs.captureConsoleLogs` stays off because console output can echo script text.
+
+- Activation events (`script_added`, `practice_started`) go through `src/lib/activationEvents.ts` after the save succeeds or the engine is started, with enums and counts only. A first Google sign-in counts as `signup_completed` because OAuth uses one redirect for new and returning accounts.
