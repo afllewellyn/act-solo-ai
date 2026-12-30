@@ -17,3 +17,6 @@ verify_jwt = false
 
 [functions.rehearsal-log]
 verify_jwt = false
+
+[functions.notify-signup]
+verify_jwt = false
