@@ -237,9 +237,10 @@ export function createAgentTurnFlow(deps: AgentTurnFlowDeps): AgentTurnFlow {
 
     onAudioStarted() {
       if (discarding) {
-        if (inUnfinishedActorTurn()) return;
-        // The actor's speech is over, so this is the next reply (its audio arrives before its text)
-        discarding = false;
+        // Either the tail of the discarded reply or the next one, whose audio arrives before its text.
+        // Only note that it is playing; the next reply's text decides what happens.
+        audio = 'playing';
+        return;
       }
       busy = true;
       audio = 'playing';
@@ -264,7 +265,7 @@ export function createAgentTurnFlow(deps: AgentTurnFlowDeps): AgentTurnFlow {
     },
 
     onAudioEnded() {
-      if (discarding) return;
+      if (discarding) { audio = 'none'; return; }
       if (pendingText !== null) { complete(); return; }
       audio = 'done';
       clearResponseTimer();

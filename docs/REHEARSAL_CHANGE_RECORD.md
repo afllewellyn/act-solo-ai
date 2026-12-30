@@ -51,4 +51,4 @@ Automated checks cover cue timing, split-turn interruption/recovery, ordinary sc
 
 ## Dec 30 2026 — No skipped lines after a discarded early reply
 - Root cause: after an early reply was discarded, the turn flow kept ignoring audio events until the next reply's text arrived. ElevenLabs sends audio first, so the next reply's audio start was missed: the highlight moved on 1.5s after the text, then again 0.8s after the audio ended, skipping an actor line and an AI line.
-- An audio start once the actor's speech is over now counts as the new reply. Audio during an unfinished split speech is still ignored.
+- After a discard, audio is now only noted as playing until the next reply's text arrives, so that reply waits for its audio to finish. Late audio from the discarded reply still never moves the highlight.

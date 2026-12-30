@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { createAgentTurnFlow, USER_TURN_CUE_MS, NO_AUDIO_FALLBACK_MS, actorPaceMs } from '../agentTurnFlow';
+import { createAgentTurnFlow, USER_TURN_CUE_MS, NO_AUDIO_FALLBACK_MS, NO_TEXT_FALLBACK_MS, actorPaceMs } from '../agentTurnFlow';
 import { getScriptLines } from '@/components/practice/rehearsal/scriptParser';
 
 const html = '<p><strong>I need you to hear me.</strong></p><p></p><p><strong>This is still my thought.</strong></p><p><strong>And this is the end.</strong></p><p><em>I hear you now.</em></p><p><em>And I am leaving.</em></p>';
@@ -169,5 +169,39 @@ describe('split bold actor speech', () => {
     at(17931); flow.onAudioEnded();
     expect(state.current).toBe(4);
     at(22000); expect(state.current).toBe(4); // the actor's line is not skipped
+  });
+
+  it('late audio from a discarded reply, heard after the actor finished, does not skip the AI line', () => {
+    const { flow, state } = setup();
+    flow.onUserSpeechEnded('I need you to hear me');
+    expect(flow.onResponseStarted()).toBe(false);
+    flow.onUserSpeechEnded('This is still my thought. And this is the end.');
+    expect(state.current).toBe(3);
+    flow.onAudioStarted(); // tail of the discarded reply
+    vi.advanceTimersByTime(300);
+    flow.onAudioEnded();
+    vi.advanceTimersByTime(NO_TEXT_FALLBACK_MS + 100);
+    expect(state.current).toBe(3);
+
+    flow.onAudioStarted(); // the real reply
+    expect(flow.onResponseStarted()).toBe(true);
+    flow.onResponseEnded('I hear you now.');
+    vi.advanceTimersByTime(NO_AUDIO_FALLBACK_MS + 100);
+    expect(state.current).toBe(3);
+    flow.onAudioEnded();
+    expect(state.current).toBe(4);
+  });
+
+  it('steps forward once when a reply after a discarded one finishes playing before its text arrives', () => {
+    const { flow, state } = setup();
+    flow.onUserSpeechEnded('I need you to hear me');
+    expect(flow.onResponseStarted()).toBe(false);
+    flow.onUserSpeechEnded('This is still my thought. And this is the end.');
+    flow.onAudioStarted();
+    flow.onAudioEnded();
+    expect(flow.onResponseStarted()).toBe(true);
+    flow.onResponseEnded('I hear you now.');
+    vi.advanceTimersByTime(NO_AUDIO_FALLBACK_MS);
+    expect(state.current).toBe(4);
   });
 });
